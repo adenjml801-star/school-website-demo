@@ -1,0 +1,23 @@
+{
+  "name": "SMA Hanura Bogor",
+  "short_name": "SMA Hanura",
+  "description": "Portal Aplikasi & Sistem Informasi SMA Hanura",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/logo/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
