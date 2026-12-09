@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import logoHanura from '@/public/logo/logo.png';
+import logoCendekia from '@/public/logo/logo.png';
 import { 
   LayoutDashboard, 
   GraduationCap, 
@@ -35,11 +35,11 @@ interface MenuGroup {
   items: MenuItem[];
 }
 
-function HanuraLogo() {
+function CendekiaLogo() {
   return (
     <Image 
-      src={logoHanura} 
-      alt="Logo SMA Hanura" 
+      src={logoCendekia} 
+      alt="Logo SMA Cendekia Nusantara" 
       width={32}
       height={32}
       className="w-8 h-8 object-contain shrink-0"
@@ -175,9 +175,9 @@ export default function StaffLayout({ children }: { children: React.ReactNode })
           </button>
 
           <div className="flex items-center gap-2.5">
-            <HanuraLogo />
+            <CendekiaLogo />
             <div>
-              <p className="text-xs font-semibold text-white tracking-wide leading-none m-0 uppercase">SMA HANURA BOGOR</p>
+              <p className="text-xs font-semibold text-white tracking-wide leading-none m-0 uppercase">SMA CENDEKIA NUSANTARA</p>
               <p className="text-[10px] text-slate-400 leading-none m-0 mt-1">Portal Staff Administrasi Integrated</p>
             </div>
           </div>

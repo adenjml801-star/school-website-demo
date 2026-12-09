@@ -15,7 +15,7 @@ interface StudentGrade {
   uas: number | '';
 }
 
-// MAPPING MATA PELAJARAN PER GURU PENGAJAR SMA HANURA
+// MAPPING MATA PELAJARAN PER GURU PENGAJAR SMA Cendekia Nusantara
 const TEACHER_MAPEL_MAP: Record<string, string[]> = {
   'Siti Sobariah, S.Pd': ['Matematika (Wajib)', 'Matematika Peminatan', 'Biologi'],
   'M. Taufiq, S.Pd': ['Kimia', 'Fisika'],
@@ -26,7 +26,7 @@ const TEACHER_MAPEL_MAP: Record<string, string[]> = {
   'Firman Waluya, S.Pd': ['Geografi'],
   'M. Syahrudin, S.Pd': ['Bahasa Sunda'],
   'Dewi Asriyani, S.Pd': ['TIK / Informatika'],
-  'M. Aden Jamalulael, S.Pd.': ['PAI / Agama'],
+  'Drs. H. Ahmad Fauzan, M.Pd..': ['PAI / Agama'],
   'Andri Sunaryawansyah, S.Pd': ['PJOK / Olahraga'],
   'Susanto, S.Pd': ['Sejarah'],
 };
@@ -199,7 +199,7 @@ export default function InputNilaiPage() {
             <h1 className="text-sm font-bold text-slate-900 flex items-center gap-2 m-0">
               Daftar Nilai Semester Siswa (Format Per Rombel Pas 1 Lembar)
             </h1>
-            <p className="text-xs text-slate-400 m-0 mt-0.5">SMA HANURA BOGOR • Tahun Ajaran {academicYear}</p>
+            <p className="text-xs text-slate-400 m-0 mt-0.5">SMA CENDEKIA NUSANTARA • Tahun Ajaran {academicYear}</p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -463,7 +463,7 @@ export default function InputNilaiPage() {
                   {/* FOOTER & TANDA TANGAN */}
                   <div className="flex justify-between items-end text-[11px] pt-3">
                     <div className="text-slate-500 text-[9.5px]">
-                      <p className="m-0">* Berkas resmi penilaian akademik SMA HANURA Bogor.</p>
+                      <p className="m-0">* Berkas resmi penilaian akademik SMA Cendekia Nusantara.</p>
                       <p className="m-0">* Bobot Nilai: Tugas 30%, UH 30%, UTS 20%, UAS 20%.</p>
                     </div>
 

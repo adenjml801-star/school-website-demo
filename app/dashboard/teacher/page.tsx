@@ -271,7 +271,7 @@ export default function TeacherDashboardPage() {
             </li>
             <li className="flex items-start gap-2.5">
               <span className="w-1.5 h-1.5 bg-slate-400 rounded-full mt-1.5 shrink-0" />
-              <span className="leading-relaxed"><strong>Validasi Nilai Akhir:</strong> Akumulasi nilai akhir (NA) rapor dihitung secara otomatis menggunakan formula pembobotan resmi SMA Hanura.</span>
+              <span className="leading-relaxed"><strong>Validasi Nilai Akhir:</strong> Akumulasi nilai akhir (NA) rapor dihitung secara otomatis menggunakan formula pembobotan resmi SMA Cendekia Nusantara.</span>
             </li>
           </ul>
         </div>

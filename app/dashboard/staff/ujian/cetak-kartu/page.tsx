@@ -25,7 +25,7 @@ interface RoomData {
   capacity: number;
 }
 
-const DASHBOARD_UJIAN_URL = 'https://smahanura.com/dashboard/staff/ujian';
+const DASHBOARD_UJIAN_URL = 'https://smacendekianusantara.sch.id/dashboard/staff/ujian';
 
 const isAlumniStudent = (st: any): boolean => {
   if (!st) return false;
@@ -85,7 +85,7 @@ export default function CetakKartuPage() {
   const [allStudents, setAllStudents] = useState<StudentData[]>([]);
   const [selectedRoomId, setSelectedRoomId] = useState<string>('all');
 
-  const kepsekName = 'M. Aden Jamalulael, S.Pd';
+  const kepsekName = 'Drs. H. Ahmad Fauzan, M.Pd.';
 
   const loadSavedParticipants = useCallback(async () => {
     setLoading(true);
@@ -202,8 +202,8 @@ export default function CetakKartuPage() {
   const handleBackToUjian = () => {
     if (
       typeof window !== 'undefined' &&
-      (window.location.hostname === 'smahanura.com' ||
-        window.location.hostname.endsWith('.smahanura.com'))
+      (window.location.hostname === 'smacendekianusantara.sch.id' ||
+        window.location.hostname.endsWith('.smacendekianusantara.sch.id'))
     ) {
       window.location.href = DASHBOARD_UJIAN_URL;
     } else {
@@ -306,7 +306,7 @@ export default function CetakKartuPage() {
                 <div className="w-11 h-11 shrink-0 flex items-center justify-center">
                   <img
                     src="/logo/logo.png"
-                    alt="Logo SMA Hanura"
+                    alt="Logo SMA Cendekia Nusantara"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -319,7 +319,7 @@ export default function CetakKartuPage() {
                     Asesmen Sumatif Akhir Semester
                   </h3>
                   <p className="text-[9.5px] font-black uppercase text-slate-900 m-0 mt-0.5">
-                    SMA HANURA BOGOR
+                    SMA CENDEKIA NUSANTARA
                   </p>
                 </div>
               </div>
@@ -360,7 +360,7 @@ export default function CetakKartuPage() {
                   <tr>
                     <td className="font-bold py-0.5">Sekolah Asal</td>
                     <td className="text-center font-bold">:</td>
-                    <td className="font-semibold">SMA HANURA</td>
+                    <td className="font-semibold">SMA Cendekia Nusantara</td>
                   </tr>
                 </tbody>
               </table>

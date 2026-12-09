@@ -133,7 +133,7 @@ export default function TeacherSelfAttendance() {
         const jarakSaatIni = hitungJarakMeter(lat, lon, SCHOOL_LAT, SCHOOL_LON);
 
         if (jarakSaatIni > MAX_RADIUS_METERS) {
-          alert(`Absen Ditolak! Posisi Anda terdeteksi sekitar ${Math.round(jarakSaatIni)} meter di luar area batas aman lingkungan sekolah SMA Hanura.`);
+          alert(`Absen Ditolak! Posisi Anda terdeteksi sekitar ${Math.round(jarakSaatIni)} meter di luar area batas aman lingkungan sekolah SMA Cendekia Nusantara.`);
           setSubmitting(false);
           return;
         }

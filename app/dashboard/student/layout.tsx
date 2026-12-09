@@ -67,7 +67,7 @@ export default function StudentDashboardLayout({ children }: { children: React.R
           <div className="w-7 h-7 bg-slate-950 rounded-lg flex items-center justify-center text-white font-medium text-xs">
             H
           </div>
-          <span className="font-medium text-slate-900 text-xs tracking-wide">SMA Hanura Bogor</span>
+          <span className="font-medium text-slate-900 text-xs tracking-wide">SMA Cendekia Nusantara</span>
         </div>
         <button 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
@@ -92,7 +92,7 @@ export default function StudentDashboardLayout({ children }: { children: React.R
               {/* Bagian Identitas Atas */}
               <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100">
                 <div className="space-y-0.5">
-                  <h2 className="text-sm font-semibold text-slate-900 tracking-tight m-0">SMA Hanura</h2>
+                  <h2 className="text-sm font-semibold text-slate-900 tracking-tight m-0">SMA Cendekia Nusantara</h2>
                   <p className="text-[10px] text-slate-400 font-normal m-0">
                     {isAlumni ? 'Portal Alumni' : 'Portal Siswa'}
                   </p>

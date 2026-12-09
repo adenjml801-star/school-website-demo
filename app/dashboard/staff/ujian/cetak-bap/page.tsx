@@ -9,7 +9,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-const DASHBOARD_UJIAN_URL = 'https://smahanura.com/dashboard/staff/ujian';
+const DASHBOARD_UJIAN_URL = 'https://smacendekianusantara.sch.id/dashboard/staff/ujian';
 
 interface StudentData {
   id: string;
@@ -201,8 +201,8 @@ export default function CetakBAPPage() {
   const handleBackToUjian = () => {
     if (
       typeof window !== 'undefined' &&
-      (window.location.hostname === 'smahanura.com' ||
-        window.location.hostname.endsWith('.smahanura.com'))
+      (window.location.hostname === 'smacendekianusantara.sch.id' ||
+        window.location.hostname.endsWith('.smacendekianusantara.sch.id'))
     ) {
       window.location.href = DASHBOARD_UJIAN_URL;
     } else {
@@ -300,7 +300,7 @@ export default function CetakBAPPage() {
                     BERITA ACARA & DAFTAR HADIR PESERTA UJIAN (ASAS)
                   </h2>
                   <p className="text-[9px] text-slate-700 m-0 uppercase font-semibold">
-                    TAHUN PELAJARAN 2026/2027 • SMA HANURA BOGOR
+                    TAHUN PELAJARAN 2026/2027 • SMA CENDEKIA NUSANTARA
                   </p>
                 </div>
 

@@ -82,7 +82,7 @@ export default function TeacherLoginPage() {
           <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto border border-white/10 shadow-lg relative group">
             <Image
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-              alt="Logo Resmi SMA Hanura"
+              alt="Logo Resmi SMA Cendekia Nusantara"
               width={38}
               height={38}
               priority
@@ -92,7 +92,7 @@ export default function TeacherLoginPage() {
           </div>
           <div>
             <h1 className="text-xl font-black tracking-tight">PORTAL PENDIDIK</h1>
-            <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mt-0.5">LOG IN GURU SMA HANURA</p>
+            <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mt-0.5">LOG IN GURU SMA Cendekia Nusantara</p>
           </div>
         </div>
 
@@ -151,7 +151,7 @@ export default function TeacherLoginPage() {
 
       {/* Footer Hak Cipta */}
       <div className="text-center text-[10px] text-slate-500 font-medium w-full max-w-md mx-auto pt-6">
-        Sistem Otomasi Akademik Terintegrasi © {new Date().getFullYear()} SMA Hanura. All Rights Reserved.
+        Sistem Otomasi Akademik Terintegrasi © {new Date().getFullYear()} SMA Cendekia Nusantara. All Rights Reserved.
       </div>
 
     </div>

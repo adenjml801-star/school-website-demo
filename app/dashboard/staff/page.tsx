@@ -261,7 +261,7 @@ export default function StaffDashboardMainPage() {
               Selamat Datang, <span className="text-slate-300 font-semibold">{realName}</span>
             </h2>
             <p className="text-xs text-slate-400 max-w-xl leading-relaxed m-0 font-normal">
-              Pusat analisis statistik integritas data dapodik, kelengkapan berkas kepegawaian, serta rekapitulasi presensi siswa SMA Hanura.
+              Pusat analisis statistik integritas data dapodik, kelengkapan berkas kepegawaian, serta rekapitulasi presensi siswa SMA Cendekia Nusantara.
             </p>
           </div>
 

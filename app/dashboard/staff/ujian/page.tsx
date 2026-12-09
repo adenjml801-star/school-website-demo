@@ -7,7 +7,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-const DASHBOARD_UJIAN_URL = 'https://smahanura.com/dashboard/staff/ujian';
+const DASHBOARD_UJIAN_URL = 'https://smacendekianusantara.sch.id/dashboard/staff/ujian';
 
 const getSessionLabel = (s: any): string => {
   return (
@@ -568,7 +568,7 @@ export default function UjianPage() {
             🏛️ Operasional & Cetak Kartu Ujian
           </h1>
           <p className="text-sm text-gray-500">
-            SMA Hanura Bogor — Tambah Susulan Per Ruangan, Nomor Lanjut Otomatis & Sinkronisasi Cetak
+            SMA Cendekia Nusantara — Tambah Susulan Per Ruangan, Nomor Lanjut Otomatis & Sinkronisasi Cetak
           </p>
         </div>
 

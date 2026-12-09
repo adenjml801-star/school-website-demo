@@ -34,7 +34,7 @@ export function PublicNavbar() {
   }, []);
 
   const logoSrc = school?.logo_url || '/logo/logo.png';
-  const namaSekolah = school?.nama_sekolah || 'SMA HANURA BOGOR';
+  const namaSekolah = school?.nama_sekolah || 'SMA CENDEKIA NUSANTARA';
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100 shadow-sm" style={{ fontFamily: 'Arial, sans-serif' }}>

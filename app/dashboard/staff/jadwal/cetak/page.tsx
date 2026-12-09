@@ -129,7 +129,7 @@ export default function CetakJadwalGuruPage() {
             <h1 className="text-sm font-semibold text-slate-900 flex items-center gap-2 m-0">
               <Calendar size={16} className="text-slate-600" /> Cetak Jadwal Mengajar Per-Guru
             </h1>
-            <p className="text-xs text-slate-400 font-normal m-0 mt-0.5">SMA Hanura Bogor • TA 2026/2027</p>
+            <p className="text-xs text-slate-400 font-normal m-0 mt-0.5">SMA Cendekia Nusantara • TA 2026/2027</p>
           </div>
         </div>
 
@@ -164,7 +164,7 @@ export default function CetakJadwalGuruPage() {
         <div className="border-b-2 border-slate-900 pb-3 mb-4">
           <div className="flex justify-between items-end">
             <div>
-              <p className="text-[10px] font-bold tracking-widest text-slate-500 uppercase m-0">SMA HANURA BOGOR</p>
+              <p className="text-[10px] font-bold tracking-widest text-slate-500 uppercase m-0">SMA CENDEKIA NUSANTARA</p>
               <h1 className="text-lg font-extrabold uppercase text-slate-900 tracking-tight m-0">JADWAL MENGAJAR GURU / PENDIDIK</h1>
               <p className="text-xs font-medium text-slate-600 m-0 mt-0.5">Tahun Ajaran 2026/2027 • Semester Ganjil</p>
             </div>
@@ -242,9 +242,9 @@ export default function CetakJadwalGuruPage() {
 
           <div className="text-center w-52 font-sans">
             <p className="m-0 text-slate-700">Bogor, 9 Juli 2026</p>
-            <p className="font-bold m-0 text-slate-900 mt-0.5">Kepala SMA HANURA,</p>
+            <p className="font-bold m-0 text-slate-900 mt-0.5">Kepala SMA Cendekia Nusantara,</p>
             <div className="h-14"></div>
-            <p className="font-bold underline m-0 text-slate-900">M. Aden Jamalulael, S.Pd</p>
+            <p className="font-bold underline m-0 text-slate-900">Drs. H. Ahmad Fauzan, M.Pd.</p>
             <p className="text-[9px] text-slate-500 m-0 font-mono">NIP. 19850714 201001 1 003</p>
           </div>
         </div>

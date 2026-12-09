@@ -43,7 +43,7 @@ export default function GenerateQRKelasPage() {
             <h1 className="text-sm font-bold text-slate-900 flex items-center gap-2 m-0">
               <QrCode className="w-5 h-5 text-amber-500" /> Cetak QR Code Presensi Kelas
             </h1>
-            <p className="text-xs text-slate-400 m-0 mt-0.5">SMA HANURA BOGOR • Siap Di-laminating & Ditempel di Kelas</p>
+            <p className="text-xs text-slate-400 m-0 mt-0.5">SMA CENDEKIA NUSANTARA • Siap Di-laminating & Ditempel di Kelas</p>
           </div>
 
           <button
@@ -76,7 +76,7 @@ export default function GenerateQRKelasPage() {
           
           {/* HEADER TEMPELAN */}
           <div className="border-b-2 border-slate-900 pb-4">
-            <h2 className="text-xl font-bold tracking-wider text-slate-900 uppercase m-0">SMA HANURA BOGOR</h2>
+            <h2 className="text-xl font-bold tracking-wider text-slate-900 uppercase m-0">SMA CENDEKIA NUSANTARA</h2>
             <p className="text-xs text-slate-500 font-medium m-0 mt-1">SISTEM PRESENSI GEOGRAPHIC & SCANNER KELAS</p>
           </div>
 
@@ -109,7 +109,7 @@ export default function GenerateQRKelasPage() {
               <ShieldAlert size={14} className="text-amber-600" /> PETUNJUK SISWA:
             </p>
             <ol className="m-0 pl-4 space-y-0.5 text-[11px] font-medium">
-              <li>Buka portal siswa di HP: <strong>smahanura.com/dashboard/student/absensi</strong></li>
+              <li>Buka portal siswa di HP: <strong>smacendekianusantara.sch.id/dashboard/student/absensi</strong></li>
               <li>Klik tombol <strong>"Buka Kamera Scan QR Kelas"</strong>.</li>
               <li>Arahkan kamera HP ke QR Code di atas (Pastikan GPS HP aktif).</li>
             </ol>

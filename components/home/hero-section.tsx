@@ -13,7 +13,7 @@ export function HeroSection() {
       <div className="absolute inset-0">
         <Image
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gedung%20sekolah.png-dYtt6Sr0v9UGWbhjza1vLoFliOdal9.jpeg"
-          alt="SMA Hanura"
+          alt="SMA Cendekia Nusantara"
           fill
           priority
           className="object-cover"
@@ -36,7 +36,7 @@ export function HeroSection() {
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6">
             Selamat Datang di
             <span className="block text-blue-600">
-              SMA HANURA
+              SMA Cendekia Nusantara
             </span>
           </h1>
 

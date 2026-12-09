@@ -7,7 +7,7 @@ import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const galleryImages = [
-  { id: 1, src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gedung%20sekolah.png-dYtt6Sr0v9UGWbhjza1vLoFliOdal9.jpeg', alt: 'Gedung SMA Hanura', title: 'Gedung Utama', category: 'Fasilitas' },
+  { id: 1, src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gedung%20sekolah.png-dYtt6Sr0v9UGWbhjza1vLoFliOdal9.jpeg', alt: 'Gedung SMA Cendekia Nusantara', title: 'Gedung Utama', category: 'Fasilitas' },
   { id: 2, src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/lab%20sekolah-Qy6e17pPzQQGKMjb8fnYaCBQVjMrEe.jpeg', alt: 'Laboratorium Komputer', title: 'Lab Komputer', category: 'Fasilitas' },
   { id: 3, src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/upacara-BNwS7A8ao768xQGMsq3SN7yOw5BNBR.jpeg', alt: 'Upacara Bendera', title: 'Upacara Bendera', category: 'Kegiatan' },
 ];
@@ -26,10 +26,10 @@ export function GallerySection() {
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Dokumentasi Kegiatan SMA Hanura
+            Dokumentasi Kegiatan SMA Cendekia Nusantara
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Lihat berbagai momen dan fasilitas yang ada di SMA Hanura
+            Lihat berbagai momen dan fasilitas yang ada di SMA Cendekia Nusantara
           </p>
         </div>
 

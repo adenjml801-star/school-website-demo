@@ -75,14 +75,14 @@ export default function ModulPersuratanTerpaduPage() {
 
   // FORMAT KELAS SASARAN FINAL UNTUK SURAT
   const getKelasDisplay = () => {
-    if (opsiKelasTarget === 'ALL') return 'Kelas X, XI, & XII SMA HANURA';
-    if (opsiKelasTarget === 'X') return 'Kelas X SMA HANURA';
-    if (opsiKelasTarget === 'XI') return 'Kelas XI SMA HANURA';
-    if (opsiKelasTarget === 'XII') return 'Kelas XII SMA HANURA';
-    if (opsiKelasTarget === 'X_XI') return 'Kelas X & XI SMA HANURA';
-    if (opsiKelasTarget === 'XI_XII') return 'Kelas XI & XII SMA HANURA';
-    if (opsiKelasTarget === 'CUSTOM') return manualKelasTarget || 'Kelas SMA HANURA';
-    return 'Kelas X, XI, & XII SMA HANURA';
+    if (opsiKelasTarget === 'ALL') return 'Kelas X, XI, & XII SMA Cendekia Nusantara';
+    if (opsiKelasTarget === 'X') return 'Kelas X SMA Cendekia Nusantara';
+    if (opsiKelasTarget === 'XI') return 'Kelas XI SMA Cendekia Nusantara';
+    if (opsiKelasTarget === 'XII') return 'Kelas XII SMA Cendekia Nusantara';
+    if (opsiKelasTarget === 'X_XI') return 'Kelas X & XI SMA Cendekia Nusantara';
+    if (opsiKelasTarget === 'XI_XII') return 'Kelas XI & XII SMA Cendekia Nusantara';
+    if (opsiKelasTarget === 'CUSTOM') return manualKelasTarget || 'Kelas SMA Cendekia Nusantara';
+    return 'Kelas X, XI, & XII SMA Cendekia Nusantara';
   };
 
   // FORMAT NOMOR SURAT RESMI
@@ -152,31 +152,31 @@ export default function ModulPersuratanTerpaduPage() {
 
   // TEMPLATE PRESET SURAT
   useEffect(() => {
-    const namaSekolah = settings?.nama_sekolah || 'SMA HANURA BOGOR';
+    const namaSekolah = settings?.nama_sekolah || 'SMA CENDEKIA NUSANTARA';
 
     if (targetSurat === 'SISWA') {
       if (jenisSuratSiswa === 'AKTIF') {
         setKodeJenis('SK');
         setJudulSurat('SURAT KETERANGAN SISWA AKTIF');
-        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat, dengan ini menerangkan bahwa:`);
+        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat, dengan ini menerangkan bahwa:`);
         setParagrafIsi(`Adalah benar-benar terdaftar aktif sebagai peserta didik di ${namaSekolah} Tahun Ajaran berjalan, serta memiliki kelakuan baik dan tidak sedang menjalani sanksi tata tertib sekolah.`);
         setParagrafPenutup(`Demikian Surat Keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.`);
       } else if (jenisSuratSiswa === 'MUTASI') {
         setKodeJenis('SPM');
         setJudulSurat('SURAT KETERANGAN PINDAH / MUTASI SISWA');
-        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat, menerangkan bahwa peserta didik berikut:`);
+        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat, menerangkan bahwa peserta didik berikut:`);
         setParagrafIsi(`Telah mengajukan permohonan pindah/mutasi sekolah atas permintaan Orang Tua / Wali Murid yang bersangkutan.`);
         setParagrafPenutup(`Demikian Surat Keterangan Pindah/Mutasi ini diterbitkan untuk dipergunakan sebagai syarat kelengkapan pendaftaran di sekolah tujuan.`);
       } else if (jenisSuratSiswa === 'LULUS') {
         setKodeJenis('SKL');
         setJudulSurat('SURAT KETERANGAN LULUS (SKL)');
-        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat, berdasarkan rapat pleno dewan guru, menerangkan bahwa:`);
+        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat, berdasarkan rapat pleno dewan guru, menerangkan bahwa:`);
         setParagrafIsi(`Dinyatakan LULUS dari satuan pendidikan ${namaSekolah} Tahun Ajaran berjalan setelah memenuhi seluruh kriteria kelulusan.`);
         setParagrafPenutup(`Surat Keterangan Lulus (SKL) ini bersifat sementara sampai diterbitkannya Ijazah Asli.`);
       } else if (jenisSuratSiswa === 'ALUMNI') {
         setKodeJenis('SKA');
         setJudulSurat('SURAT KETERANGAN PERNAH BERSEKOLAH / ALUMNI');
-        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat, dengan ini menerangkan bahwa:`);
+        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat, dengan ini menerangkan bahwa:`);
         setParagrafIsi(`Adalah benar-benar ALUMNI yang pernah menempuh pendidikan dan telah resmi menyelesaikan seluruh masa studi di ${namaSekolah}.`);
         setParagrafPenutup(`Demikian Surat Keterangan Alumni ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.`);
       }
@@ -188,7 +188,7 @@ export default function ModulPersuratanTerpaduPage() {
       } else if (jenisSuratGuru === 'AKTIF_MENGAJAR') {
         setKodeJenis('SK');
         setJudulSurat('SURAT KETERANGAN AKTIF MENGAJAR');
-        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat, dengan ini menerangkan bahwa:`);
+        setParagrafPembuka(`Yang bertanda tangan di bawah ini Kepala Sekolah ${namaSekolah}, Kecamatan Bogor Tengah, Kota Bogor, Jawa Barat, dengan ini menerangkan bahwa:`);
         setParagrafIsi(`Adalah benar-benar Tenaga Pendidik / Guru Aktif yang masih terdaftar dan secara rutin mengampu mata pelajaran di ${namaSekolah} pada Tahun Ajaran berjalan.`);
         setParagrafPenutup(`Demikian Surat Keterangan Aktif Mengajar ini dibuat dengan sebenarnya untuk dipergunakan dalam pemenuhan berkas administrasi kedinasan.`);
       }
@@ -323,7 +323,7 @@ export default function ModulPersuratanTerpaduPage() {
 
   const stempelUrl = settings?.stempel_url || '/logo/stempel.png';
   const ttdUrl = settings?.ttd_kepsek_url || '/logo/tandatangan.png';
-  const namaKepsek = settings?.nama_kepsek || 'M. Aden Jamalulael, S.Pd';
+  const namaKepsek = settings?.nama_kepsek || 'Drs. H. Ahmad Fauzan, M.Pd.';
 
   // HELPER MANAJEMEN POIN EDARAN DINAMIS
   const updatePoinEdaran = (index: number, val: string) => {
@@ -596,12 +596,12 @@ export default function ModulPersuratanTerpaduPage() {
                     onChange={(e) => setOpsiKelasTarget(e.target.value)}
                     className="w-full h-10 bg-white border border-slate-200 rounded-xl px-3 font-bold text-slate-800 outline-none focus:border-blue-900 cursor-pointer shadow-2xs text-xs"
                   >
-                    <option value="ALL">Seluruh Kelas X, XI, & XII SMA HANURA</option>
-                    <option value="X">Khusus Kelas X SMA HANURA</option>
-                    <option value="XI">Khusus Kelas XI SMA HANURA</option>
-                    <option value="XII">Khusus Kelas XII SMA HANURA</option>
-                    <option value="X_XI">Gabungan Kelas X & XI SMA HANURA</option>
-                    <option value="XI_XII">Gabungan Kelas XI & XII SMA HANURA</option>
+                    <option value="ALL">Seluruh Kelas X, XI, & XII SMA Cendekia Nusantara</option>
+                    <option value="X">Khusus Kelas X SMA Cendekia Nusantara</option>
+                    <option value="XI">Khusus Kelas XI SMA Cendekia Nusantara</option>
+                    <option value="XII">Khusus Kelas XII SMA Cendekia Nusantara</option>
+                    <option value="X_XI">Gabungan Kelas X & XI SMA Cendekia Nusantara</option>
+                    <option value="XI_XII">Gabungan Kelas XI & XII SMA Cendekia Nusantara</option>
                     <option value="CUSTOM">✏️ Input Teks Kelas Manual / Kustom</option>
                   </select>
 
@@ -966,7 +966,7 @@ export default function ModulPersuratanTerpaduPage() {
                   <tr className="align-top">
                     <td className="py-0.5">3. Unit kerja</td>
                     <td className="py-0.5">:</td>
-                    <td className="py-0.5 uppercase">{settings?.nama_sekolah || 'SMA HANURA'}</td>
+                    <td className="py-0.5 uppercase">{settings?.nama_sekolah || 'SMA Cendekia Nusantara'}</td>
                   </tr>
                 </tbody>
               </table>

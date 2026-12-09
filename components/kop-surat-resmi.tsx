@@ -6,14 +6,14 @@ import { useSchoolSettings } from '@/hooks/use-school-settings';
 export function KopSuratResmi() {
   const { settings, loading } = useSchoolSettings();
 
-  // FALLBACK DATA KHUSUS SMA HANURA BOGOR
+  // FALLBACK DATA KHUSUS SMA CENDEKIA NUSANTARA
   const logoUrl = settings?.logo_url || '/logo/logo.png';
   const kopSuratUrl = settings?.kop_surat_url || '/logo/kop.png';
-  const namaSekolah = settings?.nama_sekolah || 'SMA HANURA BOGOR';
-  const npsn = settings?.npsn || '20232337';
-  const alamat = settings?.alamat_sekolah || 'Kp. Babakan Kemang RT 01/04, Desa Cihideung Udik, Kec. Ciampea, Kab. Bogor, Jawa Barat 16620';
-  const telepon = settings?.telepon || '0895-4035-93159';
-  const email = settings?.email || 'smahanura11@gmail.com';
+  const namaSekolah = settings?.nama_sekolah || 'SMA CENDEKIA NUSANTARA';
+  const npsn = settings?.npsn || '20298765';
+  const alamat = settings?.alamat_sekolah || 'Jl. Cendekia Raya No. 88, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16121';
+  const telepon = settings?.telepon || '0812-9900-8877';
+  const email = settings?.email || 'info@smacendekianusantara.sch.id';
 
   if (loading) {
     return (
@@ -49,7 +49,7 @@ export function KopSuratResmi() {
           {/* TEKS HEADER DINAMIS */}
           <div className="text-center flex-1 space-y-0.5">
             <h3 className="text-xs font-bold uppercase tracking-widest text-slate-800 m-0">
-              YAYASAN PENDIDIKAN ISLAM DARUSSALAM
+              Yayasan Pendidikan Cendekia Nusantara
             </h3>
             <h1 className="text-xl font-black uppercase text-slate-950 m-0 tracking-tight">
               {namaSekolah}

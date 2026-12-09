@@ -30,7 +30,7 @@ export function QRCard({ type, data }: QRCardProps) {
             <GraduationCap className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="font-bold text-lg">SMA Hanura</h3>
+            <h3 className="font-bold text-lg">SMA Cendekia Nusantara</h3>
             <p className="text-xs opacity-80">Kartu Identitas {type === 'student' ? 'Siswa' : 'Guru'}</p>
           </div>
         </div>
@@ -68,7 +68,7 @@ export function QRCard({ type, data }: QRCardProps) {
         {/* Footer */}
         <div className="mt-6 pt-4 border-t border-white/20">
           <p className="text-xs opacity-60 text-center">
-            Scan QR untuk verifikasi kehadiran di SMA Hanura
+            Scan QR untuk verifikasi kehadiran di SMA Cendekia Nusantara
           </p>
         </div>
       </div>

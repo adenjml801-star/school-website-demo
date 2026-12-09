@@ -258,7 +258,7 @@ export default function PersonalSlipGajiGuruPage() {
           <div className="border-b-2 border-slate-900 pb-2 text-center">
             <img 
               src="/logo/kop.png" 
-              alt="Kop Surat Resmi SMA Hanura" 
+              alt="Kop Surat Resmi SMA Cendekia Nusantara" 
               className="w-full max-h-28 object-contain mx-auto"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';

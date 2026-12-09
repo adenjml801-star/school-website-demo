@@ -15,7 +15,7 @@ export function CTASection() {
               <div className="relative w-20 h-20 rounded-2xl bg-white/20 flex items-center justify-center overflow-hidden">
                 <Image
                   src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-                  alt="Logo SMA Hanura"
+                  alt="Logo SMA Cendekia Nusantara"
                   width={64}
                   height={64}
                   className="object-contain"
@@ -24,7 +24,7 @@ export function CTASection() {
             </div>
 
             <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-white">
-              Bergabunglah Bersama SMA HANURA
+              Bergabunglah Bersama SMA Cendekia Nusantara
             </h2>
             <p className="text-lg mb-8 max-w-xl mx-auto text-blue-50">
               Wujudkan masa depan cerah bersama kami. Pendaftaran siswa baru tahun ajaran 2026/2027 telah dibuka.

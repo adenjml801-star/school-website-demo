@@ -150,10 +150,10 @@ export default function StudentRaporPage() {
         
         {/* KOP DOKUMEN DINAS PENDIDIKAN TINGGI */}
         <div className="text-center border-b-2 border-slate-900 pb-4 space-y-0.5">
-          <h1 className="text-xs font-medium tracking-widest text-slate-500 m-0">YAYASAN PERGURUAN HANURA BOGOR</h1>
-          <h2 className="text-lg font-semibold tracking-tight text-slate-900 m-0">SMA HANURA BOGOR</h2>
+          <h1 className="text-xs font-medium tracking-widest text-slate-500 m-0">YAYASAN PENDIDIKAN CENDEKIA NUSANTARA</h1>
+          <h2 className="text-lg font-semibold tracking-tight text-slate-900 m-0">SMA CENDEKIA NUSANTARA</h2>
           <p className="text-[10px] font-normal text-slate-400 m-0">Jl. Raya Komplek Pendidikan No. 45, Kota Bogor • Telepon: (0251) 888-2026</p>
-          <p className="text-[9px] font-mono text-slate-400 tracking-wide m-0 pt-0.5">NSS: 301026002001 • NPSN: 20261100 • Terakreditasi A</p>
+          <p className="text-[9px] font-mono text-slate-400 tracking-wide m-0 pt-0.5">NSS: 301026009876 • NPSN: 20298765 • Terakreditasi A</p>
         </div>
 
         {/* METADATA INFORMASI PROFIL SISWA */}

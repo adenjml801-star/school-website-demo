@@ -8,9 +8,9 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
-// 🌐 SETTINGAN METADATA RESMI UNTUK TAB BROWSER SMA HANURA
+// 🌐 SETTINGAN METADATA RESMI UNTUK TAB BROWSER SMA Cendekia Nusantara
 export const metadata: Metadata = {
-  title: 'SMA HANURA - Portal Akademik Terpadu',
+  title: 'SMA Cendekia Nusantara - Portal Akademik Terpadu',
   description: 'Sistem Informasi Manajemen Sekolah Terintegrasi Angkatan 2026/2027',
   manifest: '/manifest.json', // <-- TAMBAHKAN INI UNTUK PWA & APK
   icons: {
@@ -33,7 +33,7 @@ export default function RootLayout({
       >
         {/* 
           Tempat merender seluruh halaman utama, portal siswa, 
-          guru, dan staff TU SMA Hanura secara realtime bray.
+          guru, dan staff TU SMA Cendekia Nusantara secara realtime bray.
         */}
         {children}
       </body>

@@ -27,10 +27,10 @@ export function PublicFooter() {
   }, []);
 
   const logoSrc = school?.logo_url || '/logo/logo.png';
-  const namaSekolah = school?.nama_sekolah || 'SMA HANURA BOGOR';
-  const alamat = school?.alamat_sekolah || 'Kp. Babakan Kemang RT 01/04, Desa Cihideung Udik, Kabupaten Bogor, 16620';
-  const telepon = school?.telepon || '0895-4035-93159';
-  const email = school?.email || 'smahanura11@gmail.com';
+  const namaSekolah = school?.nama_sekolah || 'SMA CENDEKIA NUSANTARA';
+  const alamat = school?.alamat_sekolah || 'Jl. Cendekia Raya No. 88, Kota Bogor, Jawa Barat 16121';
+  const telepon = school?.telepon || '0812-9900-8877';
+  const email = school?.email || 'info@smacendekianusantara.sch.id';
   const cleanPhone = telepon.replace(/[^0-9]/g, '');
 
   return (
@@ -129,7 +129,7 @@ export function PublicFooter() {
                 </svg>
               </a>
               <a
-                href="https://instagram.com/smahanura.id"
+                href="https://instagram.com/smacendekianusantara.id"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-900 hover:bg-amber-500 hover:text-slate-950 text-white transition-colors"

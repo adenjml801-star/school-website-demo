@@ -350,7 +350,7 @@ export default function StaffStudentManagement() {
   };
 
   const handleGraduateStudent = async (id: string, name: string) => {
-    if (!confirm(`Apakah Anda yakin ingin meluluskan siswa ${name} menjadi alumni SMA Hanura?`)) return;
+    if (!confirm(`Apakah Anda yakin ingin meluluskan siswa ${name} menjadi alumni SMA Cendekia Nusantara?`)) return;
 
     setLoading(true);
     const { error } = await supabase
@@ -508,7 +508,7 @@ export default function StaffStudentManagement() {
 
               <div className="space-y-1">
                 <label className="text-[10px] text-slate-400 block pl-0.5 font-normal">Asal Sekolah / SMP</label>
-                <input type="text" placeholder="Contoh: SMPN 1 Ciampea" value={formData.asal_smp} onChange={(e) => setFormData({ ...formData, asal_smp: e.target.value })} className="w-full h-9 bg-slate-50/50 border border-slate-200 rounded-lg px-3 text-xs text-slate-800 focus:outline-none focus:border-slate-950 focus:bg-white transition-all font-normal outline-none" />
+                <input type="text" placeholder="Contoh: SMPN 1 Cendekia" value={formData.asal_smp} onChange={(e) => setFormData({ ...formData, asal_smp: e.target.value })} className="w-full h-9 bg-slate-50/50 border border-slate-200 rounded-lg px-3 text-xs text-slate-800 focus:outline-none focus:border-slate-950 focus:bg-white transition-all font-normal outline-none" />
               </div>
               
               <div className="grid grid-cols-2 gap-3">
@@ -691,8 +691,8 @@ export default function StaffStudentManagement() {
           <div>
             <div style={{ textAlign: 'center', borderBottom: '2px solid #000', paddingBottom: '8px', marginBottom: '16px' }}>
               <h3 style={{ fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase', margin: 0 }}>YAYASAN PENDIDIKAN ISLAM DARUSALAM</h3>
-              <h1 style={{ fontSize: '18px', fontWeight: 'bold', textTransform: 'uppercase', margin: '4px 0' }}>{settings?.nama_sekolah || 'SMA HANURA BOGOR'}</h1>
-              <p style={{ fontSize: '10px', color: '#475569', margin: 0 }}>{settings?.alamat || 'Jl. Raya Ciampea, Kab. Bogor, Jawa Barat'} | NPSN {settings?.npsn || '20232337'}</p>
+              <h1 style={{ fontSize: '18px', fontWeight: 'bold', textTransform: 'uppercase', margin: '4px 0' }}>{settings?.nama_sekolah || 'SMA CENDEKIA NUSANTARA'}</h1>
+              <p style={{ fontSize: '10px', color: '#475569', margin: 0 }}>{settings?.alamat || 'Jl. Cendekia Raya No. 88, Kota Bogor, Jawa Barat'} | NPSN {settings?.npsn || '20298765'}</p>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', fontWeight: 'bold', marginBottom: '12px' }}>
@@ -736,7 +736,7 @@ export default function StaffStudentManagement() {
               <div style={{ textAlign: 'center', width: '200px' }}>
                 <p style={{ margin: 0 }}>Bogor, {new Date().toLocaleDateString('id-ID')}</p>
                 <p style={{ margin: '0 0 50px 0' }}>Staf Administrasi Sekolah</p>
-                <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>( {settings?.nama_kepsek || 'M. Aden Jamalulael, S.Pd'} )</p>
+                <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>( {settings?.nama_kepsek || 'Drs. H. Ahmad Fauzan, M.Pd.'} )</p>
               </div>
             </div>
           </div>
@@ -746,8 +746,8 @@ export default function StaffStudentManagement() {
           <div style={{ padding: '10px' }}>
             <div style={{ textAlign: 'center', borderBottom: '2px solid #000', paddingBottom: '8px', marginBottom: '16px' }}>
               <h3 style={{ fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase', margin: 0 }}>YAYASAN PENDIDIKAN ISLAM DARUSALAM</h3>
-              <h1 style={{ fontSize: '18px', fontWeight: 'bold', textTransform: 'uppercase', margin: '4px 0' }}>{settings?.nama_sekolah || 'SMA HANURA BOGOR'}</h1>
-              <p style={{ fontSize: '10px', color: '#475569', margin: 0 }}>{settings?.alamat || 'Jl. Raya Ciampea, Kab. Bogor, Jawa Barat'} | NPSN {settings?.npsn || '20232337'}</p>
+              <h1 style={{ fontSize: '18px', fontWeight: 'bold', textTransform: 'uppercase', margin: '4px 0' }}>{settings?.nama_sekolah || 'SMA CENDEKIA NUSANTARA'}</h1>
+              <p style={{ fontSize: '10px', color: '#475569', margin: 0 }}>{settings?.alamat || 'Jl. Cendekia Raya No. 88, Kota Bogor, Jawa Barat'} | NPSN {settings?.npsn || '20298765'}</p>
             </div>
 
             <div style={{ textAlign: 'center', marginBottom: '20px' }}>
@@ -800,7 +800,7 @@ export default function StaffStudentManagement() {
               <div style={{ textAlign: 'center', width: '200px', marginLeft: 'auto' }}>
                 <p style={{ margin: 0 }}>Bogor, {new Date().toLocaleDateString('id-ID')}</p>
                 <p style={{ margin: '0 0 40px 0' }}>Staf TU / Administrasi,</p>
-                <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>( {settings?.nama_kepsek || 'M. Aden Jamalulael, S.Pd'} )</p>
+                <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>( {settings?.nama_kepsek || 'Drs. H. Ahmad Fauzan, M.Pd.'} )</p>
               </div>
             </div>
           </div>

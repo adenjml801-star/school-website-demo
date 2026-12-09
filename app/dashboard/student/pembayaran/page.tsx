@@ -127,7 +127,7 @@ export default function StudentPembayaranPage() {
       
       const anchor = document.createElement('a');
       anchor.href = blobUrl;
-      anchor.download = 'QRIS_Resmi_SMA_Hanura_Bogor.jpg';
+      anchor.download = 'QRIS_Resmi_SMA_Cendekia_Nusantara.jpg';
       document.body.appendChild(anchor);
       anchor.click();
       
@@ -329,7 +329,7 @@ export default function StudentPembayaranPage() {
                     <div className="bg-slate-50 border border-slate-200/60 p-3 rounded-xl inline-block shadow-3xs mx-auto">
                       <img 
                         src={qrisAssetUrl} 
-                        alt="QRIS Resmi SMA Hanura" 
+                        alt="QRIS Resmi SMA Cendekia Nusantara" 
                         className="w-40 h-40 bg-white mx-auto rounded-lg object-contain border border-slate-100 shadow-3xs block"
                       />
                     </div>

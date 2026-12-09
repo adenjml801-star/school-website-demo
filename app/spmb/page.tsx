@@ -84,7 +84,7 @@ export default function SpmbRegistrationPage() {
 
       if (error) {
         if (error.code === '23505') {
-          throw new Error('Nomor induk NISN ini sudah terdaftar dalam sistem data administrasi SPMB SMA Hanura!');
+          throw new Error('Nomor induk NISN ini sudah terdaftar dalam sistem data administrasi SPMB SMA Cendekia Nusantara!');
         }
         throw error;
       }
@@ -118,14 +118,14 @@ export default function SpmbRegistrationPage() {
             <div className="w-8 h-8 bg-white p-1 rounded-lg flex items-center justify-center border border-white/10 shadow-md relative">
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-                alt="Logo Kecil SMA Hanura"
+                alt="Logo Kecil SMA Cendekia Nusantara"
                 width={22}
                 height={22}
                 priority
                 className="object-contain"
               />
             </div>
-            <span className="font-extrabold text-white text-xs tracking-wider uppercase">SMA Hanura Bogor</span>
+            <span className="font-extrabold text-white text-xs tracking-wider uppercase">SMA Cendekia Nusantara</span>
           </div>
           <Link 
             href="/" 
@@ -148,7 +148,7 @@ export default function SpmbRegistrationPage() {
               <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center border border-white/10 shadow-md z-10 relative">
                 <Image
                   src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-                  alt="Logo Resmi SMA Hanura"
+                  alt="Logo Resmi SMA Cendekia Nusantara"
                   width={34}
                   height={34}
                   className="object-contain"
@@ -197,7 +197,7 @@ export default function SpmbRegistrationPage() {
               <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto border border-white/10 shadow-lg relative">
                 <Image
                   src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-                  alt="Logo Resmi SMA Hanura"
+                  alt="Logo Resmi SMA Cendekia Nusantara"
                   width={38}
                   height={38}
                   priority
@@ -207,7 +207,7 @@ export default function SpmbRegistrationPage() {
               </div>
               <div>
                 <h2 className="text-lg font-black tracking-tight">PENDAFTARAN MASUK SISWA (SPMB)</h2>
-                <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mt-0.5">SMA Hanura Bogor • TA 2026/2027</p>
+                <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mt-0.5">SMA Cendekia Nusantara • TA 2026/2027</p>
               </div>
             </div>
 
@@ -260,7 +260,7 @@ export default function SpmbRegistrationPage() {
                   <School size={14} className="text-slate-400 absolute left-3.5 top-3.5" />
                   <input 
                     type="text" 
-                    placeholder="Contoh: SMP Negeri 1 Ciampea" 
+                    placeholder="Contoh: SMP Negeri 1 Cendekia" 
                     value={formData.asal_sekolah}
                     onChange={(e) => handleInputChange('asal_sekolah', e.target.value)}
                     className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-3 py-3 text-xs font-semibold focus:outline-none focus:border-blue-400 text-white placeholder-slate-500"
@@ -317,7 +317,7 @@ export default function SpmbRegistrationPage() {
 
       {/* ================= 3. PREMIUM FOOTER ================= */}
       <footer className="text-center py-4 border-t border-white/10 bg-white/5 text-[10px] text-slate-500 font-medium tracking-wide">
-        Sistem Otomasi Akademik Terintegrasi © {new Date().getFullYear()} SMA Hanura. All Rights Reserved.
+        Sistem Otomasi Akademik Terintegrasi © {new Date().getFullYear()} SMA Cendekia Nusantara. All Rights Reserved.
       </footer>
 
     </div>

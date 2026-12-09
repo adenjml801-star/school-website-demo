@@ -158,7 +158,7 @@ export default function AbsenManualSiswaPage() {
                 YAYASAN PENDIDIKAN ISLAM DARUSALAM
               </h4>
               <h1 className="text-base font-bold uppercase text-slate-900 m-0 leading-tight">
-                LEMBAR PRESENSI KEHADIRAN SISWA SMA HANURA(MANUAL)
+                LEMBAR PRESENSI KEHADIRAN SISWA SMA Cendekia Nusantara(MANUAL)
               </h1>
               <p className="text-[9.5px] italic text-slate-600 m-0">
                 Dokumen Administrasi Kelas & Rekapitulasi Kehadiran Harian Murid &mdash; Semester Ganjil/Genap T.A. 2026/2027

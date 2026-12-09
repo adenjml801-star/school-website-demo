@@ -87,7 +87,7 @@ export default function StaffTeacherManagement() {
     teaching_subjects: [] as string[],
   });
 
-  // Master Daftar Jabatan Pendidik & Tenaga Kependidikan / Staff SMA Hanura
+  // Master Daftar Jabatan Pendidik & Tenaga Kependidikan / Staff SMA Cendekia Nusantara
   const positionsList = [
     'Kepala Sekolah',
     'Bendahara Sekolah',
@@ -100,7 +100,7 @@ export default function StaffTeacherManagement() {
     'Wakil Kepala Sekolah Bidang Humas',
     'Kepala Laboratorium Komputer',
     'Kepala Perpustakaan Sekolah',
-    'Pembina OSIS SMA Hanura'
+    'Pembina OSIS SMA Cendekia Nusantara'
   ];
 
   const classesList = ['X', 'XI', 'XII'];
@@ -642,7 +642,7 @@ export default function StaffTeacherManagement() {
             <Briefcase className="text-slate-700 w-4 h-4 stroke-[1.5]" /> Kontrol Data Induk SDM & Jabatan Staff / Guru
           </h1>
           <p className="text-xs text-slate-400 font-normal mt-0.5 m-0">
-            Atur jabatan struktural, penugasan mata pelajaran yang diampu (1–3+ mapel), wali kelas, serta alur resign SMA Hanura.
+            Atur jabatan struktural, penugasan mata pelajaran yang diampu (1–3+ mapel), wali kelas, serta alur resign SMA Cendekia Nusantara.
           </p>
         </div>
 
@@ -856,7 +856,7 @@ export default function StaffTeacherManagement() {
                 <label className="text-[10px] text-slate-400 block pl-0.5 font-normal">Nomor SK Pengangkatan / No. Ijazah</label>
                 <input
                   type="text"
-                  placeholder="Contoh: SK-HANURA/2026/08"
+                  placeholder="Contoh: SK-CENDEKIA/2026/08"
                   value={formData.no_ijazah}
                   onChange={(e) => setFormData({ ...formData, no_ijazah: e.target.value })}
                   className="w-full h-9 bg-slate-50/50 border border-slate-200 rounded-lg px-3 text-xs text-slate-800 focus:outline-none focus:border-slate-950 focus:bg-white transition-all font-normal outline-none"

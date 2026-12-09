@@ -64,9 +64,9 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
           <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 214 205">
             {/* Watermark Teks Belakang */}
             <g fill="#ffffff" opacity="0.04" fontSize="16" fontWeight="900">
-              <text x="10" y="70">HANURA</text>
+              <text x="10" y="70">CENDEKIA</text>
               <text x="30" y="115">PENDIDIK</text>
-              <text x="10" y="160">HANURA</text>
+              <text x="10" y="160">CENDEKIA</text>
             </g>
 
             {/* Aksen Lengkungan Merah Kanan Atas */}
@@ -98,7 +98,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
               />
             </div>
             <div className="flex flex-col leading-none text-white">
-              <span className="text-[8.5px] font-black tracking-wider">SMA HANURA</span>
+              <span className="text-[8.5px] font-black tracking-wider">SMA Cendekia Nusantara</span>
               <span className="text-[5px] font-medium text-slate-200 tracking-tight">BOGOR • INDONESIA</span>
             </div>
           </div>
@@ -181,7 +181,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
                   <td className="text-slate-500 font-semibold py-0.2 align-top">Mail</td>
                   <td className="text-center py-0.2 align-top">:</td>
                   <td className="font-sans text-slate-800 truncate max-w-[95px] py-0.2 pl-0.5 align-top">
-                    {teacher.email || 'info@smahanura.com'}
+                    {teacher.email || 'info@smacendekianusantara.sch.id'}
                   </td>
                 </tr>
               </tbody>
@@ -214,10 +214,10 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
             YAYASAN PENDIDIKAN ISLAM DARUSALAM
           </div>
           <div className="text-[5.8px] font-extrabold text-white uppercase tracking-tight leading-tight">
-            SEKOLAH MENENGAH ATAS (SMA) HANURA
+            SEKOLAH MENENGAH ATAS (SMA) CENDEKIA NUSANTARA
           </div>
           <div className="text-[4.2px] font-medium text-slate-100 leading-tight">
-            TERAKREDITASI -BAP. S/M. NPSN 20232337
+            TERAKREDITASI -BAP. S/M. NPSN 20298765
           </div>
         </div>
 
@@ -289,7 +289,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
 
         {/* CATATAN RESMI */}
         <div className="bg-[#f2f5f8] px-2 py-1.5 rounded-xl text-[5.8px] text-[#5a6e7f] leading-tight my-1 border border-slate-100">
-          <p className="m-0">* Kartu ini berlaku selama menjadi Tenaga Pendidik aktif di SMA Hanura.</p>
+          <p className="m-0">* Kartu ini berlaku selama menjadi Tenaga Pendidik aktif di SMA Cendekia Nusantara.</p>
           <p className="m-0 mt-0.5">* Digunakan untuk verifikasi kepegawaian & presensi kehadiran.</p>
         </div>
 
@@ -327,7 +327,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
 
       {/* FOOTER BAR */}
       <div className="flex h-3.5 text-[5.8px] font-semibold shrink-0">
-        <div className="bg-[#0b5394] text-white px-2.5 flex items-center tracking-wide">www.smahanura.com</div>
+        <div className="bg-[#0b5394] text-white px-2.5 flex items-center tracking-wide">www.smacendekianusantara.sch.id</div>
         <div className="bg-[#d92525] flex-1"></div>
       </div>
     </div>

@@ -23,19 +23,19 @@ export async function POST(request: Request) {
       const emailTransporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
-          user: 'cliperpemula21@gmail.com', 
+          user: 'noreply@smacendekianusantara.sch.id', 
           pass: 'pdogqfiixomsghzj',          
         },
       });
 
       const mailOptions = {
-        from: '"Sistem Otoritas SMA Hanura" <cliperpemula21@gmail.com>',
+        from: '"Sistem Otoritas SMA Cendekia Nusantara" <noreply@smacendekianusantara.sch.id>',
         to: target.trim(),
         subject: `[KODE OTP] Otentikasi Akses Portal - ${generatedOtp}`,
         html: `
           <div style="font-family: sans-serif; padding: 25px; background-color: #f8fafc; border-radius: 20px; color: #1e293b; max-width: 500px; margin: auto; border: 1px solid #e2e8f0;">
             <h2 style="color: #0f172a; margin-bottom: 5px;">Verifikasi Keamanan Akun</h2>
-            <p style="font-size: 13px; color: #64748b;">Halo, Anda sedang melakukan verifikasi identitas resmi di jaringan sistem informasi SMA Hanura.</p>
+            <p style="font-size: 13px; color: #64748b;">Halo, Anda sedang melakukan verifikasi identitas resmi di jaringan sistem informasi SMA Cendekia Nusantara.</p>
             <div style="margin: 20px 0; padding: 15px; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center;">
               <span style="font-size: 10px; font-weight: 800; color: #94a3b8; tracking-width: 1px; display: block; margin-bottom: 5px; text-transform: uppercase;">KODE OTP KEAMANAN</span>
               <h1 style="font-size: 32px; font-family: monospace; font-weight: 900; color: #2563eb; letter-spacing: 6px; margin: 0;">${generatedOtp}</h1>

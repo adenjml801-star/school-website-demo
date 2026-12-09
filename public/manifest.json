@@ -1,7 +1,7 @@
 {
-  "name": "SMA Hanura Bogor",
-  "short_name": "SMA Hanura",
-  "description": "Portal Aplikasi & Sistem Informasi SMA Hanura",
+  "name": "SMA Cendekia Nusantara",
+  "short_name": "SMA Cendekia Nusantara",
+  "description": "Portal Aplikasi & Sistem Informasi SMA Cendekia Nusantara",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

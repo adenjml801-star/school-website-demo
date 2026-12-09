@@ -65,9 +65,9 @@ export default function StudentDigitalCardPage() {
   const logoUrl = settings?.logo_url || "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png";
   const stempelUrl = settings?.stempel_url || '/logo/stempel.png';
   const ttdUrl = settings?.ttd_kepsek_url || '/logo/tandatangan.png';
-  const namaSekolah = settings?.nama_sekolah || 'SMA HANURA';
+  const namaSekolah = settings?.nama_sekolah || 'SMA Cendekia Nusantara';
   const namaKepsek = settings?.nama_kepsek || 'M. ADEN JAMALULAEL, S.Pd';
-  const alamatSekolah = settings?.alamat_sekolah || 'Jl. Cibanteng, Kp. Babakan Kemang, Cihideung Udik, Kab. Bogor';
+  const alamatSekolah = settings?.alamat_sekolah || 'Jl. Cendekia Raya No. 88, Kota Bogor';
 
   const nisnVal = student?.nisn || '0000000000';
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(nisnVal)}`;
@@ -123,7 +123,7 @@ export default function StudentDigitalCardPage() {
               <div className="bg-[#023c59] px-2 py-1 flex items-center justify-between text-white shrink-0 gap-1">
                 <img src={logoUrl} width={24} height={24} alt="Logo" className="w-6 h-6 object-contain shrink-0" />
                 <div className="text-center space-y-0 min-w-0 flex-1">
-                  <div className="text-[6.5px] font-bold text-slate-300 uppercase tracking-tight leading-tight truncate">YAYASAN PENDIDIKAN ISLAM DARUSSALAM</div>
+                  <div className="text-[6.5px] font-bold text-slate-300 uppercase tracking-tight leading-tight truncate">Yayasan Pendidikan Cendekia Nusantara</div>
                   <div className="text-[11px] font-bold tracking-wide leading-tight uppercase truncate">{namaSekolah}</div>
                   <div className="text-[5px] text-slate-300 leading-tight truncate">{alamatSekolah}</div>
                 </div>
@@ -199,7 +199,7 @@ export default function StudentDigitalCardPage() {
 
               {/* FOOTER STRIP */}
               <div className="flex h-2.5 text-[6.5px] font-bold shrink-0">
-                <div className="bg-[#ffcc00] text-[#023c59] px-2 flex items-center">www.smahanura.com</div>
+                <div className="bg-[#ffcc00] text-[#023c59] px-2 flex items-center">www.smacendekianusantara.sch.id</div>
                 <div className="bg-[#023c59] flex-1"></div>
               </div>
 

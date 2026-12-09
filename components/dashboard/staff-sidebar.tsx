@@ -56,7 +56,7 @@ export function StaffSidebar() {
           <div className="w-8 h-8 bg-white p-1 rounded-lg flex items-center justify-center border border-slate-200 shadow-3xs relative">
             <Image
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-              alt="Logo Resmi SMA Hanura"
+              alt="Logo Resmi SMA Cendekia Nusantara"
               width={22}
               height={22}
               priority
@@ -64,7 +64,7 @@ export function StaffSidebar() {
             />
           </div>
           <div>
-            <span className="font-black text-slate-900 text-xs block tracking-tight uppercase">SMA HANURA</span>
+            <span className="font-black text-slate-900 text-xs block tracking-tight uppercase">SMA Cendekia Nusantara</span>
             <span className="text-[9px] font-black text-blue-600 uppercase tracking-wider block -mt-0.5">Sistem Administrasi</span>
           </div>
         </div>
@@ -91,7 +91,7 @@ export function StaffSidebar() {
             <div className="w-9 h-9 bg-white p-1.5 rounded-xl flex items-center justify-center border border-slate-200 shadow-3xs relative">
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-                alt="Logo Resmi SMA Hanura"
+                alt="Logo Resmi SMA Cendekia Nusantara"
                 width={26}
                 height={26}
                 priority
@@ -99,7 +99,7 @@ export function StaffSidebar() {
               />
             </div>
             <div>
-              <p className="font-black text-slate-900 text-xs tracking-tight uppercase">SMA HANURA</p>
+              <p className="font-black text-slate-900 text-xs tracking-tight uppercase">SMA Cendekia Nusantara</p>
               <p className="text-[9px] font-black text-blue-600 uppercase tracking-widest mt-0.5">Pusat Operasional</p>
             </div>
           </div>

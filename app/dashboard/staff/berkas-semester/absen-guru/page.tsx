@@ -22,7 +22,7 @@ interface TeacherRecord {
 
 // Data Dummy Fallback jika database Supabase belum terisi / nama tabel beda
 const DUMMY_TEACHERS: TeacherRecord[] = [
-  { id: '1', name: 'M. Aden Jamalulael, S.Pd', nip: '19850714 201001 1 003', mapel: 'Kepala Sekolah / Matematika', jabatan: 'Kepala Sekolah' },
+  { id: '1', name: 'Drs. H. Ahmad Fauzan, M.Pd.', nip: '19850714 201001 1 003', mapel: 'Kepala Sekolah / Matematika', jabatan: 'Kepala Sekolah' },
   { id: '2', name: 'Ahmad Fauzi, S.Pd', nip: '19880312 201402 1 005', mapel: 'Bahasa Indonesia', jabatan: 'Wakasek Kurikulum' },
   { id: '3', name: 'Siti Nurhaliza, S.Si', nip: '19910520 201803 2 008', mapel: 'Fisika & Biologi', jabatan: 'Guru Pengajar' },
   { id: '4', name: 'Budi Santoso, S.Kom', nip: '19931104 202001 1 012', mapel: 'Informatika / IT', jabatan: 'Koor Sarpras' },
@@ -39,7 +39,7 @@ export default function AbsenGuruFolderPage() {
   const [selectedYear, setSelectedYear] = useState<number>(2026);
   
   const [kepsekInfo, setKepsekInfo] = useState<{ name: string; nip: string }>({
-    name: 'M. Aden Jamalulael, S.Pd',
+    name: 'Drs. H. Ahmad Fauzan, M.Pd.',
     nip: '19850714 201001 1 003'
   });
 
@@ -214,7 +214,7 @@ export default function AbsenGuruFolderPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', fontSize: '9.5px', padding: '4px 0', marginBottom: '8px', borderTop: '1px solid #000', borderBottom: '1px solid #000' }}>
           <div>
-            <p style={{ margin: 0 }}>Satuan Pendidikan : <strong>SMA Hanura Bogor</strong></p>
+            <p style={{ margin: 0 }}>Satuan Pendidikan : <strong>SMA Cendekia Nusantara</strong></p>
             <p style={{ margin: 0 }}>Jumlah Guru/Staf : <strong>{teachers.length} Pegawai</strong></p>
           </div>
           <div>
@@ -275,7 +275,7 @@ export default function AbsenGuruFolderPage() {
           </div>
           <div style={{ textAlign: 'center' }}>
             <p style={{ margin: 0 }}>Bogor, ......... {selectedMonth} {selectedYear}</p>
-            <p style={{ margin: 0, fontWeight: 'bold' }}>Kepala SMA Hanura Bogor,</p>
+            <p style={{ margin: 0, fontWeight: 'bold' }}>Kepala SMA Cendekia Nusantara,</p>
             <div style={{ height: '35px' }}></div>
             <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>( {kepsekInfo.name} )</p>
             {kepsekInfo.nip && kepsekInfo.nip !== '-' && (

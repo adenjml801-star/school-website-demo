@@ -30,7 +30,7 @@ export default function BeritaPage() {
                 Berita & Informasi
               </h1>
               <p className="text-lg text-muted-foreground mb-8">
-                Ikuti berita terbaru dan informasi kegiatan dari SMA Hanura
+                Ikuti berita terbaru dan informasi kegiatan dari SMA Cendekia Nusantara
               </p>
               <div className="relative max-w-md mx-auto">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />

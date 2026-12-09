@@ -22,7 +22,7 @@ interface RoomData {
   capacity: number;
 }
 
-const DASHBOARD_UJIAN_URL = 'https://smahanura.com/dashboard/staff/ujian';
+const DASHBOARD_UJIAN_URL = 'https://smacendekianusantara.sch.id/dashboard/staff/ujian';
 
 const isAlumniStudent = (st: any): boolean => {
   if (!st) return false;
@@ -193,8 +193,8 @@ export default function CetakStikerPage() {
   const handleBackToUjian = () => {
     if (
       typeof window !== 'undefined' &&
-      (window.location.hostname === 'smahanura.com' ||
-        window.location.hostname.endsWith('.smahanura.com'))
+      (window.location.hostname === 'smacendekianusantara.sch.id' ||
+        window.location.hostname.endsWith('.smacendekianusantara.sch.id'))
     ) {
       window.location.href = DASHBOARD_UJIAN_URL;
     } else {
@@ -313,7 +313,7 @@ export default function CetakStikerPage() {
                         ASESMEN SUMATIF AKHIR SEMESTER
                       </h3>
                       <h4 className="text-[8px] font-bold uppercase m-0 leading-none text-blue-950 mt-0.5">
-                        SMA HANURA BOGOR
+                        SMA CENDEKIA NUSANTARA
                       </h4>
                     </div>
 
@@ -373,7 +373,7 @@ export default function CetakStikerPage() {
 
                     <div className="border-t border-slate-300 pt-0.5 flex justify-between items-center text-[6px] font-semibold text-slate-500">
                       <span>NISN: {stiker.nisn}</span>
-                      <span>smahanura.com</span>
+                      <span>smacendekianusantara.sch.id</span>
                     </div>
                   </div>
                 ))}

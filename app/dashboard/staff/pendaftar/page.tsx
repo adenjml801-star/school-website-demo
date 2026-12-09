@@ -244,7 +244,7 @@ export default function StaffPendaftarSPMBPage() {
             </div>
             <div className="space-y-0.5">
               <h1 className="text-lg text-slate-900 tracking-tight m-0 font-normal">Data Pendaftar Baru Resmi (SPMB)</h1>
-              <p className="text-slate-400 text-xs font-normal m-0">{settings?.nama_sekolah || 'SMA HANURA BOGOR'} • Seleksi Berkas Calon Siswa Baru</p>
+              <p className="text-slate-400 text-xs font-normal m-0">{settings?.nama_sekolah || 'SMA CENDEKIA NUSANTARA'} • Seleksi Berkas Calon Siswa Baru</p>
             </div>
           </div>
           <div className="bg-slate-950 text-white px-4 h-8 flex items-center rounded-lg text-xs font-mono shadow-3xs border-none">
@@ -393,7 +393,7 @@ export default function StaffPendaftarSPMBPage() {
             <form onSubmit={handleMigrasiKeKelasX} className="p-5 space-y-3.5 font-normal">
               <div className="space-y-1">
                 <label className="text-[10px] text-slate-400 uppercase tracking-wide block pl-0.5 font-normal">Asal Sekolah / SMP</label>
-                <input type="text" placeholder="Contoh: SMPN 1 Ciampea" value={formAsalSmp} onChange={(e) => setFormAsalSmp(e.target.value)} className="w-full h-9 bg-slate-50/50 border border-slate-200 rounded-lg px-3 text-xs text-slate-800 focus:outline-none focus:border-slate-950 focus:bg-white transition-all outline-none font-normal" required />
+                <input type="text" placeholder="Contoh: SMPN 1 Cendekia" value={formAsalSmp} onChange={(e) => setFormAsalSmp(e.target.value)} className="w-full h-9 bg-slate-50/50 border border-slate-200 rounded-lg px-3 text-xs text-slate-800 focus:outline-none focus:border-slate-950 focus:bg-white transition-all outline-none font-normal" required />
               </div>
 
               <div className="grid grid-cols-2 gap-3">

@@ -17,20 +17,20 @@ const contactInfo = [
   { 
     icon: MapPin, 
     title: 'Alamat Kampus', 
-    value: 'Kp. Babakan Kemang RT 01/04, Desa Cihideung Udik, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat 16620',
+    value: 'Jl. Cendekia Raya No. 88, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16121',
     link: MAPS_URL
   },
   { 
     icon: Phone, 
     title: 'WhatsApp Administrasi', 
-    value: '0895-4035-93159', 
-    link: 'https://wa.me/62895403593159?text=Halo%20Admin%20SMA%20Hanura' 
+    value: '0812-9900-8877', 
+    link: 'https://wa.me/6281299008877?text=Halo%20Admin%20SMA%20Cendekia%20Nusantara' 
   },
   { 
     icon: Mail, 
     title: 'Email Resmi Lembaga', 
-    value: 'smahanura11@gmail.com', 
-    link: 'mailto:smahanura11@gmail.com' 
+    value: 'info@smacendekianusantara.sch.id', 
+    link: 'mailto:info@smacendekianusantara.sch.id' 
   },
   { 
     icon: Clock, 
@@ -43,7 +43,7 @@ export default function KontakPage() {
   const handleSubmitMessage = (e: React.FormEvent) => {
     e.preventDefault();
     // Handler statis untuk form kirim pesan
-    alert('Terima kasih! Pesan Anda telah terekam di sistem simulasi internal SMA Hanura.');
+    alert('Terima kasih! Pesan Anda telah terekam di sistem simulasi internal SMA Cendekia Nusantara.');
   };
 
   return (
@@ -66,7 +66,7 @@ export default function KontakPage() {
                 <div className="relative w-20 h-20 bg-white p-3 rounded-2xl border border-white/10 shadow-2xl">
                   <Image
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-                    alt="Logo SMA Hanura"
+                    alt="Logo SMA Cendekia Nusantara"
                     width={64}
                     height={64}
                     className="object-contain"
@@ -132,7 +132,7 @@ export default function KontakPage() {
                   <div className="relative aspect-video w-full bg-slate-100 rounded-xl overflow-hidden shadow-inner">
                     <Image
                       src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gedung%20sekolah.png-dYtt6Sr0v9UGWbhjza1vLoFliOdal9.jpeg"
-                      alt="Peta Lokasi Kampus SMA Hanura"
+                      alt="Peta Lokasi Kampus SMA Cendekia Nusantara"
                       fill
                       className="object-cover opacity-30 mix-blend-luminosity group-hover:scale-102 transition-transform duration-300"
                     />
@@ -142,7 +142,7 @@ export default function KontakPage() {
                         <MapPin size={18} />
                       </div>
                       <p className="text-xs font-black text-slate-900 uppercase tracking-tight">Koordinat Google Maps</p>
-                      <p className="text-[10px] text-slate-500 font-bold mt-0.5">Kecamatan Ciampea, Kabupaten Bogor</p>
+                      <p className="text-[10px] text-slate-500 font-bold mt-0.5">Kecamatan Bogor Tengah, Kota Bogor</p>
                     </div>
                   </div>
                   

@@ -193,10 +193,10 @@ function CetakKelengkapanContent() {
 
   const handleBack = () => {
     if (
-      window.location.hostname === 'smahanura.com' ||
-      window.location.hostname.endsWith('.smahanura.com')
+      window.location.hostname === 'smacendekianusantara.sch.id' ||
+      window.location.hostname.endsWith('.smacendekianusantara.sch.id')
     ) {
-      window.location.href = 'https://smahanura.com/dashboard/staff/ujian';
+      window.location.href = 'https://smacendekianusantara.sch.id/dashboard/staff/ujian';
     } else {
       router.push('/dashboard/staff/ujian');
     }
@@ -344,7 +344,7 @@ function CetakKelengkapanContent() {
               </div>
 
               <div className="border-t-2 border-slate-900 pt-3 text-xs font-bold uppercase tracking-wider">
-                PANITIA PELAKSANAAN UJIAN SATUAN PENDIDIKAN &bull; SMA HANURA BOGOR
+                PANITIA PELAKSANAAN UJIAN SATUAN PENDIDIKAN &bull; SMA CENDEKIA NUSANTARA
               </div>
             </div>
           ))}
@@ -458,7 +458,7 @@ function CetakKelengkapanContent() {
                         PENILAIAN TENGAH SEMESTER
                       </h4>
                       <p className="text-[7.5px] font-bold uppercase text-slate-800 m-0 leading-none mt-0.5">
-                        SMA HANURA BOGOR
+                        SMA CENDEKIA NUSANTARA
                       </p>
                     </div>
 
@@ -619,7 +619,7 @@ function CetakKelengkapanContent() {
               <div className="border-y-2 border-slate-900 py-2 text-center mb-4">
                 <h2 className="text-sm font-black uppercase m-0 tracking-wide">TATA TERTIB PESERTA UJIAN</h2>
                 <p className="text-[10px] font-bold text-slate-700 m-0 uppercase">
-                  SMA HANURA BOGOR &bull; T.A. 2026/2027
+                  SMA CENDEKIA NUSANTARA &bull; T.A. 2026/2027
                 </p>
               </div>
 
@@ -671,7 +671,7 @@ function CetakKelengkapanContent() {
             </div>
 
             <p className="text-xs font-bold uppercase text-slate-900 m-0 tracking-wider">
-              PANITIA UJIAN SATUAN PENDIDIKAN &bull; SMA HANURA BOGOR
+              PANITIA UJIAN SATUAN PENDIDIKAN &bull; SMA CENDEKIA NUSANTARA
             </p>
           </div>
         )}
@@ -698,7 +698,7 @@ function CetakKelengkapanContent() {
             </div>
 
             <p className="text-xs font-bold uppercase text-slate-900 m-0 tracking-wider">
-              SMA HANURA BOGOR &bull; TAHUN PELAJARAN 2026/2027
+              SMA CENDEKIA NUSANTARA &bull; TAHUN PELAJARAN 2026/2027
             </p>
           </div>
         )}
@@ -711,7 +711,7 @@ function CetakKelengkapanContent() {
                 <div>
                   <div className="border-b-2 border-slate-900 pb-1 mb-2 text-center">
                     <h3 className="text-[10px] font-bold uppercase m-0">SURAT IZIN KHUSUS UJIAN</h3>
-                    <p className="text-[7.5px] text-slate-600 m-0">SMA HANURA BOGOR &bull; NO: TU-IZIN-2026</p>
+                    <p className="text-[7.5px] text-slate-600 m-0">SMA CENDEKIA NUSANTARA &bull; NO: TU-IZIN-2026</p>
                   </div>
 
                   <div className="space-y-2 font-semibold">

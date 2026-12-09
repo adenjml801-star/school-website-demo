@@ -48,7 +48,7 @@ export default function TeacherPengumumanPage() {
         </div>
         <div className="space-y-0.5">
           <h1 className="text-lg font-semibold text-slate-900 m-0 tracking-tight">Papan Informasi Pusat</h1>
-          <p className="text-xs text-slate-400 font-normal m-0">Maklumat, regulasi, dan nota dinas resmi internal SMA Hanura Bogor.</p>
+          <p className="text-xs text-slate-400 font-normal m-0">Maklumat, regulasi, dan nota dinas resmi internal SMA Cendekia Nusantara.</p>
         </div>
       </div>
 

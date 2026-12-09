@@ -31,15 +31,15 @@ const misiSekolah = [
 ];
 
 const dataIdentitas = [
-  { label: 'Nama Sekolah', value: 'SMA Hanura' },
-  { label: 'NPSN', value: '20232337' },
+  { label: 'Nama Sekolah', value: 'SMA Cendekia Nusantara' },
+  { label: 'NPSN', value: '20298765' },
   { label: 'Status Sekolah', value: 'Swasta' },
-  { label: 'Lembaga Naungan', value: 'Yayasan Pendidikan Islam Darussalam' },
+  { label: 'Lembaga Naungan', value: 'Yayasan Pendidikan Cendekia Nusantara' },
   { label: 'Tahun Berdiri', value: '2000 (SK Pendirian)' },
   { label: 'Izin Operasional', value: '2002 (SK Operasional)' },
   { label: 'Status Terakreditasi', value: 'Terakreditasi B' },
   { label: 'Luas Lahan Kampus', value: '± 17.360 m²' },
-  { label: 'Alamat Lengkap', value: 'Jl. Babakan Kemang, Desa Cihideung Udik, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat' },
+  { label: 'Alamat Lengkap', value: 'Jl. Cendekia Raya No. 88, Kec. Bogor Tengah, Kota Bogor, Jawa Barat' },
 ];
 
 const facilities = [
@@ -69,7 +69,7 @@ export default function ProfilPage() {
           <div className="absolute inset-0 opacity-[0.12] pointer-events-none">
             <Image
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gedung%20sekolah.png-dYtt6Sr0v9UGWbhjza1vLoFliOdal9.jpeg"
-              alt="Gedung SMA Hanura Backdrop"
+              alt="Gedung SMA Cendekia Nusantara Backdrop"
               fill
               className="object-cover object-center"
               priority
@@ -84,7 +84,7 @@ export default function ProfilPage() {
                 <div className="relative w-24 h-24 bg-white/5 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 shadow-xl">
                   <Image
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
-                    alt="Logo Resmi SMA Hanura"
+                    alt="Logo Resmi SMA Cendekia Nusantara"
                     width={80}
                     height={80}
                     className="object-contain"
@@ -97,7 +97,7 @@ export default function ProfilPage() {
                   Informasi Lembaga
                 </span>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-                  Profil Resmi SMA Hanura
+                  Profil Resmi SMA Cendekia Nusantara
                 </h1>
               </div>
 
@@ -107,7 +107,7 @@ export default function ProfilPage() {
               </div>
 
               <p className="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed max-w-3xl mx-auto font-medium text-pretty">
-                SMA Hanura hadir sebagai satuan lembaga pendidikan swasta menengah atas yang berfokus penuh pada pembentukan generasi peserta didik yang berakhlak mulia, berprestasi unggul, disiplin tinggi, serta cakap beradaptasi dengan laju perkembangan teknologi siber.
+                SMA Cendekia Nusantara hadir sebagai satuan lembaga pendidikan swasta menengah atas yang berfokus penuh pada pembentukan generasi peserta didik yang berakhlak mulia, berprestasi unggul, disiplin tinggi, serta cakap beradaptasi dengan laju perkembangan teknologi siber.
               </p>
             </div>
           </div>
@@ -150,13 +150,13 @@ export default function ProfilPage() {
                 <h2 className="text-xl font-extrabold text-slate-950 tracking-tight">Sejarah Singkat Sekolah</h2>
                 <div className="text-xs md:text-sm text-slate-600 leading-relaxed text-justify space-y-4 font-medium">
                   <p>
-                    SMA Hanura merupakan sekolah menengah atas swasta yang berlokasi resmi di kawasan Desa Cihideung Udik, Kecamatan Ciampea, Kabupaten Bogor, Provinsi Jawa Barat. Lembaga operasional pendidikan ini berada seutuhnya di bawah naungan resmi badan hukum Yayasan Pendidikan Islam Darussalam.
+                    SMA Cendekia Nusantara merupakan sekolah menengah atas swasta yang berlokasi resmi di kawasan Kelurahan Pabaton, Kecamatan Bogor Tengah, Kota Bogor, Provinsi Jawa Barat. Lembaga operasional pendidikan ini berada seutuhnya di bawah naungan resmi badan hukum Yayasan Pendidikan Cendekia Nusantara.
                   </p>
                   <p>
                     Sekolah ini didirikan secara sah didasarkan pada ketetapan dokumen yuridis negara yakni <strong>SK Pendirian Nomor: 732/102.5.9/PR/2000 tertanggal 8 Agustus 2000</strong>. Selanjutnya, jalannya operasional teknis layanan pembelajaran harian resmi dikukuhkan melalui terbitnya <strong>SK Operasional Nomor: 420/249/Kpts/Huk/2002 tertanggal 8 Agustus 2002</strong>.
                   </p>
                   <p>
-                    Sejak masa awal berdirinya, SMA Hanura memegang teguh komitmen luhur untuk menyelenggarakan program pengajaran formal yang menyeimbangkan antara pembentukan integritas karakter, penanaman nilai-nilai keagamaan madani, pencapaian prestasi akademik, serta pembekalan kecakapan praktis siswa guna menyongsong tantangan perkembangan zaman. Hingga periode saat ini, SMA Hanura konsisten berkembang melayani kebutuhan edukasi masyarakat wilayah Ciampea dan sekitarnya.
+                    Sejak masa awal berdirinya, SMA Cendekia Nusantara memegang teguh komitmen luhur untuk menyelenggarakan program pengajaran formal yang menyeimbangkan antara pembentukan integritas karakter, penanaman nilai-nilai keagamaan madani, pencapaian prestasi akademik, serta pembekalan kecakapan praktis siswa guna menyongsong tantangan perkembangan zaman. Hingga periode saat ini, SMA Cendekia Nusantara konsisten berkembang melayani kebutuhan edukasi masyarakat wilayah Bogor dan sekitarnya.
                   </p>
                 </div>
               </div>
@@ -166,7 +166,7 @@ export default function ProfilPage() {
                 <div className="relative aspect-video rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-3xs">
                   <Image
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/upacara-BNwS7A8ao768xQGMsq3SN7yOw5BNBR.jpeg"
-                    alt="Kegiatan Upacara Penegakan Karakter Karakter Disiplin SMA Hanura"
+                    alt="Kegiatan Upacara Penegakan Karakter Karakter Disiplin SMA Cendekia Nusantara"
                     fill
                     className="object-cover"
                   />
@@ -182,7 +182,7 @@ export default function ProfilPage() {
                 <span>Pernyataan Resmi Independensi Identitas Lembaga</span>
               </div>
               <p className="leading-relaxed text-justify">
-                Manajemen SMA Hanura menegaskan secara terbuka bahwa lembaga satuan pendidikan ini <strong>TIDAK MEMILIKI hubungan, keterikatan struktural, afiliasi organisatoris, maupun kepentingan politik praktis apa pun dengan Partai Hati Nurani Rakyat (Partai HANURA)</strong>. Penggunaan nama "Hanura" murni merupakan identitas legal independen satuan lembaga pendidikan yang bernaung di bawah Yayasan Pendidikan Islam Darussalam, dan nomenklatur tersebut telah digunakan secara resmi sejak dokumen pendirian sekolah diterbitkan pada tahun 2000 (jauh sebelum entitas politik tersebut dibentuk di tanah air).
+                Manajemen SMA Cendekia Nusantara menegaskan secara terbuka bahwa lembaga satuan pendidikan ini <strong>TIDAK MEMILIKI hubungan, keterikatan struktural, afiliasi organisatoris, maupun kepentingan politik praktis apa pun dengan organisasi politik mana pun</strong>. SMA Cendekia Nusantara berkomitmen penuh menjaga netralitas lingkungan pendidikan serta berfokus pada pengembangan potensi akademik, karakter, dan literasi digital peserta didik.
               </p>
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function ProfilPage() {
             
             <div className="text-center space-y-1.5 max-w-md mx-auto">
               <span className="text-[10px] font-bold text-blue-700 uppercase tracking-widest block">Prinsip Haluan Kelembagaan</span>
-              <h2 className="text-xl md:text-2xl font-bold text-slate-950 tracking-tight">Visi Dan Misi SMA Hanura</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-slate-950 tracking-tight">Visi Dan Misi SMA Cendekia Nusantara</h2>
               <div className="h-0.5 w-10 bg-blue-700 mx-auto mt-2" />
             </div>
 
@@ -266,7 +266,7 @@ export default function ProfilPage() {
           <div className="container mx-auto px-4 max-w-5xl space-y-12">
             <div className="text-center space-y-1 max-w-xl mx-auto">
               <h2 className="text-xl font-bold text-slate-950 tracking-tight">Sarana Prasarana Pokok</h2>
-              <p className="text-xs font-medium text-slate-400 leading-relaxed">SMA Hanura menyediakan berbagai fasilitas pokok penunjang operasional pembelajaran harian murid.</p>
+              <p className="text-xs font-medium text-slate-400 leading-relaxed">SMA Cendekia Nusantara menyediakan berbagai fasilitas pokok penunjang operasional pembelajaran harian murid.</p>
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-5">
@@ -295,7 +295,7 @@ export default function ProfilPage() {
                 <div className="relative aspect-video w-full bg-slate-100 overflow-hidden">
                   <Image
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gedung%20sekolah.png-dYtt6Sr0v9UGWbhjza1vLoFliOdal9.jpeg"
-                    alt="Gedung Utama SMA Hanura"
+                    alt="Gedung Utama SMA Cendekia Nusantara"
                     fill
                     className="object-cover group-hover:scale-103 transition-transform duration-300"
                   />
@@ -310,7 +310,7 @@ export default function ProfilPage() {
                 <div className="relative aspect-video w-full bg-slate-100 overflow-hidden">
                   <Image
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/upacara-BNwS7A8ao768xQGMsq3SN7yOw5BNBR.jpeg"
-                    alt="Kegiatan Upacara Bendera SMA Hanura"
+                    alt="Kegiatan Upacara Bendera SMA Cendekia Nusantara"
                     fill
                     className="object-cover group-hover:scale-103 transition-transform duration-300"
                   />
@@ -325,7 +325,7 @@ export default function ProfilPage() {
                 <div className="relative aspect-video w-full bg-slate-100 overflow-hidden">
                   <Image
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/lab%20sekolah-Qy6e17pPzQQGKMjb8fnYaCBQVjMrEe.jpeg"
-                    alt="Laboratorium Komputer SMA Hanura"
+                    alt="Laboratorium Komputer SMA Cendekia Nusantara"
                     fill
                     className="object-cover group-hover:scale-103 transition-transform duration-300"
                   />

@@ -19,7 +19,7 @@ export function NewsSection() {
               Berita Terkini
             </h2>
             <p className="text-gray-600">
-              Informasi dan kegiatan terbaru dari SMA Hanura
+              Informasi dan kegiatan terbaru dari SMA Cendekia Nusantara
             </p>
           </div>
           <Link href="/berita">

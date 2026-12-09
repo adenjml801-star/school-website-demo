@@ -41,7 +41,7 @@ export default function JurnalKBMFolderPage() {
 
   // State Kepala Sekolah
   const [kepsekInfo, setKepsekInfo] = useState<{ name: string; nip: string }>({
-    name: 'M. Aden Jamalulael, S.Pd',
+    name: 'Drs. H. Ahmad Fauzan, M.Pd.',
     nip: '19850714 201001 1 003'
   });
 
@@ -138,7 +138,7 @@ export default function JurnalKBMFolderPage() {
                 <BookOpen className="text-amber-600 w-4 h-4 stroke-[1.5]" /> Jurnal Harian Guru (Kurikulum Merdeka)
               </h1>
               <p className="text-xs text-slate-400 font-normal mt-0.5 m-0">
-                Format Cetak Buku Agenda KBM Deep Learning SMA Hanura Bogor.
+                Format Cetak Buku Agenda KBM Deep Learning SMA Cendekia Nusantara.
               </p>
             </div>
           </div>
@@ -227,7 +227,7 @@ export default function JurnalKBMFolderPage() {
             JURNAL HARIAN GURU KURIKULUM MERDEKA (Deep Learning)
           </h2>
           <h1 style={{ fontSize: '13px', fontWeight: 'bold', textTransform: 'uppercase', margin: '2px 0 0 0', fontFamily: 'serif' }}>
-            SMA HANURA BOGOR
+            SMA CENDEKIA NUSANTARA
           </h1>
           <p style={{ fontSize: '10px', fontWeight: 'bold', margin: '2px 0 0 0', fontFamily: 'serif' }}>
             TP {tahunAjaran}
@@ -286,7 +286,7 @@ export default function JurnalKBMFolderPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '20px', fontSize: '10px', fontFamily: 'sans-serif' }}>
           <div style={{ textAlign: 'center', width: '220px' }}>
             <p style={{ margin: 0 }}>Mengetahui,</p>
-            <p style={{ margin: 0 }}>Kepala SMA HANURA BOGOR</p>
+            <p style={{ margin: 0 }}>Kepala SMA CENDEKIA NUSANTARA</p>
             <div style={{ height: '55px' }}></div>
             <p style={{ margin: 0, fontWeight: 'bold' }}>{kepsekInfo.name}</p>
             <p style={{ margin: '1px 0 0 0', fontSize: '9px' }}>NIP. {kepsekInfo.nip}</p>

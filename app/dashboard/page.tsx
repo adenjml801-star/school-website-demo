@@ -7,7 +7,7 @@ export default function DashboardPage() {
         </div>
         <h1 className="text-sm font-black text-slate-800 uppercase tracking-wider">Dashboard Utama</h1>
         <p className="text-xs text-slate-400 mt-1 font-medium">
-          Sistem Manajemen Akademik Terpadu SMA Hanura Bogor. Silakan akses portal resmi sesuai hak akses Anda.
+          Sistem Manajemen Akademik Terpadu SMA Cendekia Nusantara. Silakan akses portal resmi sesuai hak akses Anda.
         </p>
       </div>
     </div>

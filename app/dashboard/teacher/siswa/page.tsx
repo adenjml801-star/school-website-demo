@@ -93,7 +93,7 @@ export default function TeacherStudentDirectory() {
             <Users className="text-slate-700 w-4 h-4 stroke-[2]" /> Direktori Data Induk Siswa
           </h1>
           <p className="text-xs text-slate-400 font-normal m-0 mt-0.5">
-            Hak Akses Pendidik: Informasi profil biodata resmi pangkalan data siswa aktif SMA Hanura Bogor.
+            Hak Akses Pendidik: Informasi profil biodata resmi pangkalan data siswa aktif SMA Cendekia Nusantara.
           </p>
         </div>
 

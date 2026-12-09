@@ -39,9 +39,9 @@ export default function StudentCard({ student }: StudentCardProps) {
       <div className="bg-[#023c59] px-2 py-1 flex items-center justify-between text-white shrink-0">
         <img src={mainLogoUrl} width={24} height={24} alt="Logo" crossOrigin="anonymous" className="w-6 h-6 object-contain" />
         <div className="text-center space-y-0">
-          <div className="text-[6.5px] font-bold text-slate-300 uppercase tracking-tight leading-tight">YAYASAN PENDIDIKAN ISLAM DARUSSALAM</div>
-          <div className="text-[11px] font-bold tracking-wide leading-tight">SMA HANURA</div>
-          <div className="text-[5px] text-slate-300 leading-tight">Jl. Cibanteng, Kp. Babakan Kemang, Cihideung Udik, Kab. Bogor</div>
+          <div className="text-[6.5px] font-bold text-slate-300 uppercase tracking-tight leading-tight">Yayasan Pendidikan Cendekia Nusantara</div>
+          <div className="text-[11px] font-bold tracking-wide leading-tight">SMA Cendekia Nusantara</div>
+          <div className="text-[5px] text-slate-300 leading-tight">Jl. Cendekia Raya No. 88, Kota Bogor</div>
         </div>
         <img src={mainLogoUrl} width={24} height={24} alt="Logo" crossOrigin="anonymous" className="w-6 h-6 object-contain" />
       </div>
@@ -122,7 +122,7 @@ export default function StudentCard({ student }: StudentCardProps) {
             </div>
 
             <div className="text-[6.5px] font-bold text-[#023c59] uppercase underline leading-none">
-              M. Aden Jamalulael, S.Pd
+              Drs. H. Ahmad Fauzan, M.Pd.
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@ export default function StudentCard({ student }: StudentCardProps) {
 
       {/* FOOTER STRIP */}
       <div className="flex h-2.5 text-[6.5px] font-bold shrink-0">
-        <div className="bg-[#ffcc00] text-[#023c59] px-2 flex items-center">www.smahanura.com</div>
+        <div className="bg-[#ffcc00] text-[#023c59] px-2 flex items-center">www.smacendekianusantara.sch.id</div>
         <div className="bg-[#023c59] flex-1"></div>
       </div>
     </div>

@@ -1,21 +1,21 @@
 import type { Metadata } from 'next';
 
 // ==========================================
-// METADATA RESMI SMA HANURA BOGOR (AMAN)
+// METADATA RESMI SMA CENDEKIA NUSANTARA (AMAN)
 // ==========================================
 export const metadata: Metadata = {
-  title: 'SMA Hanura Bogor - Portal Academic & Kartu Pelajar Digital',
-  description: 'Selamat datang di Portal Resmi SMA Hanura Bogor. Akses ruang belajar siswa, transkrip nilai, agenda pelajaran, dan cetak Kartu Pelajar Digital secara mandiri.',
-  keywords: ['SMA Hanura', 'SMA Hanura Bogor', 'Portal Siswa SMA Hanura', 'Kartu Pelajar Digital', 'Hanura Bogor'],
-  authors: [{ name: 'M. Aden Jamalulael, S.Pd' }],
+  title: 'SMA Cendekia Nusantara - Portal Academic & Kartu Pelajar Digital',
+  description: 'Selamat datang di Portal Resmi SMA Cendekia Nusantara. Akses ruang belajar siswa, transkrip nilai, agenda pelajaran, dan cetak Kartu Pelajar Digital secara mandiri.',
+  keywords: ['SMA Cendekia Nusantara', 'SMA Cendekia Nusantara', 'Portal Siswa SMA Cendekia Nusantara', 'Kartu Pelajar Digital', 'Cendekia Nusantara'],
+  authors: [{ name: 'Drs. H. Ahmad Fauzan, M.Pd.' }],
   icons: {
     icon: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png', 
   },
   openGraph: {
-    title: 'SMA Hanura Bogor - Portal Academic Resmi',
-    description: 'Sistem Informasi Manajemen Sekolah dan Presensi QR Code SMA Hanura Bogor.',
-    url: 'https://smahanura.com',
-    siteName: 'SMA Hanura',
+    title: 'SMA Cendekia Nusantara - Portal Academic Resmi',
+    description: 'Sistem Informasi Manajemen Sekolah dan Presensi QR Code SMA Cendekia Nusantara.',
+    url: 'https://smacendekianusantara.sch.id',
+    siteName: 'SMA Cendekia Nusantara',
     images: [
       {
         url: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png',

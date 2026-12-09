@@ -172,7 +172,7 @@ export default function StudentDashboardPage() {
     );
   }
 
-  const studentName = student?.name || 'Siswa SMA Hanura';
+  const studentName = student?.name || 'Siswa SMA Cendekia Nusantara';
   const studentNisn = student?.nisn || '-';
   const studentClass = student?.class || '-';
   const isAlumni = studentClass === 'ALUMNI';
@@ -241,7 +241,7 @@ export default function StudentDashboardPage() {
           </h1>
           <p className="text-xs text-slate-300 max-w-xl font-normal leading-relaxed m-0">
             {isAlumni 
-              ? 'Terima kasih telah menyelesaikan masa studi kehormatan Anda di SMA Hanura Bogor.'
+              ? 'Terima kasih telah menyelesaikan masa studi kehormatan Anda di SMA Cendekia Nusantara.'
               : 'Tetap konsisten belajar untuk meraih masa depan terbaik. Silakan periksa rekam kehadiran harian melalui panel kontrol.'}
           </p>
         </div>

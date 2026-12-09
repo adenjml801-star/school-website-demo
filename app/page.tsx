@@ -67,14 +67,14 @@ export default function HomePage() {
   }, []);
 
   // VARIABLE DINAMIS DENGAN FALLBACK BAWAAN
-  const namaSekolah = school?.nama_sekolah || 'SMA HANURA BOGOR';
+  const namaSekolah = school?.nama_sekolah || 'SMA CENDEKIA NUSANTARA';
   const heroTitle = school?.hero_title || 'MEMBENTUK GENERASI CERDAS, UNGGUL & BERAKHLAK MULIA';
-  const heroSubtitle = school?.hero_subtitle || 'Selamat datang di SMA Hanura Bogor. Kami berkomitmen menyediakan lingkungan belajar sekolah menengah yang adaptif teknologi, berdisiplin tinggi, serta kokoh dalam pengkondisian karakter spiritual anak didik.';
+  const heroSubtitle = school?.hero_subtitle || 'Selamat datang di SMA Cendekia Nusantara. Kami berkomitmen menyediakan lingkungan belajar sekolah menengah yang adaptif teknologi, berdisiplin tinggi, serta kokoh dalam pengkondisian karakter spiritual anak didik.';
   const heroBg = school?.hero_bg_url || '/images/foto-sekolah.jpg';
   const namaKepsek = school?.nama_kepsek || 'M. ADEN JAMALULAEL, S.Pd';
   const fotoKepsek = school?.foto_kepsek_url || '/images/kepsek.jpg';
-  const sambutanKepsek = school?.sambutan_kepsek || 'Assalamu’alaikum Wr. Wb. Selamat datang di portal sistem informasi akademik SMA Hanura Bogor. Situs ini dikembangkan secara resmi sebagai instrumen transparansi tata kelola data pendidikan, efisiensi manajemen internal harian lembaga, sekaligus jembatan integrasi bagi seluruh pemangku kepentingan.';
-  const npsn = school?.npsn || '20220101';
+  const sambutanKepsek = school?.sambutan_kepsek || 'Assalamu’alaikum Wr. Wb. Selamat datang di portal sistem informasi akademik SMA Cendekia Nusantara. Situs ini dikembangkan secara resmi sebagai instrumen transparansi tata kelola data pendidikan, efisiensi manajemen internal harian lembaga, sekaligus jembatan integrasi bagi seluruh pemangku kepentingan.';
+  const npsn = school?.npsn || '20298765';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 antialiased select-none selection:bg-blue-900 selection:text-white" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>
@@ -82,7 +82,7 @@ export default function HomePage() {
       
       {/* FLOATING CHAT SPMB */}
       <a 
-        href={`https://wa.me/${(school?.telepon || '62895403593159').replace(/[^0-9]/g, '')}?text=Halo%20Sekretariat%20SPMB%20${encodeURIComponent(namaSekolah)}`}
+        href={`https://wa.me/${(school?.telepon || '6281299008877').replace(/[^0-9]/g, '')}?text=Halo%20Sekretariat%20SPMB%20${encodeURIComponent(namaSekolah)}`}
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 bg-blue-900 hover:bg-blue-950 text-white px-6 py-3.5 rounded-xl shadow-xl transition-all duration-300 hover:scale-105 flex items-center gap-2.5 font-bold text-xs uppercase tracking-wider border border-blue-800 no-underline"

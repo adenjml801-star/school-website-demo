@@ -8,7 +8,7 @@ import {
   CalendarDays, Clock, Camera, RefreshCw, X, AlertTriangle 
 } from 'lucide-react';
 
-// ACUAN TITIK KOORDINAT GEOGRAFIS RESMI SMA HANURA BOGOR
+// ACUAN TITIK KOORDINAT GEOGRAFIS RESMI SMA CENDEKIA NUSANTARA
 const TITIK_LATITUDE_SEKOLAH = -6.565640;   
 const TITIK_LONGITUDE_SEKOLAH = 106.711831;  
 const BATAS_RADIUS_METER = 100;              
@@ -171,7 +171,7 @@ export default function StudentAbsensiPage() {
 
         if (jarakHasilKalkulasi > BATAS_RADIUS_METER) {
           alert(
-            `Presensi Ditolak!\n\nPosisi Anda berjarak ${jarakHasilKalkulasi.toFixed(1)} meter di luar area operasional sekolah. Batas maksimal toleransi sistem adalah ${BATAS_RADIUS_METER} meter dari SMA Hanura.`
+            `Presensi Ditolak!\n\nPosisi Anda berjarak ${jarakHasilKalkulasi.toFixed(1)} meter di luar area operasional sekolah. Batas maksimal toleransi sistem adalah ${BATAS_RADIUS_METER} meter dari SMA Cendekia Nusantara.`
           );
           setSubmitting(false);
           return;
@@ -192,7 +192,7 @@ export default function StudentAbsensiPage() {
           }]);
 
         if (!error) {
-          alert(`Presensi Berhasil!\n\nQR Code [${payloadQr}] terkonfirmasi & lokasi Anda tervalidasi di SMA Hanura (${jarakHasilKalkulasi.toFixed(1)} meter).`);
+          alert(`Presensi Berhasil!\n\nQR Code [${payloadQr}] terkonfirmasi & lokasi Anda tervalidasi di SMA Cendekia Nusantara (${jarakHasilKalkulasi.toFixed(1)} meter).`);
           await periksaKehadiranDanMuatRiwayat(student.nisn);
         } else {
           alert(`Gagal mengirimkan data kehadiran: ${error.message}`);
@@ -236,7 +236,7 @@ export default function StudentAbsensiPage() {
           </div>
           <div className="space-y-0.5 font-normal">
             <h1 className="text-lg text-slate-900 m-0 font-normal">Presensi QR Kelas & GPS</h1>
-            <p className="text-xs text-slate-400 font-normal m-0">Sistem verifikasi kamera & geofence SMA Hanura Bogor.</p>
+            <p className="text-xs text-slate-400 font-normal m-0">Sistem verifikasi kamera & geofence SMA Cendekia Nusantara.</p>
           </div>
         </div>
       </div>
@@ -271,7 +271,7 @@ export default function StudentAbsensiPage() {
                 <p className="font-normal text-amber-950 m-0">Instruksi Presensi Kamera Kelas</p>
                 <p className="font-normal text-slate-500 m-0 mt-0.5">
                   1. Buka Kamera Scanner lalu arahkan ke **QR Code Kelas**.<br />
-                  2. Pastikan GPS HP aktif & berada dalam jangkauan <span className="text-slate-900 font-normal">{BATAS_RADIUS_METER} meter</span> dari SMA Hanura.
+                  2. Pastikan GPS HP aktif & berada dalam jangkauan <span className="text-slate-900 font-normal">{BATAS_RADIUS_METER} meter</span> dari SMA Cendekia Nusantara.
                 </p>
               </div>
             </div>

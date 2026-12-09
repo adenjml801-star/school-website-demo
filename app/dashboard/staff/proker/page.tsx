@@ -94,7 +94,7 @@ export default function ProkerManajerialPage() {
 
       if (teacherData && teacherData.length > 0) {
         setKepsekInfo({
-          name: teacherData[0].name || 'M. Aden Jamalulael, S.Pd',
+          name: teacherData[0].name || 'Drs. H. Ahmad Fauzan, M.Pd.',
           nip: teacherData[0].nip || '-'
         });
       } else {
@@ -107,7 +107,7 @@ export default function ProkerManajerialPage() {
           });
         } else {
           setKepsekInfo({
-            name: 'M. Aden Jamalulael, S.Pd',
+            name: 'Drs. H. Ahmad Fauzan, M.Pd.',
             nip: '-'
           });
         }
@@ -238,7 +238,7 @@ export default function ProkerManajerialPage() {
               <Target className="text-slate-700 w-4 h-4 stroke-[1.5]" /> Perencanaan Visi Misi & Proker Sekolah
             </h1>
             <p className="text-xs text-slate-400 font-normal mt-0.5 m-0">
-              Modul Manajerial: Pengelolaan arah kebijakan, visi misi, serta program kerja tahunan SMA Hanura Bogor.
+              Modul Manajerial: Pengelolaan arah kebijakan, visi misi, serta program kerja tahunan SMA Cendekia Nusantara.
             </p>
           </div>
 
@@ -277,7 +277,7 @@ export default function ProkerManajerialPage() {
           {/* VISI & MISI FORM PANEL */}
           <div className="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200/60 shadow-3xs space-y-4">
             <h2 className="text-xs text-slate-900 uppercase tracking-wide flex items-center gap-1.5 border-b border-slate-100 pb-2.5 m-0 font-normal">
-              <Sparkles className="w-4 h-4 text-amber-500" /> Visi & Misi SMA Hanura
+              <Sparkles className="w-4 h-4 text-amber-500" /> Visi & Misi SMA Cendekia Nusantara
             </h2>
 
             <form onSubmit={handleSaveVisiMisi} className="space-y-4 font-normal">
@@ -511,7 +511,7 @@ export default function ProkerManajerialPage() {
         <div style={{ marginBottom: '16px', textAlign: 'center' }}>
           <img 
             src="/logo/kop.png" 
-            alt="Kop Surat SMA Hanura Bogor" 
+            alt="Kop Surat SMA Cendekia Nusantara" 
             style={{ width: '100%', height: 'auto', display: 'block', margin: '0 auto' }} 
           />
         </div>
@@ -563,7 +563,7 @@ export default function ProkerManajerialPage() {
         <div style={{ marginTop: '40px', display: 'flex', justifyContent: 'flex-end', fontSize: '10px' }}>
           <div style={{ textAlign: 'center', width: '220px' }}>
             <p style={{ margin: 0 }}>Bogor, {new Date().toLocaleDateString('id-ID')}</p>
-            <p style={{ margin: '0 0 50px 0' }}>Kepala SMA Hanura Bogor</p>
+            <p style={{ margin: '0 0 50px 0' }}>Kepala SMA Cendekia Nusantara</p>
             <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>( {kepsekInfo.name} )</p>
             {kepsekInfo.nip && kepsekInfo.nip !== '-' && (
               <p style={{ margin: '2px 0 0 0', fontSize: '8.5px', color: '#475569' }}>NIP. {kepsekInfo.nip}</p>

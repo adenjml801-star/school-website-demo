@@ -159,7 +159,7 @@ export default function TeacherProfilePage() {
             <h1 className="text-lg font-semibold text-slate-900 flex items-center gap-2 m-0 tracking-tight">
               <User className="text-slate-700 w-4 h-4 stroke-[2]" /> Biodata & Profil Tenaga Pendidik
             </h1>
-            <p className="text-xs text-slate-400 font-normal m-0 mt-0.5">Manajemen pembukuan data induk kepegawaian internal civitas akademik SMA Hanura.</p>
+            <p className="text-xs text-slate-400 font-normal m-0 mt-0.5">Manajemen pembukuan data induk kepegawaian internal civitas akademik SMA Cendekia Nusantara.</p>
           </div>
           <Link href="/dashboard/teacher" className="inline-flex items-center justify-center gap-1.5 h-8 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium px-3.5 rounded-lg border border-slate-200 shadow-3xs text-decoration-none transition-colors">
             <ArrowLeft size={13} /> <span>Kembali ke Dasbor</span>
@@ -256,7 +256,7 @@ export default function TeacherProfilePage() {
                 <label className="text-[11px] font-medium text-slate-400 block pl-0.5">Alamat Lengkap Tempat Tinggal</label>
                 <div className="relative flex items-center">
                   <Home size={13} className="text-slate-400 absolute left-3" />
-                  <input type="text" placeholder="Jl. Babakan Kemang RT 01/04..." value={alamatInput} onChange={(e) => setAlamatInput(e.target.value)} disabled={!isEditingMode} className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 h-10 text-xs text-slate-800 focus:outline-none focus:border-slate-950 transition-colors disabled:bg-slate-100/70 disabled:text-slate-500 disabled:cursor-not-allowed" />
+                  <input type="text" placeholder="Jl. Cendekia Raya No. 88..." value={alamatInput} onChange={(e) => setAlamatInput(e.target.value)} disabled={!isEditingMode} className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 h-10 text-xs text-slate-800 focus:outline-none focus:border-slate-950 transition-colors disabled:bg-slate-100/70 disabled:text-slate-500 disabled:cursor-not-allowed" />
                 </div>
               </div>
 
@@ -339,7 +339,7 @@ export default function TeacherProfilePage() {
 
       {/* FOOTER BAWAH SYSTEM */}
       <footer className="text-center py-3 border-t border-slate-200/60 bg-white text-[10px] text-slate-400 font-normal tracking-wide w-full mt-8">
-        Sistem Informasi Akademik Terintegrasi © {new Date().getFullYear()} SMA Hanura. Hak Cipta Dilindungi Undang-Undang.
+        Sistem Informasi Akademik Terintegrasi © {new Date().getFullYear()} SMA Cendekia Nusantara. Hak Cipta Dilindungi Undang-Undang.
       </footer>
     </div>
   );

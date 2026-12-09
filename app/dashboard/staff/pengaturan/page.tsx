@@ -99,7 +99,7 @@ export default function StaffSystemSettingsPage() {
 
   const triggerDatabaseBackup = () => {
     setAlertMsg({ type: '', text: '' });
-    alert('Mengekstraksi Pangkalan Data Siswa dan Keuangan. Berhasil mengunduh berkas CADANGAN_HANURA_MAIN.json');
+    alert('Mengekstraksi Pangkalan Data Siswa dan Keuangan. Berhasil mengunduh berkas CADANGAN_CENDEKIA_MAIN.json');
     setAlertMsg({ type: 'success', text: 'Backup Selesai: Berkas enkripsi pangkalan data lokal sukses diunduh ke komputer Anda' });
   };
 

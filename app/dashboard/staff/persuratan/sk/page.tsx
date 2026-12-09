@@ -41,7 +41,7 @@ export default function SKMengajarPage() {
     tahun_ajaran: '2026/2027',
     semester: '1 (Ganjil)',
     tanggal_penetapan: '15 Juli 2026',
-    nama_kepsek: 'M. Aden Jamalulael, S.Pd.',
+    nama_kepsek: 'Drs. H. Ahmad Fauzan, M.Pd..',
     no_kalender_pendidikan: '[NOMOR KEPUTUSAN KALENDER PENDIDIKAN 2026/2027]',
     tgl_kalender_pendidikan: '[TANGGAL KEPUTUSAN]'
   });
@@ -209,7 +209,7 @@ export default function SKMengajarPage() {
               <Award className="text-slate-700 w-4 h-4 stroke-[1.5]" /> Penerbitan SK Pembagian Tugas Mengajar & Tugas Tambahan Guru
             </h1>
             <p className="text-xs text-slate-400 font-normal mt-0.5 m-0">
-              Terintegrasi dengan Permendikdasmen No. 11 Tahun 2025 & Data Real-Time Supabase SMA HANURA.
+              Terintegrasi dengan Permendikdasmen No. 11 Tahun 2025 & Data Real-Time Supabase SMA Cendekia Nusantara.
             </p>
           </div>
 
@@ -361,13 +361,13 @@ export default function SKMengajarPage() {
           
           {/* KOP SURAT INDUK */}
           <div style={{ marginBottom: '12px', textAlign: 'center' }}>
-            <img src="/logo/kop.png" alt="Kop Surat SMA HANURA" style={{ width: '100%', height: 'auto', display: 'block' }} />
+            <img src="/logo/kop.png" alt="Kop Surat SMA Cendekia Nusantara" style={{ width: '100%', height: 'auto', display: 'block' }} />
           </div>
 
           {/* JUDUL DAN NOMOR SK RESMI */}
           <div style={{ textAlign: 'center', marginBottom: '16px' }}>
             <h2 style={{ fontSize: '11px', fontWeight: 'bold', textTransform: 'uppercase', margin: 0, fontFamily: 'serif', letterSpacing: '0.02em' }}>
-              KEPUTUSAN KEPALA SEKOLAH MENENGAH ATAS HANURA
+              KEPUTUSAN KEPALA SEKOLAH MENENGAH ATAS CENDEKIA NUSANTARA
             </h2>
             <p style={{ fontSize: '10px', fontWeight: 'bold', margin: '2px 0 0 0', fontFamily: 'serif' }}>
               Nomor : {formattedNomorSK}
@@ -375,14 +375,14 @@ export default function SKMengajarPage() {
             <h3 style={{ fontSize: '10.5px', fontWeight: 'bold', textTransform: 'uppercase', margin: '8px 0 0 0', fontFamily: 'serif', lineHeight: '1.4' }}>
               TENTANG<br />
               PEMBAGIAN TUGAS MENGAJAR DAN TUGAS TAMBAHAN GURU<br />
-              SMA HANURA<br />
+              SMA Cendekia Nusantara<br />
               SEMESTER 1 (GANJIL) TAHUN PELAJARAN 2026/2027
             </h3>
           </div>
 
           <p style={{ fontSize: '10px', textAlign: 'center', fontStyle: 'italic', margin: '0 0 12px 0', fontFamily: 'serif' }}>
             Dengan Rahmat Tuhan Yang Maha Esa<br />
-            Kepala Sekolah Menengah Atas (SMA) HANURA Bogor,
+            Kepala Sekolah Menengah Atas (SMA) Cendekia Nusantara,
           </p>
 
           {/* STRUKTUR MENIMBANG DAN MENGINGAT */}
@@ -402,7 +402,7 @@ export default function SKMengajarPage() {
                   </div>
                   <div style={{ display: 'flex', gap: '6px', marginTop: '2px' }}>
                     <span>c.</span>
-                    <span>bahwa berdasarkan pertimbangan sebagaimana dimaksud pada huruf a dan huruf b, perlu menetapkan Keputusan Kepala SMA HANURA tentang Pembagian Tugas Mengajar dan Tugas Tambahan Guru Semester 1 (Ganjil) Tahun Pelajaran 2026/2027.</span>
+                    <span>bahwa berdasarkan pertimbangan sebagaimana dimaksud pada huruf a dan huruf b, perlu menetapkan Keputusan Kepala SMA Cendekia Nusantara tentang Pembagian Tugas Mengajar dan Tugas Tambahan Guru Semester 1 (Ganjil) Tahun Pelajaran 2026/2027.</span>
                   </div>
                 </td>
               </tr>
@@ -439,7 +439,7 @@ export default function SKMengajarPage() {
                 <td style={{ verticalAlign: 'top', fontWeight: 'bold' }}>Menetapkan</td>
                 <td style={{ verticalAlign: 'top' }}>:</td>
                 <td style={{ verticalAlign: 'top', fontWeight: 'bold' }}>
-                  KEPUTUSAN KEPALA SMA HANURA TENTANG PEMBAGIAN TUGAS MENGAJAR DAN TUGAS TAMBAHAN GURU SEMESTER 1 (GANJIL) TAHUN PELAJARAN 2026/2027.
+                  KEPUTUSAN KEPALA SMA Cendekia Nusantara TENTANG PEMBAGIAN TUGAS MENGAJAR DAN TUGAS TAMBAHAN GURU SEMESTER 1 (GANJIL) TAHUN PELAJARAN 2026/2027.
                 </td>
               </tr>
               <tr>
@@ -447,10 +447,10 @@ export default function SKMengajarPage() {
                 <td style={{ verticalAlign: 'top', paddingTop: '4px' }}>:</td>
                 <td style={{ verticalAlign: 'top', paddingTop: '4px' }}>
                   {selectedTeacherId === 'all' ? (
-                    'Menetapkan Pembagian Tugas Mengajar dan Tugas Tambahan Guru SMA HANURA Semester 1 (Ganjil) Tahun Pelajaran 2026/2027 sebagaimana tercantum dalam Lampiran yang merupakan bagian tidak terpisahkan dari Keputusan ini.'
+                    'Menetapkan Pembagian Tugas Mengajar dan Tugas Tambahan Guru SMA Cendekia Nusantara Semester 1 (Ganjil) Tahun Pelajaran 2026/2027 sebagaimana tercantum dalam Lampiran yang merupakan bagian tidak terpisahkan dari Keputusan ini.'
                   ) : (
                     <>
-                      Menugaskan Saudara/i <strong>{selectedSingleTeacher?.name?.toUpperCase()}</strong> (NIP: {selectedSingleTeacher?.nip} / NUPTK: {selectedSingleTeacher?.nuptk}) Jabatan <strong>{selectedSingleTeacher?.jabatan}</strong> dalam Pembagian Tugas Mengajar Mata Pelajaran <strong>{selectedSingleTeacher?.mapel}</strong> dengan Total Beban Kerja sebanyak <strong>{selectedSingleTeacher?.total_beban_kerja} JP</strong> ({selectedSingleTeacher?.jam_tatap_muka} JP Tatap Muka + {selectedSingleTeacher?.ekuivalensi_jam} JP Ekuivalensi Tugas Tambahan) pada SMA HANURA Semester 1 (Ganjil) Tahun Pelajaran 2026/2027.
+                      Menugaskan Saudara/i <strong>{selectedSingleTeacher?.name?.toUpperCase()}</strong> (NIP: {selectedSingleTeacher?.nip} / NUPTK: {selectedSingleTeacher?.nuptk}) Jabatan <strong>{selectedSingleTeacher?.jabatan}</strong> dalam Pembagian Tugas Mengajar Mata Pelajaran <strong>{selectedSingleTeacher?.mapel}</strong> dengan Total Beban Kerja sebanyak <strong>{selectedSingleTeacher?.total_beban_kerja} JP</strong> ({selectedSingleTeacher?.jam_tatap_muka} JP Tatap Muka + {selectedSingleTeacher?.ekuivalensi_jam} JP Ekuivalensi Tugas Tambahan) pada SMA Cendekia Nusantara Semester 1 (Ganjil) Tahun Pelajaran 2026/2027.
                     </>
                   )}
                 </td>
@@ -492,7 +492,7 @@ export default function SKMengajarPage() {
               <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>Tembusan Yth.:</p>
               <ol style={{ margin: '2px 0 0 0', paddingLeft: '16px' }}>
                 <li>Kepala Cabang Dinas Pendidikan Wilayah I Provinsi Jawa Barat;</li>
-                <li>Ketua Yayasan Pendidikan SMA HANURA;</li>
+                <li>Ketua Yayasan Pendidikan SMA Cendekia Nusantara;</li>
                 <li>Yang bersangkutan untuk dilaksanakan;</li>
                 <li>Arsip.</li>
               </ol>
@@ -501,7 +501,7 @@ export default function SKMengajarPage() {
             <div style={{ textAlign: 'center', width: '220px' }}>
               <p style={{ margin: 0 }}>Ditetapkan di : Bogor</p>
               <p style={{ margin: 0 }}>Pada tanggal : {skConfig.tanggal_penetapan}</p>
-              <p style={{ margin: '6px 0 0 0', fontWeight: 'bold' }}>Kepala SMA HANURA,</p>
+              <p style={{ margin: '6px 0 0 0', fontWeight: 'bold' }}>Kepala SMA Cendekia Nusantara,</p>
               <div style={{ height: '48px' }}></div>
               <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>{skConfig.nama_kepsek}</p>
             </div>
@@ -513,7 +513,7 @@ export default function SKMengajarPage() {
         <div style={{ pageBreakBefore: 'always', paddingTop: '10px' }}>
           
           <div style={{ fontSize: '9px', fontFamily: 'serif', marginBottom: '8px' }}>
-            <p style={{ margin: 0 }}>Lampiran I : Keputusan Kepala SMA HANURA</p>
+            <p style={{ margin: 0 }}>Lampiran I : Keputusan Kepala SMA Cendekia Nusantara</p>
             <p style={{ margin: 0 }}>Nomor : {formattedNomorSK}</p>
             <p style={{ margin: 0 }}>Tanggal : {skConfig.tanggal_penetapan}</p>
           </div>
@@ -521,7 +521,7 @@ export default function SKMengajarPage() {
           <div style={{ textAlign: 'center', marginBottom: '12px', fontFamily: 'serif' }}>
             <h2 style={{ fontSize: '10.5px', fontWeight: 'bold', textTransform: 'uppercase', margin: 0 }}>
               PEMBAGIAN TUGAS MENGAJAR DAN TUGAS TAMBAHAN GURU<br />
-              SMA HANURA<br />
+              SMA Cendekia Nusantara<br />
               SEMESTER 1 (GANJIL) TAHUN PELAJARAN 2026/2027
             </h2>
             {selectedTeacherId !== 'all' && selectedSingleTeacher && (
@@ -594,7 +594,7 @@ export default function SKMengajarPage() {
             <div style={{ textAlign: 'center', width: '220px' }}>
               <p style={{ margin: 0 }}>Ditetapkan di : Bogor</p>
               <p style={{ margin: 0 }}>Pada tanggal : {skConfig.tanggal_penetapan}</p>
-              <p style={{ margin: '6px 0 0 0', fontWeight: 'bold' }}>Kepala SMA HANURA,</p>
+              <p style={{ margin: '6px 0 0 0', fontWeight: 'bold' }}>Kepala SMA Cendekia Nusantara,</p>
               <div style={{ height: '48px' }}></div>
               <p style={{ margin: 0, fontWeight: 'bold', textDecoration: 'underline' }}>{skConfig.nama_kepsek}</p>
             </div>

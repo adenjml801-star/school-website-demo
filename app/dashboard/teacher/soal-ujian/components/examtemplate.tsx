@@ -36,7 +36,7 @@ export default function ExamTemplate({ data }: ExamTemplateProps) {
         <img 
           src={KOP_SPANDUK_URL} 
           style={{ width: '100%', height: 'auto', display: 'block' }} 
-          alt="Kop Surat Resmi SMA Hanura"
+          alt="Kop Surat Resmi SMA Cendekia Nusantara"
         />
       </div>
 
