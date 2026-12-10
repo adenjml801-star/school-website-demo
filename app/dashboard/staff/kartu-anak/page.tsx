@@ -38,13 +38,17 @@ export default function StaffStudentCardPrintPage() {
   const modalCardRef = useRef<HTMLDivElement>(null);
   const masterFolders = ['X', 'XI', 'XII'];
 
-  const getGradeLevel = (cls?: string): string => {
-    const val = (cls || '').toUpperCase().trim();
+  const getStudentClass = (s: any): string => {
+    return String(s?.class || s?.kelas || s?.rombel || '').trim();
+  };
+
+  const getGradeLevel = (s: any): string => {
+    const val = getStudentClass(s).toUpperCase();
     if (val === 'ALUMNI' || val === 'LULUS') return 'ALUMNI';
-    if (val.startsWith('XII')) return 'XII';
-    if (val.startsWith('XI')) return 'XI';
-    if (val.startsWith('X')) return 'X';
-    return '';
+    if (val.startsWith('XII') || val.startsWith('12')) return 'XII';
+    if (val.startsWith('XI') || val.startsWith('11')) return 'XI';
+    if (val.startsWith('X') || val.startsWith('10')) return 'X';
+    return 'X';
   };
 
   const fetchStudents = async () => {
@@ -53,8 +57,6 @@ export default function StaffStudentCardPrintPage() {
       const { data, error } = await supabase
         .from('student')
         .select('*')
-        .in('class', ['X', 'XI', 'XII'])
-        .order('class', { ascending: true })
         .order('name', { ascending: true });
 
       if (error) throw error;
@@ -256,7 +258,7 @@ export default function StaffStudentCardPrintPage() {
                         <p className="text-xs font-medium text-slate-800 truncate uppercase m-0 group-hover:text-blue-900">{siswa.name}</p>
                         <ImageIcon className="w-3.5 h-3.5 text-slate-400 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
-                      <p className="text-[10px] text-slate-400 m-0 font-mono mt-0.5">{siswa.nisn || '-'} • {siswa.class || '-'}</p>
+                      <p className="text-[10px] text-slate-400 m-0 font-mono mt-0.5">{siswa.nisn || '-'} • {getStudentClass(siswa) || 'Aktif'}</p>
                     </button>
                   ))}
                 </div>
