@@ -17,7 +17,7 @@ const DEFAULT_SETTINGS = {
   alamat_sekolah: 'Jl. Cendekia Raya No. 88, Kota Bogor, Jawa Barat 16121',
   telepon: '0812-9900-8877',
   email: 'info@smacendekianusantara.sch.id',
-  nama_kepsek: 'M. ADEN JAMALULAEL, S.Pd',
+  nama_kepsek: 'Drs. H. Ahmad Fauzan, S.Pd., M.Pd.',
   nip_kepsek: '19880512 201403 1 002',
   sambutan_kepsek: 'Assalamu’alaikum Wr. Wb. Selamat datang di portal sistem informasi akademik SMA Cendekia Nusantara. Situs ini dikembangkan secara resmi sebagai instrumen transparansi tata kelola data pendidikan, efisiensi manajemen internal harian lembaga, sekaligus jembatan integrasi bagi seluruh pemangku kepentingan.',
   hero_title: 'MEMBENTUK GENERASI CERDAS, UNGGUL & BERAKHLAK MULIA',

@@ -66,7 +66,7 @@ export default function StudentDigitalCardPage() {
   const stempelUrl = settings?.stempel_url || '/logo/stempel.png';
   const ttdUrl = settings?.ttd_kepsek_url || '/logo/tandatangan.png';
   const namaSekolah = settings?.nama_sekolah || 'SMA Cendekia Nusantara';
-  const namaKepsek = settings?.nama_kepsek || 'M. ADEN JAMALULAEL, S.Pd';
+  const namaKepsek = settings?.nama_kepsek || 'Drs. H. Ahmad Fauzan, S.Pd., M.Pd.';
   const alamatSekolah = settings?.alamat_sekolah || 'Jl. Cendekia Raya No. 88, Kota Bogor';
 
   const nisnVal = student?.nisn || '0000000000';

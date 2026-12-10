@@ -319,7 +319,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
             </div>
 
             <div className="text-[6.8px] font-bold text-[#0b5394] uppercase underline decoration-[#0b5394] underline-offset-2 leading-none">
-              M. ADEN JAMALULAEL, S.PD
+              Drs. H. Ahmad Fauzan, S.Pd., M.Pd.
             </div>
           </div>
         </div>

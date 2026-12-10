@@ -137,7 +137,7 @@ export default function KartuSPPPage() {
 
   const stempelUrl = settings?.stempel_url || '/logo/stempel.png';
   const ttdUrl = settings?.ttd_kepsek_url || '/logo/tandatangan.png';
-  const namaKepsek = settings?.nama_kepsek || 'M. ADEN JAMALULAEL, S.PD';
+  const namaKepsek = settings?.nama_kepsek || 'Drs. H. Ahmad Fauzan, S.Pd., M.Pd.';
 
   return (
     <div className="min-h-screen bg-slate-100 p-4 md:p-8 font-sans text-slate-900 select-none">

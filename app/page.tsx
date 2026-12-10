@@ -71,7 +71,7 @@ export default function HomePage() {
   const heroTitle = school?.hero_title || 'MEMBENTUK GENERASI CERDAS, UNGGUL & BERAKHLAK MULIA';
   const heroSubtitle = school?.hero_subtitle || 'Selamat datang di SMA Cendekia Nusantara. Kami berkomitmen menyediakan lingkungan belajar sekolah menengah yang adaptif teknologi, berdisiplin tinggi, serta kokoh dalam pengkondisian karakter spiritual anak didik.';
   const heroBg = school?.hero_bg_url || '/images/foto-sekolah.jpg';
-  const namaKepsek = school?.nama_kepsek || 'M. ADEN JAMALULAEL, S.Pd';
+  const namaKepsek = school?.nama_kepsek || 'Drs. H. Ahmad Fauzan, S.Pd., M.Pd.';
   const fotoKepsek = school?.foto_kepsek_url || '/images/kepsek.jpg';
   const sambutanKepsek = school?.sambutan_kepsek || 'Assalamu’alaikum Wr. Wb. Selamat datang di portal sistem informasi akademik SMA Cendekia Nusantara. Situs ini dikembangkan secara resmi sebagai instrumen transparansi tata kelola data pendidikan, efisiensi manajemen internal harian lembaga, sekaligus jembatan integrasi bagi seluruh pemangku kepentingan.';
   const npsn = school?.npsn || '20298765';
