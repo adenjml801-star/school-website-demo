@@ -39,7 +39,7 @@ const DOKUMENTASI_DEFAULT = [
   {
     title: 'Gedung Kampus Utama',
     desc: 'Lingkungan belajar modern, asri, dan dilengkapi fasilitas kelas nyaman serta Wi-Fi kampus.',
-    image: '/images/foto-sekolah.jpg',
+    image: '/logo/logo.png',
   },
   {
     title: 'Laboratorium Sains & Komputer',
@@ -124,7 +124,7 @@ export default function HomePage() {
             galRes.map((item: any) => ({
               title: item.title || 'Dokumentasi Kegiatan',
               desc: item.desc_text || item.description || 'Dokumentasi kegiatan akademik dan kesiswaan sekolah.',
-              image: item.image_url || '/images/foto-sekolah.jpg',
+              image: item.image_url || '/logo/logo.png',
             }))
           );
         }
@@ -140,7 +140,7 @@ export default function HomePage() {
   const heroSubtitle =
     school?.hero_subtitle ||
     'Lingkungan pendidikan menengah atas modern yang memadukan keunggulan akademik, penguasaan teknologi digital, dan pembinaan karakter berintegritas tinggi.';
-  const heroBg = school?.hero_bg_url || '/images/foto-sekolah.jpg';
+  const heroBg = school?.hero_bg_url || '/logo/logo.png';
   const namaKepsek = school?.nama_kepsek || 'Drs. H. Ahmad Fauzan, S.Pd., M.Pd.';
   const fotoKepsek = school?.foto_kepsek_url || '/images/kepsek.jpg';
   const sambutanKepsek =

@@ -62,7 +62,7 @@ export default function StudentDigitalCardPage() {
   }
 
   // ASET MEDIA & DATA RESMI DINAMIS DARI CMS
-  const logoUrl = settings?.logo_url || "/images/foto-sekolah.jpg";
+  const logoUrl = settings?.logo_url || "/logo/logo.png";
   const stempelUrl = settings?.stempel_url || '/logo/stempel.png';
   const ttdUrl = settings?.ttd_kepsek_url || '/logo/tandatangan.png';
   const namaSekolah = settings?.nama_sekolah || 'SMA Cendekia Nusantara';

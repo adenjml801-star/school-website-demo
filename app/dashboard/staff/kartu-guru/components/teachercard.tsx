@@ -93,7 +93,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
                 crossOrigin="anonymous" 
                 className="w-full h-full object-contain"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/images/foto-sekolah.jpg";
+                  (e.target as HTMLImageElement).src = "/logo/logo.png";
                 }}
               />
             </div>
@@ -206,7 +206,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
           alt="Logo Kiri" 
           crossOrigin="anonymous" 
           className="w-5 h-5 object-contain shrink-0"
-          onError={(e) => { (e.target as HTMLImageElement).src = "/images/foto-sekolah.jpg"; }}
+          onError={(e) => { (e.target as HTMLImageElement).src = "/logo/logo.png"; }}
         />
         
         <div className="text-center space-y-[1px] text-white flex-1 px-1 font-sans">
@@ -226,7 +226,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
           alt="Logo Kanan" 
           crossOrigin="anonymous" 
           className="w-5 h-5 object-contain shrink-0"
-          onError={(e) => { (e.target as HTMLImageElement).src = "/images/foto-sekolah.jpg"; }}
+          onError={(e) => { (e.target as HTMLImageElement).src = "/logo/logo.png"; }}
         />
       </div>
 

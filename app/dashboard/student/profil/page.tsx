@@ -232,13 +232,28 @@ export default function StudentProfileSettings() {
           upsert: true 
         });
 
-      if (uploadError) throw uploadError;
+      let newPublicUrl = '';
+      if (!uploadError) {
+        const { data: publicUrlData } = supabase.storage
+          .from('student-photos')
+          .getPublicUrl(filePath);
+        newPublicUrl = publicUrlData.publicUrl;
+      } else {
+        newPublicUrl = await new Promise<string>((resolve) => {
+          const r = new FileReader();
+          r.onloadend = () => resolve(r.result as string);
+          r.readAsDataURL(processedBlob);
+        });
+      }
 
-      const { data: publicUrlData } = supabase.storage
-        .from('student-photos')
-        .getPublicUrl(filePath);
-
-      const newPublicUrl = publicUrlData.publicUrl;
+      // Langsung simpan ke database tabel student agar instan muncul di Dashboard, Sidebar, QR & Cetak Kartu Staff
+      await supabase
+        .from('student')
+        .update({
+          foto_url: newPublicUrl,
+          photo_url: newPublicUrl
+        })
+        .eq('id', student.id);
       setFotoUrl(newPublicUrl);
 
       const updatedStudent = {
@@ -248,6 +263,7 @@ export default function StudentProfileSettings() {
       };
       setStudent(updatedStudent);
       localStorage.setItem('student', JSON.stringify(updatedStudent));
+      window.dispatchEvent(new Event('student-profile-updated'));
 
       setStatusMessage({ 
         text: 'Pasfoto berhasil diproses dengan latar biru formal! Klik tombol simpan di bawah untuk memperbarui.', 
@@ -283,7 +299,8 @@ export default function StudentProfileSettings() {
       if (error) throw error;
 
       setStatusMessage({ text: 'Biodata & pasfoto resmi Anda berhasil tersimpan di server sekolah.', isError: false });
-      fetchStudentProfile(student.id);
+      await fetchStudentProfile(student.id);
+      window.dispatchEvent(new Event('student-profile-updated'));
     } catch (err: any) {
       setStatusMessage({ text: `Gagal menyimpan pembaruan: ${err.message}`, isError: true });
     } finally {

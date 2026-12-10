@@ -228,7 +228,19 @@ export default function StudentDashboardPage() {
       <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 md:p-8 text-white shadow-3xs relative overflow-hidden border border-white/5 text-left mt-2 font-normal">
         <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] [background-size:24px_24px]" />
         <div className="absolute right-0 bottom-0 opacity-5 translate-x-10 translate-y-10 pointer-events-none text-indigo-400"><GraduationCap size={220} /></div>
-        <div className="relative z-10 space-y-2 font-normal">
+        <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-5 font-normal">
+          <Link href="/dashboard/student/profil" title="Klik untuk ganti pasfoto siswa" className="w-20 h-24 rounded-xl overflow-hidden border-2 border-indigo-400/40 bg-slate-800 shrink-0 shadow-lg flex items-center justify-center group relative">
+            {(student?.photo_url || student?.foto_url) ? (
+              <img
+                src={student.photo_url || student.foto_url}
+                alt={studentName}
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+              />
+            ) : (
+              <User size={32} className="text-indigo-300" />
+            )}
+          </Link>
+          <div className="space-y-2 text-center sm:text-left font-normal">
           <span className="bg-white/10 backdrop-blur-md text-indigo-200 border border-white/10 px-3 py-1 rounded-full text-[10px] font-normal tracking-wide">
             {isAlumni ? 'Portal Resmi Ikatan Alumni' : 'Portal Akademik Utama'}
           </span>
@@ -244,6 +256,7 @@ export default function StudentDashboardPage() {
               ? 'Terima kasih telah menyelesaikan masa studi kehormatan Anda di SMA Cendekia Nusantara.'
               : 'Tetap konsisten belajar untuk meraih masa depan terbaik. Silakan periksa rekam kehadiran harian melalui panel kontrol.'}
           </p>
+          </div>
         </div>
       </div>
 

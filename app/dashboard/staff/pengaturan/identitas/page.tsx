@@ -28,7 +28,7 @@ const DEFAULT_SETTINGS = {
   stempel_url: '/logo/stempel.png',
   ttd_kepsek_url: '/logo/tandatangan.png',
   kop_surat_url: '/logo/kop.png',
-  hero_bg_url: '/images/foto-sekolah.jpg',
+  hero_bg_url: '/logo/logo.png',
 };
 
 export default function MasterIdentitasSekolahPage() {
@@ -398,7 +398,7 @@ export default function MasterIdentitasSekolahPage() {
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-2">
               <p className="text-[10px] font-bold text-slate-500 uppercase m-0">2. Foto Banner Web Utama</p>
               <div className="w-full h-16 bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden">
-                <img src={form.hero_bg_url || '/images/foto-sekolah.jpg'} alt="Hero Banner" className="w-full h-full object-cover" />
+                <img src={form.hero_bg_url || '/logo/logo.png'} alt="Hero Banner" className="w-full h-full object-cover" />
               </div>
               <label className={`h-8 px-3 bg-white border border-slate-300 text-slate-700 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 ${
                 isLocked ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-slate-100'

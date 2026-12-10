@@ -12,7 +12,7 @@ export function HeroSection() {
       {/* Background */}
       <div className="absolute inset-0">
         <Image
-          src="/images/foto-sekolah.jpg"
+          src="/logo/logo.png"
           alt="SMA Cendekia Nusantara"
           fill
           priority

@@ -53,7 +53,7 @@ export default function ProfilPage() {
   const skPendirian = school?.sk_pendirian || 'SK Pendirian No: 732/102.5.9/PR/2000';
   const alamat = school?.alamat_sekolah || 'Jl. Cendekia Raya No. 88, Kec. Bogor Tengah, Kota Bogor, Jawa Barat 16121';
   const namaKepsek = school?.nama_kepsek || 'Drs. H. Ahmad Fauzan, S.Pd., M.Pd.';
-  const heroBg = school?.hero_bg_url || '/images/foto-sekolah.jpg';
+  const heroBg = school?.hero_bg_url || '/logo/logo.png';
   const logoUrl = school?.logo_url || '/logo/logo.png';
 
   const identitasList = [
@@ -113,7 +113,7 @@ export default function ProfilPage() {
     {
       title: 'Gedung Kampus Utama',
       desc: 'Tampak depan gedung utama SMA Cendekia Nusantara.',
-      image: '/images/foto-sekolah.jpg',
+      image: '/logo/logo.png',
     },
     {
       title: 'Kegiatan Kepramukaan & Lapangan',
@@ -222,7 +222,7 @@ export default function ProfilPage() {
                 <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-slate-100">
                   <div className="relative h-64 w-full">
                     <Image
-                      src="/images/foto-sekolah.jpg"
+                      src="/logo/logo.png"
                       alt={`Gedung ${namaSekolah}`}
                       fill
                       className="object-cover"
