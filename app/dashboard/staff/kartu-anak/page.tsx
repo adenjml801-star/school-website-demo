@@ -38,6 +38,15 @@ export default function StaffStudentCardPrintPage() {
   const modalCardRef = useRef<HTMLDivElement>(null);
   const masterFolders = ['X', 'XI', 'XII'];
 
+  const getGradeLevel = (cls?: string): string => {
+    const val = (cls || '').toUpperCase().trim();
+    if (val === 'ALUMNI' || val === 'LULUS') return 'ALUMNI';
+    if (val.startsWith('XII')) return 'XII';
+    if (val.startsWith('XI')) return 'XI';
+    if (val.startsWith('X')) return 'X';
+    return '';
+  };
+
   const fetchStudents = async () => {
     setLoading(true);
     try {
@@ -153,7 +162,7 @@ export default function StaffStudentCardPrintPage() {
     setIsModalOpen(true);
   };
 
-  const studentsInActiveFolder = filteredStudents.filter(s => s.class === activeFolder);
+  const studentsInActiveFolder = filteredStudents.filter(s => getGradeLevel(s.class) === activeFolder);
 
   return (
     <div className="min-h-screen bg-slate-50/60 p-4 md:p-8 antialiased text-slate-800 select-none font-normal">
@@ -204,7 +213,7 @@ export default function StaffStudentCardPrintPage() {
                 >
                   <p className="text-sm font-semibold m-0">Kelas {tingkat}</p>
                   <p className={`text-[11px] m-0 mt-0.5 ${activeFolder === tingkat ? 'text-slate-200' : 'text-slate-400'}`}>
-                    {students.filter(s => s.class === tingkat).length} Murid Terdaftar
+                    {students.filter(s => getGradeLevel(s.class) === tingkat).length} Murid Terdaftar
                   </p>
                 </button>
               ))}
@@ -247,7 +256,7 @@ export default function StaffStudentCardPrintPage() {
                         <p className="text-xs font-medium text-slate-800 truncate uppercase m-0 group-hover:text-blue-900">{siswa.name}</p>
                         <ImageIcon className="w-3.5 h-3.5 text-slate-400 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
-                      <p className="text-[10px] text-slate-400 m-0 font-mono mt-0.5">{siswa.nisn || '-'}</p>
+                      <p className="text-[10px] text-slate-400 m-0 font-mono mt-0.5">{siswa.nisn || '-'} • {siswa.class || '-'}</p>
                     </button>
                   ))}
                 </div>
