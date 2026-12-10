@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
 import { 
   User, CalendarDays, ClipboardList, GraduationCap, 
@@ -22,9 +23,18 @@ export default function TeacherDashboardPage() {
     // Mengambil data sesi login tenaga pendidik pada penyimpanan lokal
     const data = localStorage.getItem('teacher');
     if (data) {
-      setTeacher(JSON.parse(data));
+      const parsed = JSON.parse(data);
+      setTeacher(parsed);
+      if (parsed?.id) {
+        supabase.from('users').select('*').eq('id', parsed.id).single().then(({ data: live }) => {
+          if (live) {
+            setTeacher(live);
+            localStorage.setItem('teacher', JSON.stringify(live));
+            window.dispatchEvent(new Event('teacher-profile-updated'));
+          }
+        });
+      }
     } else {
-      // Mengalihkan paksa pengguna menuju gerbang login apabila sesi kosong
       router.push('/portal/teacher');
     }
 
@@ -90,7 +100,19 @@ export default function TeacherDashboardPage() {
         <div className="absolute right-0 bottom-0 opacity-5 translate-x-6 translate-y-6 pointer-events-none text-indigo-500">
           <GraduationCap size={200} />
         </div>
-        <div className="relative z-10 space-y-2 max-w-2xl">
+        <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+          <Link href="/dashboard/teacher/profil" title="Klik untuk ubah foto profil" className="w-20 h-24 rounded-xl overflow-hidden border-2 border-indigo-400/40 bg-slate-800 shrink-0 shadow-lg flex items-center justify-center group relative">
+            {(teacher?.photo_url || teacher?.foto_url || teacher?.avatar_url) ? (
+              <img
+                src={teacher.photo_url || teacher.foto_url || teacher.avatar_url}
+                alt={teacherName}
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+              />
+            ) : (
+              <User size={32} className="text-indigo-300" />
+            )}
+          </Link>
+          <div className="space-y-2 max-w-2xl text-center sm:text-left">
           <span className="bg-white/10 backdrop-blur-md text-indigo-200 border border-white/10 px-2.5 py-0.5 rounded text-[9px] font-medium tracking-wide uppercase">
             Sesi Pendidik Aktif
           </span>
@@ -100,6 +122,7 @@ export default function TeacherDashboardPage() {
           <p className="text-xs text-slate-300 font-normal leading-relaxed m-0">
             Selamat datang di panel administrasi digital terpadu. Silakan kelola jadwal mengajar harian, jalankan presensi kelas, serta lakukan pengisian ledger E-Rapor Kurikulum Merdeka secara berkala.
           </p>
+          </div>
         </div>
       </div>
 

@@ -44,10 +44,19 @@ export function TeacherSidebar() {
 
   useEffect(() => {
     setMounted(true);
-    const data = localStorage.getItem('teacher');
-    if (data) {
-      setTeacher(JSON.parse(data));
-    }
+    const syncTeacher = () => {
+      const data = localStorage.getItem('teacher');
+      if (data) {
+        setTeacher(JSON.parse(data));
+      }
+    };
+    syncTeacher();
+    window.addEventListener('teacher-profile-updated', syncTeacher);
+    window.addEventListener('storage', syncTeacher);
+    return () => {
+      window.removeEventListener('teacher-profile-updated', syncTeacher);
+      window.removeEventListener('storage', syncTeacher);
+    };
   }, []);
 
   const handleLogout = (e: React.MouseEvent) => {
@@ -126,8 +135,14 @@ export function TeacherSidebar() {
         {/* PROFIL SINGKAT GURU */}
         <div className="p-4 border-b border-slate-100 bg-slate-50/20">
           <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-3xs">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center overflow-hidden shrink-0 bg-gradient-to-b from-slate-100 to-slate-200 border border-slate-200 p-0.5">
-              {isFemaleTeacher ? (
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden shrink-0 bg-gradient-to-b from-slate-100 to-slate-200 border border-slate-200">
+              {(teacher?.photo_url || teacher?.foto_url || teacher?.avatar_url) ? (
+                <img
+                  src={teacher.photo_url || teacher.foto_url || teacher.avatar_url}
+                  alt={teacher?.name || 'Foto Guru'}
+                  className="w-full h-full object-cover object-top"
+                />
+              ) : isFemaleTeacher ? (
                 <svg className="w-7 h-7 text-slate-400 mt-1" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 11c1.933 0 3.5-1.567 3.5-3.5S13.933 4 12 4 8.5 5.567 8.5 7.5 10.067 11 12 11zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                 </svg>

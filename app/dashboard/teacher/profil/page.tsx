@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 import { 
   User, Mail, Phone, MapPin, Award, Calendar,
   Briefcase, GraduationCap, Loader2, ShieldCheck, FileText,
   AlertCircle, Save, CheckCircle2, ArrowLeft,
-  Home, Hash, Edit3, Lock, Unlock, XCircle
+  Home, Hash, Edit3, Lock, Unlock, XCircle, Camera, Upload
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -26,6 +26,8 @@ export default function TeacherProfilePage() {
   const [tanggalLahirInput, setTanggalLahirInput] = useState('');
   
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const photoInputRef = useRef<HTMLInputElement>(null);
   const [actionMessage, setActionMessage] = useState({ type: '', text: '' });
 
   // Sinkronisasi data mutakhir langsung dari database tabel users
@@ -52,6 +54,7 @@ export default function TeacherProfilePage() {
         setIsEditingMode(!isDataComplete);
         
         localStorage.setItem('teacher', JSON.stringify(freshData));
+        window.dispatchEvent(new Event('teacher-profile-updated'));
       }
     } catch (err: any) {
       console.error('Gagal sinkronisasi profil:', err.message);
@@ -77,6 +80,112 @@ export default function TeacherProfilePage() {
       setLoading(false);
     }
   }, []);
+
+  // Upload & Sinkronisasi Foto Profil Guru ke Database, Dashboard Guru & Kartu Guru Staff
+  const handleTeacherPhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !profile?.id) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      setActionMessage({ type: 'error', text: 'Ukuran foto maksimal 5MB.' });
+      return;
+    }
+
+    setUploadingPhoto(true);
+    setActionMessage({ type: '', text: '' });
+
+    try {
+      // Kompres & standarisasi ukuran pasfoto 400x480 agar ringan dan tajam di kartu cetak
+      const resizedBlob: Blob = await new Promise((resolve, reject) => {
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onload = (ev) => { img.src = ev.target?.result as string; };
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const targetW = 400;
+          const targetH = 480;
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return reject(new Error('Canvas tidak tersedia'));
+
+          const scale = Math.max(targetW / img.width, targetH / img.height);
+          const drawW = img.width * scale;
+          const drawH = img.height * scale;
+          const offsetX = (targetW - drawW) / 2;
+          const offsetY = (targetH - drawH) / 2;
+
+          ctx.fillStyle = '#0f294a';
+          ctx.fillRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('Gagal memproses gambar'));
+          }, 'image/jpeg', 0.9);
+        };
+        img.onerror = () => reject(new Error('File gambar tidak valid'));
+        reader.readAsDataURL(file);
+      });
+
+      let finalPhotoUrl = '';
+      const filePath = `profiles/guru-${profile.id}-${Date.now()}.jpg`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('student-photos')
+        .upload(filePath, resizedBlob, {
+          contentType: 'image/jpeg',
+          cacheControl: '3600',
+          upsert: true
+        });
+
+      if (!uploadError) {
+        const { data: pub } = supabase.storage
+          .from('student-photos')
+          .getPublicUrl(filePath);
+        finalPhotoUrl = pub.publicUrl;
+      } else {
+        finalPhotoUrl = await new Promise<string>((resolve) => {
+          const r = new FileReader();
+          r.onloadend = () => resolve(r.result as string);
+          r.readAsDataURL(resizedBlob);
+        });
+      }
+
+      const { error: updateErr } = await supabase
+        .from('users')
+        .update({
+          photo_url: finalPhotoUrl,
+          foto_url: finalPhotoUrl,
+          avatar_url: finalPhotoUrl
+        })
+        .eq('id', profile.id);
+
+      if (updateErr) throw updateErr;
+
+      const updatedProfile = {
+        ...profile,
+        photo_url: finalPhotoUrl,
+        foto_url: finalPhotoUrl,
+        avatar_url: finalPhotoUrl
+      };
+
+      setProfile(updatedProfile);
+      localStorage.setItem('teacher', JSON.stringify(updatedProfile));
+      window.dispatchEvent(new Event('teacher-profile-updated'));
+
+      setActionMessage({
+        type: 'success',
+        text: 'Foto profil berhasil diperbarui dan otomatis disinkronkan ke Dashboard Guru & Kartu Identitas Staff!'
+      });
+      setTimeout(() => setActionMessage({ type: '', text: '' }), 5000);
+    } catch (err: any) {
+      setActionMessage({ type: 'error', text: err.message || 'Gagal mengganti foto profil.' });
+    } finally {
+      setUploadingPhoto(false);
+      if (photoInputRef.current) photoInputRef.current.value = '';
+    }
+  };
 
   // Menyimpan pembaruan elemen biodata mandiri kependidikan
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -181,19 +290,46 @@ export default function TeacherProfilePage() {
 
         {/* HERO CARD PANEL IDENTITAS */}
         <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 text-white shadow-3xs flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden border border-slate-800 text-left">
-          <div className="w-20 h-24 bg-slate-800 rounded-xl flex items-center justify-center shadow-md shrink-0 overflow-hidden border border-slate-700/50 relative z-10">
-            {displayPhoto ? (
-              <img 
-                src={displayPhoto} 
-                alt={profile.name || 'Pasfoto Guru'} 
-                crossOrigin="anonymous" 
-                className="w-full h-full object-cover object-top" 
-              />
-            ) : isFemaleTeacher ? (
-              <svg className="w-14 h-14 text-slate-400 mt-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 11c1.933 0 3.5-1.567 3.5-3.5S13.933 4 12 4 8.5 5.567 8.5 7.5 10.067 11 12 11zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
-            ) : (
-              <svg className="w-14 h-14 text-slate-400 mt-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
-            )}
+          <div className="flex flex-col items-center gap-2 shrink-0 relative z-10">
+            <div
+              onClick={() => !uploadingPhoto && photoInputRef.current?.click()}
+              title="Klik untuk mengganti pasfoto resmi"
+              className="w-20 h-24 bg-slate-800 rounded-xl flex items-center justify-center shadow-md overflow-hidden border-2 border-indigo-400/50 hover:border-amber-400 transition-all cursor-pointer group relative"
+            >
+              {displayPhoto ? (
+                <img 
+                  src={displayPhoto} 
+                  alt={profile.name || 'Pasfoto Guru'} 
+                  crossOrigin="anonymous" 
+                  className="w-full h-full object-cover object-top" 
+                />
+              ) : isFemaleTeacher ? (
+                <svg className="w-14 h-14 text-slate-400 mt-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 11c1.933 0 3.5-1.567 3.5-3.5S13.933 4 12 4 8.5 5.567 8.5 7.5 10.067 11 12 11zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+              ) : (
+                <svg className="w-14 h-14 text-slate-400 mt-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+              )}
+              <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-[9px] font-medium gap-1">
+                {uploadingPhoto ? <Loader2 size={14} className="animate-spin" /> : <Camera size={14} />}
+                <span>{uploadingPhoto ? 'Proses...' : 'Ubah Foto'}</span>
+              </div>
+            </div>
+            <input
+              ref={photoInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleTeacherPhotoUpload}
+              disabled={uploadingPhoto}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => photoInputRef.current?.click()}
+              disabled={uploadingPhoto}
+              className="bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-medium px-2.5 py-1 rounded-lg border border-indigo-400/40 flex items-center gap-1 cursor-pointer transition-colors shadow-xs disabled:opacity-50"
+            >
+              {uploadingPhoto ? <Loader2 size={11} className="animate-spin" /> : <Upload size={11} />}
+              <span>{uploadingPhoto ? 'Mengunggah...' : 'Ganti Foto'}</span>
+            </button>
           </div>
 
           <div className="space-y-1 text-center sm:text-left min-w-0 flex-1 z-10">

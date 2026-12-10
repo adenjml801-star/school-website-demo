@@ -298,13 +298,19 @@ export default function StaffLayout({ children }: { children: React.ReactNode })
                 <p className="text-[9px] text-slate-400 m-0 leading-none mt-1">Staf Administrasi</p>
               </div>
             </div>
-            <Link 
-              href="/login" 
-              className="text-slate-400 hover:text-rose-400 p-1 transition-colors rounded-lg hover:bg-rose-950/30"
-              title="Keluar Sesi"
+            <button
+              type="button"
+              onClick={() => {
+                localStorage.removeItem('staff');
+                localStorage.removeItem('admin');
+                localStorage.removeItem('user');
+                window.location.replace('/');
+              }}
+              className="text-slate-400 hover:text-rose-400 p-1.5 transition-colors rounded-lg hover:bg-rose-950/30 border-none bg-transparent cursor-pointer"
+              title="Keluar Sesi ke Beranda"
             >
               <LogOut size={15} />
-            </Link>
+            </button>
           </div>
         </div>
 
