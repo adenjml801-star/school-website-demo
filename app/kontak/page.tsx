@@ -65,7 +65,7 @@ export default function KontakPage() {
               <div className="flex justify-center mb-2">
                 <div className="relative w-20 h-20 bg-white p-3 rounded-2xl border border-white/10 shadow-2xl">
                   <Image
-                    src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
+                    src="/images/foto-sekolah.jpg"
                     alt="Logo SMA Cendekia Nusantara"
                     width={64}
                     height={64}
@@ -131,7 +131,7 @@ export default function KontakPage() {
                 <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-3xs p-3 space-y-3 group">
                   <div className="relative aspect-video w-full bg-slate-100 rounded-xl overflow-hidden shadow-inner">
                     <Image
-                      src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gedung%20sekolah.png-dYtt6Sr0v9UGWbhjza1vLoFliOdal9.jpeg"
+                      src="/images/foto-sekolah.jpg"
                       alt="Peta Lokasi Kampus SMA Cendekia Nusantara"
                       fill
                       className="object-cover opacity-30 mix-blend-luminosity group-hover:scale-102 transition-transform duration-300"

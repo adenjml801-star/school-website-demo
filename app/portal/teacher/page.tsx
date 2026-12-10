@@ -81,7 +81,7 @@ export default function TeacherLoginPage() {
         <div className="text-center space-y-3">
           <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto border border-white/10 shadow-lg relative group">
             <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
+              src="/images/foto-sekolah.jpg"
               alt="Logo Resmi SMA Cendekia Nusantara"
               width={38}
               height={38}

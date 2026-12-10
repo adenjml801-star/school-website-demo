@@ -117,7 +117,7 @@ export default function SpmbRegistrationPage() {
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 bg-white p-1 rounded-lg flex items-center justify-center border border-white/10 shadow-md relative">
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
+                src="/images/foto-sekolah.jpg"
                 alt="Logo Kecil SMA Cendekia Nusantara"
                 width={22}
                 height={22}
@@ -147,7 +147,7 @@ export default function SpmbRegistrationPage() {
             <div className="flex items-center justify-center -space-x-2">
               <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center border border-white/10 shadow-md z-10 relative">
                 <Image
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
+                  src="/images/foto-sekolah.jpg"
                   alt="Logo Resmi SMA Cendekia Nusantara"
                   width={34}
                   height={34}
@@ -196,7 +196,7 @@ export default function SpmbRegistrationPage() {
             <div className="text-center space-y-3">
               <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto border border-white/10 shadow-lg relative">
                 <Image
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
+                  src="/images/foto-sekolah.jpg"
                   alt="Logo Resmi SMA Cendekia Nusantara"
                   width={38}
                   height={38}

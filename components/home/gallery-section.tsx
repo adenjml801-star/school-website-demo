@@ -7,9 +7,9 @@ import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const galleryImages = [
-  { id: 1, src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/gedung%20sekolah.png-dYtt6Sr0v9UGWbhjza1vLoFliOdal9.jpeg', alt: 'Gedung SMA Cendekia Nusantara', title: 'Gedung Utama', category: 'Fasilitas' },
-  { id: 2, src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/lab%20sekolah-Qy6e17pPzQQGKMjb8fnYaCBQVjMrEe.jpeg', alt: 'Laboratorium Komputer', title: 'Lab Komputer', category: 'Fasilitas' },
-  { id: 3, src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/upacara-BNwS7A8ao768xQGMsq3SN7yOw5BNBR.jpeg', alt: 'Upacara Bendera', title: 'Upacara Bendera', category: 'Kegiatan' },
+  { id: 1, src: '/images/foto-sekolah.jpg', alt: 'Gedung SMA Cendekia Nusantara', title: 'Gedung Utama', category: 'Fasilitas' },
+  { id: 2, src: '/images/foto-sekolah.jpg', alt: 'Laboratorium Komputer', title: 'Lab Komputer', category: 'Fasilitas' },
+  { id: 3, src: '/images/foto-sekolah.jpg', alt: 'Upacara Bendera', title: 'Upacara Bendera', category: 'Kegiatan' },
 ];
 
 export function GallerySection() {

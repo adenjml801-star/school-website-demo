@@ -66,7 +66,7 @@ export default function StudentSidebar() {
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 bg-white p-1 rounded-lg flex items-center justify-center border border-slate-200 shadow-3xs relative">
             <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
+              src="/images/foto-sekolah.jpg"
               alt="Logo Resmi SMA Cendekia Nusantara"
               width={22}
               height={22}
@@ -103,7 +103,7 @@ export default function StudentSidebar() {
           <div className="h-16 flex items-center gap-3 px-6 border-b border-slate-100 bg-slate-50/40">
             <div className="w-9 h-9 bg-white p-1.5 rounded-xl flex items-center justify-center border border-slate-200 shadow-3xs relative">
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
+                src="/images/foto-sekolah.jpg"
                 alt="Logo Resmi SMA Cendekia Nusantara"
                 width={26}
                 height={26}

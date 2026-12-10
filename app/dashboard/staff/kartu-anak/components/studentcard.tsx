@@ -19,7 +19,7 @@ interface StudentCardProps {
 }
 
 export default function StudentCard({ student }: StudentCardProps) {
-  const mainLogoUrl = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png";
+  const mainLogoUrl = "/images/foto-sekolah.jpg";
   
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const stempelUrl = `${origin}/logo/stempel.png`;

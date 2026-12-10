@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   keywords: ['SMA Cendekia Nusantara', 'SMA Cendekia Nusantara', 'Portal Siswa SMA Cendekia Nusantara', 'Kartu Pelajar Digital', 'Cendekia Nusantara'],
   authors: [{ name: 'Drs. H. Ahmad Fauzan, M.Pd.' }],
   icons: {
-    icon: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png', 
+    icon: '/images/foto-sekolah.jpg', 
   },
   openGraph: {
     title: 'SMA Cendekia Nusantara - Portal Academic Resmi',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: 'SMA Cendekia Nusantara',
     images: [
       {
-        url: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png',
+        url: '/images/foto-sekolah.jpg',
         width: 800,
         height: 600,
       },

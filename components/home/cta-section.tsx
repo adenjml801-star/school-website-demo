@@ -14,7 +14,7 @@ export function CTASection() {
             <div className="flex justify-center mb-6">
               <div className="relative w-20 h-20 rounded-2xl bg-white/20 flex items-center justify-center overflow-hidden">
                 <Image
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Logo-NVXRh0ocif0U5FJmkSdn3V93lmPJCT.png"
+                  src="/images/foto-sekolah.jpg"
                   alt="Logo SMA Cendekia Nusantara"
                   width={64}
                   height={64}
