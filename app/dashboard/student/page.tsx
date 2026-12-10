@@ -69,6 +69,7 @@ export default function StudentDashboardPage() {
     if (data) {
       setStudent(data);
       localStorage.setItem('student', JSON.stringify(data));
+        window.dispatchEvent(new Event('student-profile-updated'));
       if (data.class !== 'ALUMNI') {
         checkPaymentStatus(data.id, data.class, data.is_beasiswa);
       }

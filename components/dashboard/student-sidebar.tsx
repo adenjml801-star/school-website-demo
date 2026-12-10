@@ -19,10 +19,19 @@ export default function StudentSidebar() {
 
   useEffect(() => {
     setMounted(true);
-    const data = localStorage.getItem('student');
-    if (data) {
-      setStudent(JSON.parse(data));
-    }
+    const syncStudent = () => {
+      const data = localStorage.getItem('student');
+      if (data) {
+        setStudent(JSON.parse(data));
+      }
+    };
+    syncStudent();
+    window.addEventListener('student-profile-updated', syncStudent);
+    window.addEventListener('storage', syncStudent);
+    return () => {
+      window.removeEventListener('student-profile-updated', syncStudent);
+      window.removeEventListener('storage', syncStudent);
+    };
   }, []);
 
   const handleLogout = (e: React.MouseEvent) => {
@@ -122,8 +131,14 @@ export default function StudentSidebar() {
           {/* WELCOMING USER PROFILE CARD (SMART SILUET COMPONENT) */}
           <div className="p-4 border-b border-slate-100 bg-slate-50/10">
             <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-3xs">
-              <div className="w-9 h-9 rounded-lg flex items-center justify-center overflow-hidden shrink-0 bg-gradient-to-b from-slate-100 to-slate-200 border border-slate-200 p-0.5">
-                {isFemaleStudent ? (
+              <div className="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden shrink-0 bg-gradient-to-b from-slate-100 to-slate-200 border border-slate-200">
+                {(student?.photo_url || student?.foto_url) ? (
+                  <img
+                    src={student.photo_url || student.foto_url}
+                    alt={student?.name || 'Pasfoto Siswa'}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : isFemaleStudent ? (
                   /* Siluet Siswi Perempuan */
                   <svg className="w-7 h-7 text-slate-400 mt-1" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 11c1.933 0 3.5-1.567 3.5-3.5S13.933 4 12 4 8.5 5.567 8.5 7.5 10.067 11 12 11zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
