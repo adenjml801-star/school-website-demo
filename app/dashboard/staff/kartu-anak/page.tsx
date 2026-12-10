@@ -36,15 +36,18 @@ export default function StaffStudentCardPrintPage() {
   const [downloadProgress, setDownloadProgress] = useState({ current: 0, total: 0 });
 
   const modalCardRef = useRef<HTMLDivElement>(null);
+  const staffPhotoInputRef = useRef<HTMLInputElement>(null);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [photoStatus, setPhotoStatus] = useState('');
   const masterFolders = ['X', 'XI', 'XII'];
 
-  const getStudentClass = (s: any): string => {
+    const getStudentClass = (s: any): string => {
     return String(s?.class || s?.kelas || s?.rombel || '').trim();
   };
 
   const getGradeLevel = (s: any): string => {
-    const val = getStudentClass(s).toUpperCase();
-    if (val === 'ALUMNI' || val === 'LULUS') return 'ALUMNI';
+    const val = getStudentClass(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (val.startsWith('ALUMNI') || val.startsWith('LULUS')) return 'ALUMNI';
     if (val.startsWith('XII') || val.startsWith('12')) return 'XII';
     if (val.startsWith('XI') || val.startsWith('11')) return 'XI';
     if (val.startsWith('X') || val.startsWith('10')) return 'X';
@@ -156,6 +159,88 @@ export default function StaffStudentCardPrintPage() {
     } finally {
       setIsDownloading(false);
       setDownloadProgress({ current: 0, total: 0 });
+    }
+  };
+
+  // UNGGAH & SINKRONISASI PASFOTO SISWA DARI PORTAL STAFF
+  const handleStaffStudentPhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const fileObj = e.target.files?.[0];
+    if (!fileObj || !selectedStudent?.id) return;
+
+    setUploadingPhoto(true);
+    setPhotoStatus('');
+
+    try {
+      const processedBlob: Blob = await new Promise((resolve, reject) => {
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onload = (ev) => { img.src = ev.target?.result as string; };
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 300;
+          canvas.height = 400;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return reject(new Error('Canvas error'));
+
+          ctx.fillStyle = '#0052CC';
+          ctx.fillRect(0, 0, 300, 400);
+
+          const scale = Math.max(300 / img.width, 400 / img.height);
+          const drawW = img.width * scale;
+          const drawH = img.height * scale;
+          ctx.drawImage(img, (300 - drawW) / 2, (400 - drawH) / 2, drawW, drawH);
+
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('Gagal memproses gambar'));
+          }, 'image/jpeg', 0.92);
+        };
+        img.onerror = () => reject(new Error('File gambar tidak valid'));
+        reader.readAsDataURL(fileObj);
+      });
+
+      let finalUrl = '';
+      const filePath = `profiles/siswa-${selectedStudent.id}-${Date.now()}.jpg`;
+
+      const { error: uploadErr } = await supabase.storage
+        .from('student-photos')
+        .upload(filePath, processedBlob, {
+          contentType: 'image/jpeg',
+          cacheControl: '3600',
+          upsert: true
+        });
+
+      if (!uploadErr) {
+        const { data: pub } = supabase.storage.from('student-photos').getPublicUrl(filePath);
+        finalUrl = pub.publicUrl;
+      } else {
+        finalUrl = await new Promise<string>((resolve) => {
+          const r = new FileReader();
+          r.onloadend = () => resolve(r.result as string);
+          r.readAsDataURL(processedBlob);
+        });
+      }
+
+      const { error: dbErr } = await supabase
+        .from('student')
+        .update({
+          photo_url: finalUrl,
+          foto_url: finalUrl
+        })
+        .eq('id', selectedStudent.id);
+
+      if (dbErr) throw dbErr;
+
+      const updatedStudent = { ...selectedStudent, photo_url: finalUrl, foto_url: finalUrl };
+      setSelectedStudent(updatedStudent);
+      setStudents(prev => prev.map(item => item.id === updatedStudent.id ? updatedStudent : item));
+      setPhotoStatus('Pasfoto tersimpan & sinkron ke kartu pelajar serta akun siswa!');
+      setTimeout(() => setPhotoStatus(''), 4000);
+    } catch (err: any) {
+      setPhotoStatus('Gagal: ' + (err?.message || 'Error upload'));
+    } finally {
+      setUploadingPhoto(false);
+      if (staffPhotoInputRef.current) staffPhotoInputRef.current.value = '';
     }
   };
 
