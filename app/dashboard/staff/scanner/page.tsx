@@ -103,26 +103,47 @@ export default function StaffScannerPage() {
       const todayDate = now.toISOString().split('T')[0];
       const currentTime = now.toTimeString().split(' ')[0];
 
-      // LINGKUP 1: PENCARIAN SISWA (Tabel 'student')
-      const { data: studentMatch } = await supabase
+      // Ekstrak kode bersih (mendukung teks polos NISN, prefix SISWA-/STUDENT-, maupun JSON QR dari Kartu Digital)
+      let extractedCode = cleanCode.replace(/^(SISWA-|STUDENT-|NISN:|ID:)/i, '').trim();
+      let extractedUuid = '';
+      if (cleanCode.startsWith('{')) {
+        try {
+          const parsed = JSON.parse(cleanCode);
+          extractedCode = String(parsed.nisn || parsed.nis || parsed.code || extractedCode).trim();
+          if (parsed.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(parsed.id))) {
+            extractedUuid = String(parsed.id);
+          }
+        } catch {}
+      }
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(extractedCode)) {
+        extractedUuid = extractedCode;
+      }
+
+      // LINGKUP 1: PENCARIAN SISWA (Tabel 'student' - Hindari query UUID jika bukan UUID agar tidak error PostgreSQL)
+      const { data: allStudents } = await supabase
         .from('student')
-        .select('id, name, nisn, class')
-        .or(`nisn.eq.${cleanCode},id.eq.${cleanCode}`)
-        .maybeSingle();
+        .select('id, name, nisn, nis, class');
+
+      const studentMatch = (allStudents || []).find((s: any) =>
+        String(s.nisn || '').trim() === extractedCode ||
+        String(s.nis || '').trim() === extractedCode ||
+        (extractedUuid && String(s.id) === extractedUuid)
+      );
 
       if (studentMatch) {
+        // 1. Simpan ke tabel 'attendance' (dibaca oleh /dashboard/staff/presensi dengan peran = 'student')
         const { data: existingStudentAtt } = await supabase
           .from('attendance')
           .select('id')
           .eq('nisn', studentMatch.nisn)
           .eq('date', todayDate)
-          .eq('peran', 'student')
+          .in('peran', ['student', 'siswa'])
           .maybeSingle();
 
         if (existingStudentAtt) {
           await supabase
             .from('attendance')
-            .update({ status: 'Hadir', notes: 'SCAN_KARTU_PELAJAR_TU' })
+            .update({ status: 'Hadir', peran: 'student', notes: 'SCAN_KARTU_PELAJAR_TU' })
             .eq('id', existingStudentAtt.id);
         } else {
           await supabase
@@ -130,12 +151,44 @@ export default function StaffScannerPage() {
             .insert([{
               student_name: studentMatch.name,
               nisn: studentMatch.nisn,
+              user_id: String(studentMatch.id),
               class: studentMatch.class,
               date: todayDate,
               status: 'Hadir',
               peran: 'student',
               notes: 'SCAN_KARTU_PELAJAR_TU',
             }]);
+        }
+
+        // 2. Sinkronkan juga ke tabel 'student_attendance' (dibaca oleh Portal Siswa & Portal Guru)
+        const { data: existingSa } = await supabase
+          .from('student_attendance')
+          .select('id')
+          .eq('student_id', studentMatch.id)
+          .eq('date', todayDate)
+          .maybeSingle();
+
+        if (existingSa) {
+          await supabase
+            .from('student_attendance')
+            .update({ status: 'Hadir', marked_by: 'SCAN_KARTU_PELAJAR_TU' })
+            .eq('id', existingSa.id);
+        } else {
+          await supabase
+            .from('student_attendance')
+            .insert([{
+              student_id: studentMatch.id,
+              date: todayDate,
+              status: 'Hadir',
+              qr_payload: cleanCode,
+              marked_by: 'SCAN_KARTU_PELAJAR_TU',
+            }]);
+        }
+
+        if (typeof window !== 'undefined' && window.speechSynthesis) {
+          const msg = new SpeechSynthesisUtterance(`${studentMatch.name}, Hadir`);
+          msg.lang = 'id-ID';
+          window.speechSynthesis.speak(msg);
         }
 
         setScannedProfile({
