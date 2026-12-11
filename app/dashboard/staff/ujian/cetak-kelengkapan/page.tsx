@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import { useState, useEffect, Suspense, useCallback } from 'react';
@@ -327,7 +328,7 @@ function CetakKelengkapanContent() {
               }`}
             >
               <img
-                src="/logo/kop.png"
+                src={schoolCfg.kop_surat_url || "/logo/kop.png"}
                 alt="Kop"
                 className="w-full h-auto max-h-[32mm] object-contain block mx-auto"
                 onError={(e) => (e.currentTarget.style.display = 'none')}
@@ -362,7 +363,7 @@ function CetakKelengkapanContent() {
               >
                 <div>
                   <img
-                    src="/logo/kop.png"
+                    src={schoolCfg.kop_surat_url || "/logo/kop.png"}
                     alt="Kop"
                     className="w-full h-auto block mb-2"
                     onError={(e) => (e.currentTarget.style.display = 'none')}
@@ -530,7 +531,7 @@ function CetakKelengkapanContent() {
               >
                 <div>
                   <img
-                    src="/logo/kop.png"
+                    src={schoolCfg.kop_surat_url || "/logo/kop.png"}
                     alt="Kop"
                     className="w-full h-auto block mb-2"
                     onError={(e) => (e.currentTarget.style.display = 'none')}
@@ -611,7 +612,7 @@ function CetakKelengkapanContent() {
           <div className="bg-white w-[210mm] min-h-[297mm] p-[10mm] mx-auto border-2 border-slate-900 box-border flex flex-col justify-between text-xs space-y-4">
             <div>
               <img
-                src="/logo/kop.png"
+                src={schoolCfg.kop_surat_url || "/logo/kop.png"}
                 alt="Kop"
                 className="w-full h-auto block mb-2"
                 onError={(e) => (e.currentTarget.style.display = 'none')}
@@ -781,6 +782,7 @@ function CetakKelengkapanContent() {
 }
 
 export default function CetakKelengkapanPage() {
+  const schoolCfg = useSchoolSettings();
   return (
     <Suspense
       fallback={

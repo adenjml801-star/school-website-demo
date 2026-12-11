@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import React from 'react';
@@ -19,11 +20,12 @@ interface StudentCardProps {
 }
 
 export default function StudentCard({ student }: StudentCardProps) {
-  const mainLogoUrl = "/logo/logo.png";
+  const schoolCfg = useSchoolSettings();
+  const mainLogoUrl = schoolCfg.logo_url || "/logo/logo.png";
   
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const stempelUrl = `${origin}/logo/stempel.png`;
-  const ttdUrl = `${origin}/logo/tandatangan.png`;
+  const stempelUrl = schoolCfg.stempel_url?.startsWith("http") ? schoolCfg.stempel_url : `${origin}${schoolCfg.stempel_url || "/logo/stempel.png"}`;
+  const ttdUrl = schoolCfg.ttd_kepsek_url?.startsWith("http") ? schoolCfg.ttd_kepsek_url : `${origin}${schoolCfg.ttd_kepsek_url || "/logo/tandatangan.png"}`;
 
   const nisnVal = student.nisn || '0000000000';
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(nisnVal)}`;
@@ -40,7 +42,7 @@ export default function StudentCard({ student }: StudentCardProps) {
         <img src={mainLogoUrl} width={24} height={24} alt="Logo" crossOrigin="anonymous" className="w-6 h-6 object-contain" />
         <div className="text-center space-y-0">
           <div className="text-[6.5px] font-bold text-slate-300 uppercase tracking-tight leading-tight">Yayasan Pendidikan Cendekia Nusantara</div>
-          <div className="text-[11px] font-bold tracking-wide leading-tight">SMA Cendekia Nusantara</div>
+          <div className="text-[11px] font-bold tracking-wide leading-tight">{schoolCfg.nama_sekolah}</div>
           <div className="text-[5px] text-slate-300 leading-tight">Jl. Cendekia Raya No. 88, Kota Bogor</div>
         </div>
         <img src={mainLogoUrl} width={24} height={24} alt="Logo" crossOrigin="anonymous" className="w-6 h-6 object-contain" />
@@ -122,7 +124,7 @@ export default function StudentCard({ student }: StudentCardProps) {
             </div>
 
             <div className="text-[6.5px] font-bold text-[#023c59] uppercase underline leading-none">
-              Drs. H. Ahmad Fauzan, M.Pd.
+              {schoolCfg.nama_kepsek}
             </div>
           </div>
         </div>

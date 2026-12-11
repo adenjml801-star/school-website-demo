@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import React from 'react';
@@ -26,9 +27,10 @@ interface TeacherCardProps {
 
 export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const mainLogoUrl = `${origin}/logo/logo.png`;
-  const stempelUrl = `${origin}/logo/stempel.png`;
-  const ttdUrl = `${origin}/logo/tandatangan.png`;
+  const schoolCfg = useSchoolSettings();
+  const mainLogoUrl = schoolCfg.logo_url?.startsWith("http") ? schoolCfg.logo_url : `${origin}${schoolCfg.logo_url || "/logo/logo.png"}`;
+  const stempelUrl = schoolCfg.stempel_url?.startsWith("http") ? schoolCfg.stempel_url : `${origin}${schoolCfg.stempel_url || "/logo/stempel.png"}`;
+  const ttdUrl = schoolCfg.ttd_kepsek_url?.startsWith("http") ? schoolCfg.ttd_kepsek_url : `${origin}${schoolCfg.ttd_kepsek_url || "/logo/tandatangan.png"}`;
 
   const qrData = teacher.nip || `GURU-${teacher.id}`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrData)}`;
@@ -98,7 +100,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
               />
             </div>
             <div className="flex flex-col leading-none text-white">
-              <span className="text-[8.5px] font-black tracking-wider">SMA Cendekia Nusantara</span>
+              <span className="text-[8.5px] font-black tracking-wider">{schoolCfg.nama_sekolah}</span>
               <span className="text-[5px] font-medium text-slate-200 tracking-tight">BOGOR • INDONESIA</span>
             </div>
           </div>
@@ -214,10 +216,10 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
             YAYASAN PENDIDIKAN ISLAM DARUSALAM
           </div>
           <div className="text-[5.8px] font-extrabold text-white uppercase tracking-tight leading-tight">
-            SEKOLAH MENENGAH ATAS (SMA) CENDEKIA NUSANTARA
+            {schoolCfg.nama_sekolah}
           </div>
           <div className="text-[4.2px] font-medium text-slate-100 leading-tight">
-            TERAKREDITASI -BAP. S/M. NPSN 20298765
+            TERAKREDITASI -BAP. S/M. NPSN {schoolCfg.npsn}
           </div>
         </div>
 
@@ -289,7 +291,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
 
         {/* CATATAN RESMI */}
         <div className="bg-[#f2f5f8] px-2 py-1.5 rounded-xl text-[5.8px] text-[#5a6e7f] leading-tight my-1 border border-slate-100">
-          <p className="m-0">* Kartu ini berlaku selama menjadi Tenaga Pendidik aktif di SMA Cendekia Nusantara.</p>
+          <p className="m-0">* Kartu ini berlaku selama menjadi Tenaga Pendidik aktif di {schoolCfg.nama_sekolah}.</p>
           <p className="m-0 mt-0.5">* Digunakan untuk verifikasi kepegawaian & presensi kehadiran.</p>
         </div>
 
@@ -319,7 +321,7 @@ export function TeacherCard({ teacher, side = 'front' }: TeacherCardProps) {
             </div>
 
             <div className="text-[6.8px] font-bold text-[#0b5394] uppercase underline decoration-[#0b5394] underline-offset-2 leading-none">
-              Drs. H. Ahmad Fauzan, S.Pd., M.Pd.
+              {schoolCfg.nama_kepsek}
             </div>
           </div>
         </div>

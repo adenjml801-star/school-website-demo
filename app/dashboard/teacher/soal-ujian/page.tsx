@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -19,6 +20,7 @@ interface SubmissionRecord {
 }
 
 export default function TeacherExamSubmissionPage() {
+  const schoolCfg = useSchoolSettings();
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -82,7 +84,7 @@ export default function TeacherExamSubmissionPage() {
     }
 
     const absoluteKopUrl = typeof window !== 'undefined' 
-      ? `${window.location.origin}/logo/kop.png` 
+      ? (schoolCfg.kop_surat_url?.startsWith("http") ? schoolCfg.kop_surat_url : `${window.location.origin}${schoolCfg.kop_surat_url || "/logo/kop.png"}`) 
       : '';
 
     const htmlContent = `

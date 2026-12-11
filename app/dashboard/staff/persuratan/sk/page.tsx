@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -26,6 +27,7 @@ interface TeacherSKItem {
 const CLASS_LIST = ['X', 'XI', 'XII'];
 
 export default function SKMengajarPage() {
+  const schoolCfg = useSchoolSettings();
   const [loading, setLoading] = useState(true);
   const [teachersSK, setTeachersSK] = useState<TeacherSKItem[]>([]);
   const [selectedTeacherId, setSelectedTeacherId] = useState<string>('all');
@@ -41,7 +43,7 @@ export default function SKMengajarPage() {
     tahun_ajaran: '2026/2027',
     semester: '1 (Ganjil)',
     tanggal_penetapan: '15 Juli 2026',
-    nama_kepsek: 'Drs. H. Ahmad Fauzan, M.Pd..',
+    nama_kepsek: schoolCfg.nama_kepsek,
     no_kalender_pendidikan: '[NOMOR KEPUTUSAN KALENDER PENDIDIKAN 2026/2027]',
     tgl_kalender_pendidikan: '[TANGGAL KEPUTUSAN]'
   });
@@ -361,7 +363,7 @@ export default function SKMengajarPage() {
           
           {/* KOP SURAT INDUK */}
           <div style={{ marginBottom: '12px', textAlign: 'center' }}>
-            <img src="/logo/kop.png" alt="Kop Surat SMA Cendekia Nusantara" style={{ width: '100%', height: 'auto', display: 'block' }} />
+            <img src={schoolCfg.kop_surat_url || "/logo/kop.png"} alt="Kop Surat SMA Cendekia Nusantara" style={{ width: '100%', height: 'auto', display: 'block' }} />
           </div>
 
           {/* JUDUL DAN NOMOR SK RESMI */}

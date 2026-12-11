@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -46,6 +47,7 @@ const sortStudentsInRoom = (a: StudentData, b: StudentData): number => {
 };
 
 export default function CetakBAPPage() {
+  const schoolCfg = useSchoolSettings();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [roomGroups, setRoomGroups] = useState<RoomGroup[]>([]);
@@ -288,7 +290,7 @@ export default function CetakBAPPage() {
               <div className="space-y-3">
                 <div className="w-full mb-1">
                   <img
-                    src="/logo/kop.png"
+                    src={schoolCfg.kop_surat_url || "/logo/kop.png"}
                     alt="Kop Surat"
                     className="w-full h-auto block m-0 p-0"
                     onError={(e) => (e.currentTarget.style.display = 'none')}

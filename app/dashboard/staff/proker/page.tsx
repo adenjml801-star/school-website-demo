@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -18,6 +19,7 @@ interface ProkerItem {
 }
 
 export default function ProkerManajerialPage() {
+  const schoolCfg = useSchoolSettings();
   const [loading, setLoading] = useState(true);
   const [savingVisi, setSavingVisi] = useState(false);
   const [submitProkerLoading, setSubmitProkerLoading] = useState(false);
@@ -510,7 +512,7 @@ export default function ProkerManajerialPage() {
         {/* KOP SURAT RESMI GAMBAR DARI public/logo/kop.png */}
         <div style={{ marginBottom: '16px', textAlign: 'center' }}>
           <img 
-            src="/logo/kop.png" 
+            src={schoolCfg.kop_surat_url || "/logo/kop.png"} 
             alt="Kop Surat SMA Cendekia Nusantara" 
             style={{ width: '100%', height: 'auto', display: 'block', margin: '0 auto' }} 
           />

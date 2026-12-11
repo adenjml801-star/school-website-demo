@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -79,13 +80,14 @@ const sortCardsSynchronized = (a: StudentData, b: StudentData): number => {
 };
 
 export default function CetakKartuPage() {
+  const schoolCfg = useSchoolSettings();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [rooms, setRooms] = useState<RoomData[]>([]);
   const [allStudents, setAllStudents] = useState<StudentData[]>([]);
   const [selectedRoomId, setSelectedRoomId] = useState<string>('all');
 
-  const kepsekName = 'Drs. H. Ahmad Fauzan, M.Pd.';
+  const kepsekName = schoolCfg.nama_kepsek;
 
   const loadSavedParticipants = useCallback(async () => {
     setLoading(true);
@@ -305,7 +307,7 @@ export default function CetakKartuPage() {
               <div className="border-b-2 border-slate-900 pb-1.5 flex items-center gap-3">
                 <div className="w-11 h-11 shrink-0 flex items-center justify-center">
                   <img
-                    src="/logo/logo.png"
+                    src={schoolCfg.logo_url || "/logo/logo.png"}
                     alt="Logo SMA Cendekia Nusantara"
                     className="w-full h-full object-contain"
                   />
@@ -382,7 +384,7 @@ export default function CetakKartuPage() {
                 </div>
 
                 <img
-                  src="/logo/stempel.png"
+                  src={schoolCfg.stempel_url || "/logo/stempel.png"}
                   alt="Stempel"
                   className="absolute right-20 bottom-1 w-20 h-20 object-contain pointer-events-none opacity-90 z-20"
                 />
@@ -393,7 +395,7 @@ export default function CetakKartuPage() {
 
                   <div className="h-10 flex items-center justify-center my-0.5">
                     <img
-                      src="/logo/tandatangan.png"
+                      src={schoolCfg.ttd_kepsek_url || "/logo/tandatangan.png"}
                       alt="Tanda Tangan"
                       className="h-10 object-contain"
                     />

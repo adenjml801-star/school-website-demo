@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import './globals.css';
+import { WhiteLabelGlobalSync } from '@/components/white-label-sync';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -35,6 +36,7 @@ export default function RootLayout({
           Tempat merender seluruh halaman utama, portal siswa, 
           guru, dan staff TU SMA Cendekia Nusantara secara realtime bray.
         */}
+        <WhiteLabelGlobalSync />
         {children}
       </body>
     </html>

@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import React from 'react';
@@ -14,9 +15,10 @@ interface ExamTemplateProps {
 }
 
 // Memanggil langsung dari folder public Next.js
-const KOP_SPANDUK_URL = "/logo/kop.png"; 
+const (schoolCfg.kop_surat_url || "/logo/kop.png") = "/logo/kop.png"; 
 
 export default function ExamTemplate({ data }: ExamTemplateProps) {
+  const schoolCfg = useSchoolSettings();
   return (
     <div 
       className="bg-white border border-slate-300 shadow-lg mx-auto print:border-none print:shadow-none"
@@ -34,7 +36,7 @@ export default function ExamTemplate({ data }: ExamTemplateProps) {
       {/* 1. KOP SURAT SINGLE IMAGE BANNER */}
       <div style={{ width: '100%', marginBottom: '8px' }}>
         <img 
-          src={KOP_SPANDUK_URL} 
+          src={(schoolCfg.kop_surat_url || "/logo/kop.png")} 
           style={{ width: '100%', height: 'auto', display: 'block' }} 
           alt="Kop Surat Resmi SMA Cendekia Nusantara"
         />

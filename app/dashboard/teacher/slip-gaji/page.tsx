@@ -1,3 +1,4 @@
+import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -23,6 +24,7 @@ interface PersonalPayrollDetail {
 }
 
 export default function PersonalSlipGajiGuruPage() {
+  const schoolCfg = useSchoolSettings();
   const [payroll, setPayroll] = useState<PersonalPayrollDetail | null>(null);
   const [loading, setLoading] = useState(true);
   
@@ -257,7 +259,7 @@ export default function PersonalSlipGajiGuruPage() {
           {/* KOP SURAT */}
           <div className="border-b-2 border-slate-900 pb-2 text-center">
             <img 
-              src="/logo/kop.png" 
+              src={schoolCfg.kop_surat_url || "/logo/kop.png"} 
               alt="Kop Surat Resmi SMA Cendekia Nusantara" 
               className="w-full max-h-28 object-contain mx-auto"
               onError={(e) => {
