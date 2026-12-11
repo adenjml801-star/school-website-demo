@@ -108,6 +108,8 @@ const EKSKUL_LIST = [
 
 export default function HomePage() {
   const [school, setSchool] = useState<any>(null);
+  const [homeAnnouncements, setHomeAnnouncements] = useState<any[]>([]);
+  const [homeAgendas, setHomeAgendas] = useState<any[]>([]);
   const [gallery, setGallery] = useState<any[]>([]);
 
   useEffect(() => {

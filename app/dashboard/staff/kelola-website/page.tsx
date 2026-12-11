@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import {
   Layout, Save, UploadCloud, CheckCircle2, Loader2,
-  Phone, Mail, MapPin, Camera, Plus, Trash2, Megaphone, Globe
+  Phone, Mail, MapPin, Camera, Plus, Trash2, Megaphone, Globe, Calendar
 } from 'lucide-react';
 
 export default function KelolaWebsiteSekolahPage() {
@@ -28,6 +28,11 @@ export default function KelolaWebsiteSekolahPage() {
   const [newGalleryTitle, setNewGalleryTitle] = useState('');
   const [newGalleryDesc, setNewGalleryDesc] = useState('');
   const [uploadingGallery, setUploadingGallery] = useState(false);
+  const [agendaList, setAgendaList] = useState<any[]>([]);
+  const [agDay, setAgDay] = useState('15');
+  const [agMonth, setAgMonth] = useState('JAN');
+  const [agTitle, setAgTitle] = useState('');
+  const [agLoc, setAgLoc] = useState('');
 
   const loadData = async () => {
     setLoading(true);
@@ -48,6 +53,8 @@ export default function KelolaWebsiteSekolahPage() {
       }
       const { data: gal } = await supabase.from('school_gallery').select('*').order('created_at', { ascending: false });
       if (gal) setGalleryList(gal);
+      const { data: agd } = await supabase.from('school_agendas').select('*').order('created_at', { ascending: true });
+      if (agd) setAgendaList(agd);
     } catch (err) {
       console.error(err);
     } finally {
@@ -121,6 +128,27 @@ export default function KelolaWebsiteSekolahPage() {
     } finally {
       setUploadingGallery(false);
     }
+  };
+
+  const handleAddAgenda = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!agTitle.trim()) return alert('Isi Judul Agenda terlebih dahulu!');
+    await supabase.from('school_agendas').insert([{
+      day_num: agDay.trim() || '01',
+      month_short: agMonth.trim().toUpperCase() || 'JAN',
+      title: agTitle.trim(),
+      location_or_time: agLoc.trim() || 'Kampus Utama'
+    }]);
+    setAgTitle('');
+    setAgLoc('');
+    loadData();
+    setMessage({ type: 'success', text: 'Agenda kegiatan berhasil ditambahkan ke Beranda!' });
+  };
+
+  const handleDeleteAgenda = async (id: string) => {
+    if (!confirm('Hapus agenda ini dari Beranda?')) return;
+    await supabase.from('school_agendas').delete().eq('id', id);
+    loadData();
   };
 
   const handleDeleteGallery = async (id: number) => {
@@ -235,6 +263,52 @@ export default function KelolaWebsiteSekolahPage() {
           </div>
         </div>
       </form>
+
+      
+      {/* KELOLA AGENDA KEGIATAN MENDATANG */}
+      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-3xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <h2 className="text-xs font-bold uppercase tracking-wide m-0 flex items-center gap-1.5">
+            <Calendar size={16} className="text-blue-600" /> Agenda Kegiatan Mendatang (Tampil di Beranda)
+          </h2>
+          <a href="/dashboard/staff/pengumuman" className="text-[11px] font-bold text-blue-700 hover:underline">
+            Kelola Berita & Pengumuman →
+          </a>
+        </div>
+
+        <form onSubmit={handleAddAgenda} className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+          <p className="text-xs font-bold text-slate-800 m-0 flex items-center gap-1"><Plus size={14} /> Tambah Agenda Baru</p>
+          <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-xs">
+            <input type="text" maxLength={2} placeholder="Tgl (15)" value={agDay} onChange={(e) => setAgDay(e.target.value)} className="h-9 bg-white border border-slate-200 rounded-xl px-3 text-center font-bold" />
+            <input type="text" maxLength={3} placeholder="Bln (JAN)" value={agMonth} onChange={(e) => setAgMonth(e.target.value)} className="h-9 bg-white border border-slate-200 rounded-xl px-3 text-center font-bold uppercase" />
+            <input type="text" placeholder="Judul Agenda Kegiatan..." value={agTitle} onChange={(e) => setAgTitle(e.target.value)} className="col-span-2 h-9 bg-white border border-slate-200 rounded-xl px-3" />
+            <input type="text" placeholder="Lokasi / Jam (misal: Aula Utama)" value={agLoc} onChange={(e) => setAgLoc(e.target.value)} className="col-span-2 h-9 bg-white border border-slate-200 rounded-xl px-3" />
+          </div>
+          <button type="submit" className="h-9 px-4 bg-blue-900 hover:bg-blue-950 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border-none">
+            <Plus size={14} /> Tambahkan Agenda ke Beranda
+          </button>
+        </form>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {agendaList.map((ag) => (
+            <div key={ag.id} className="border border-slate-200 rounded-xl p-3 bg-white flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-11 h-11 rounded-xl bg-blue-900 text-white flex flex-col items-center justify-center shrink-0">
+                  <span className="text-xs font-black leading-none">{ag.day_num}</span>
+                  <span className="text-[9px] font-bold uppercase mt-0.5">{ag.month_short}</span>
+                </div>
+                <div className="min-w-0">
+                  <h4 className="text-xs font-bold text-slate-900 truncate m-0">{ag.title}</h4>
+                  <p className="text-[11px] text-slate-500 truncate m-0">{ag.location_or_time}</p>
+                </div>
+              </div>
+              <button type="button" onClick={() => handleDeleteAgenda(ag.id)} className="w-7 h-7 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg flex items-center justify-center shrink-0 border-none cursor-pointer transition-colors">
+                <Trash2 size={13} />
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-3xs space-y-4">
         <h2 className="text-xs font-bold uppercase tracking-wide border-b border-slate-100 pb-2 m-0 flex items-center gap-1.5">
