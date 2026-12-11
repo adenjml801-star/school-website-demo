@@ -587,10 +587,10 @@ export default function HomePage() {
                       <span className="text-[11px] text-slate-400">Sekretariat Penerimaan Siswa</span>
                     </div>
                     <h3 className="font-extrabold text-base text-slate-900">
-                      Pendaftaran Murid Baru Jalur Prestasi & Reguler Resmi Dibuka Secara Online
+                      {homeAnnouncements[0]?.title || 'PEMBUKAAN PENERIMAAN PESERTA DIDIK BARU (SPMB) TAHUN AJARAN 2026/2027'}
                     </h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      Calon peserta didik dapat melakukan pengisian formulir pendaftaran dan unggah berkas persyaratan langsung melalui menu SPMB Online.
+                      {homeAnnouncements[0]?.content || 'Pendaftaran gelombang pertama telah dibuka secara daring melalui menu SPMB di halaman utama website.'}
                     </p>
                   </div>
 
@@ -602,10 +602,10 @@ export default function HomePage() {
                       <span className="text-[11px] text-slate-400">Wakil Kepala Bidang Kurikulum</span>
                     </div>
                     <h3 className="font-extrabold text-base text-slate-900">
-                      Persiapan Penilaian Akhir Semester & Simulasi Ujian Berbasis Digital
+                      {homeAnnouncements[1]?.title || 'SELAMAT DATANG DI PORTAL AKADEMIK SMA CENDEKIA NUSANTARA'}
                     </h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      Seluruh siswa diharapkan memastikan kelengkapan presensi dan mencetak kartu peserta ujian melalui Portal Siswa masing-masing.
+                      {homeAnnouncements[1]?.content || 'Seluruh siswa, guru, dan tenaga kependidikan dapat mengakses presensi digital, jadwal pelajaran, e-rapor, serta layanan administrasi melalui portal terpadu ini.'}
                     </p>
                   </div>
                 </div>
