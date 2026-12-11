@@ -129,7 +129,8 @@ export default function StaffLayout({ children }: { children: React.ReactNode })
       title: 'Pengaturan & Akun',
       icon: Settings,
       items: [
-        { title: 'Pengaturan Sistem', href: '/dashboard/staff/pengaturan' },
+        { title: 'Kelola Website & Galeri', href: '/dashboard/staff/kelola-website', badge: 'Web' },
+          { title: 'Pengaturan Sistem', href: '/dashboard/staff/pengaturan' },
         { title: 'Papan Pengumuman', href: '/dashboard/staff/pengumuman' },
         { title: 'Profil Saya', href: '/dashboard/staff/profil' },
       ],
