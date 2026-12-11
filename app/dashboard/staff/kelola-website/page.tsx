@@ -363,9 +363,7 @@ export default function KelolaWebsiteSekolahPage() {
           <h2 className="text-xs font-bold uppercase tracking-wide m-0 flex items-center gap-1.5">
             <Calendar size={16} className="text-blue-600" /> Agenda Kegiatan Mendatang (Tampil di Beranda)
           </h2>
-          <a href="/dashboard/staff/pengumuman" className="text-[11px] font-bold text-blue-700 hover:underline">
-            Kelola Berita & Pengumuman →
-          </a>
+          
         </div>
 
         <form onSubmit={handleAddAgenda} className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">

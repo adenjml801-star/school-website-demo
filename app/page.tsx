@@ -587,10 +587,10 @@ export default function HomePage() {
                       <span className="text-[11px] text-slate-400">Sekretariat Penerimaan Siswa</span>
                     </div>
                     <h3 className="font-extrabold text-base text-slate-900">
-                      {homeAnnouncements[0]?.title || 'PEMBUKAAN PENERIMAAN PESERTA DIDIK BARU (SPMB) TAHUN AJARAN 2026/2027'}
+                      {homeAnnouncements[0]?.title}
                     </h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      {homeAnnouncements[0]?.content || 'Pendaftaran gelombang pertama telah dibuka secara daring melalui menu SPMB di halaman utama website.'}
+                      {homeAnnouncements[0]?.content}
                     </p>
                   </div>
 
@@ -602,10 +602,10 @@ export default function HomePage() {
                       <span className="text-[11px] text-slate-400">Wakil Kepala Bidang Kurikulum</span>
                     </div>
                     <h3 className="font-extrabold text-base text-slate-900">
-                      {homeAnnouncements[1]?.title || 'SELAMAT DATANG DI PORTAL AKADEMIK SMA CENDEKIA NUSANTARA'}
+                      {homeAnnouncements[1]?.title}
                     </h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      {homeAnnouncements[1]?.content || 'Seluruh siswa, guru, dan tenaga kependidikan dapat mengakses presensi digital, jadwal pelajaran, e-rapor, serta layanan administrasi melalui portal terpadu ini.'}
+                      {homeAnnouncements[1]?.content}
                     </p>
                   </div>
                 </div>
