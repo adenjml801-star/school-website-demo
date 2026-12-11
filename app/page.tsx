@@ -115,12 +115,14 @@ export default function HomePage() {
   useEffect(() => {
     async function loadLandingData() {
       try {
-        const [{ data: setRes }, { data: galRes }] = await Promise.all([
+        const [{ data: setRes }, { data: galRes }, { data: annRes }, { data: agdRes }] = await Promise.all([
           supabase.from('school_settings').select('*').eq('id', 1).maybeSingle(),
           supabase.from('school_gallery').select('*').order('created_at', { ascending: false }),
         ]);
 
         if (setRes) setSchool(setRes);
+          if (annRes) setHomeAnnouncements(annRes);
+          if (agdRes) setHomeAgendas(agdRes);
         if (galRes && galRes.length > 0) {
           setGallery(
             galRes.map((item: any) => ({
