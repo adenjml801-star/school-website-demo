@@ -260,7 +260,7 @@ export default function ProfilPage() {
                 <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-slate-100">
                   <div className="relative h-64 w-full">
                     <Image
-                      src="/logo/logo.png"
+                      src={heroBg}
                       alt={`Gedung ${namaSekolah}`}
                       fill
                       className="object-cover"
