@@ -58,7 +58,11 @@ export default function KelolaWebsiteSekolahPage() {
       if (gal) setGalleryList(gal);
       const { data: agd } = await supabase.from('school_agendas').select('*').order('created_at', { ascending: true });
       if (agd) setAgendaList(agd);
-      const { data: pubNews } = await supabase.from('announcements').select('*').eq('target', 'public').order('id', { ascending: false });
+      const { data: pubNews } = await supabase
+        .from('announcements')
+        .select('*')
+        .eq('target', 'public')
+        .order('id', { ascending: false });
       if (pubNews) setPublicNewsList(pubNews);
     } catch (err) {
       console.error(err);
@@ -325,7 +329,13 @@ export default function KelolaWebsiteSekolahPage() {
           </button>
         </form>
 
-        <div className="space-y-2.5">
+        <div className="space-y-2.5 pt-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+              Riwayat Berita Beranda Tayang ({publicNewsList.length})
+            </span>
+            <span className="text-[10px] text-slate-400">Klik ikon sampah untuk menarik/menghapus berita dari Beranda</span>
+          </div>
           {publicNewsList.length === 0 ? (
             <p className="text-xs text-slate-400 italic m-0">Belum ada berita beranda khusus. Tambahkan melalui form di atas.</p>
           ) : (
@@ -338,8 +348,8 @@ export default function KelolaWebsiteSekolahPage() {
                   <h4 className="text-xs font-bold text-slate-900 m-0">{item.title}</h4>
                   <p className="text-[11px] text-slate-500 m-0 line-clamp-2">{item.content}</p>
                 </div>
-                <button type="button" onClick={() => handleDeletePublicNews(item.id)} className="w-7 h-7 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg flex items-center justify-center shrink-0 border-none cursor-pointer transition-colors">
-                  <Trash2 size={13} />
+                <button type="button" onClick={() => handleDeletePublicNews(item.id)} title="Hapus Berita dari Beranda" className="h-8 px-2.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg flex items-center gap-1 text-[10px] font-bold shrink-0 border-none cursor-pointer transition-colors">
+                  <Trash2 size={12} /> Hapus
                 </button>
               </div>
             ))
@@ -371,6 +381,12 @@ export default function KelolaWebsiteSekolahPage() {
           </button>
         </form>
 
+        <div className="flex items-center justify-between pt-2">
+          <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+            Riwayat Agenda Tayang ({agendaList.length})
+          </span>
+          <span className="text-[10px] text-slate-400">Hapus agenda yang sudah selesai dilaksanakan</span>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {agendaList.map((ag) => (
             <div key={ag.id} className="border border-slate-200 rounded-xl p-3 bg-white flex items-center justify-between gap-3">
@@ -384,8 +400,8 @@ export default function KelolaWebsiteSekolahPage() {
                   <p className="text-[11px] text-slate-500 truncate m-0">{ag.location_or_time}</p>
                 </div>
               </div>
-              <button type="button" onClick={() => handleDeleteAgenda(ag.id)} className="w-7 h-7 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg flex items-center justify-center shrink-0 border-none cursor-pointer transition-colors">
-                <Trash2 size={13} />
+              <button type="button" onClick={() => handleDeleteAgenda(ag.id)} title="Hapus Agenda" className="h-8 px-2.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg flex items-center gap-1 text-[10px] font-bold shrink-0 border-none cursor-pointer transition-colors">
+                <Trash2 size={12} /> Hapus
               </button>
             </div>
           ))}
