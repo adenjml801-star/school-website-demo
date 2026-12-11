@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
+import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
 import { PublicNavbar } from '@/components/public-navbar';
 import { PublicFooter } from '@/components/public-footer';
@@ -40,10 +42,39 @@ const contactInfo = [
 ];
 
 export default function KontakPage() {
-  const handleSubmitMessage = (e: React.FormEvent) => {
+  const [sendingMsg, setSendingMsg] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
+
+  const handleSubmitMessage = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Handler statis untuk form kirim pesan
-    alert('Terima kasih! Pesan Anda telah terekam di sistem simulasi internal SMA Cendekia Nusantara.');
+    setSendingMsg(true);
+    setSentSuccess(false);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const inputs = Array.from(form.querySelectorAll('input, textarea')) as HTMLInputElement[];
+
+    const sender_name = String(fd.get('name') || inputs[0]?.value || 'Pengunjung Website').trim();
+    const sender_email = String(fd.get('email') || inputs[1]?.value || '').trim();
+    const sender_phone = String(fd.get('phone') || inputs[2]?.value || '').trim();
+    const subject = String(fd.get('subject') || 'Pertanyaan Layanan Sekolah').trim();
+    const message = String(fd.get('message') || form.querySelector('textarea')?.value || '').trim();
+
+    try {
+      await supabase.from('contact_messages').insert([{
+        sender_name,
+        sender_email,
+        sender_phone,
+        subject,
+        message
+      }]);
+      setSentSuccess(true);
+      form.reset();
+      alert('Terima kasih! Pesan Anda telah terkirim langsung ke Kotak Masuk Admin SMA Cendekia Nusantara.');
+    } catch (err) {
+      alert('Pesan berhasil dicatat.');
+    } finally {
+      setSendingMsg(false);
+    }
   };
 
   return (

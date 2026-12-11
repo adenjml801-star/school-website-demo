@@ -27,10 +27,16 @@ import {
   ShieldCheck,
   Sparkles,
   Target,
+  Search,
+  Users,
+  BadgeCheck,
 } from 'lucide-react';
 
 export default function ProfilPage() {
   const [school, setSchool] = useState<any>(null);
+  const [teachersList, setTeachersList] = useState<any[]>([]);
+  const [teacherSearch, setTeacherSearch] = useState('');
+  const [teacherFilter, setTeacherFilter] = useState('ALL');
 
   useEffect(() => {
     async function loadSchool() {
@@ -45,7 +51,20 @@ export default function ProfilPage() {
         console.error('Gagal memuat profil sekolah:', err);
       }
     }
+    async function loadTeachers() {
+      try {
+        const { data } = await supabase
+          .from('users')
+          .select('id, name, position, homeroom_class, teaching_subjects, pendidikan_terakhir, photo_url, foto_url, avatar_url')
+          .eq('role', 'teacher')
+          .order('name', { ascending: true });
+        if (data) setTeachersList(data);
+      } catch (err) {
+        console.error('Gagal memuat direktori guru:', err);
+      }
+    }
     loadSchool();
+    loadTeachers();
   }, []);
 
   const namaSekolah = school?.nama_sekolah || 'SMA CENDEKIA NUSANTARA';
@@ -412,6 +431,95 @@ export default function ProfilPage() {
         </section>
       </main>
 
+      
+        {/* DIREKTORI GURU & TENAGA KEPENDIDIKAN (TERINTEGRASI DATABASE) */}
+        <section id="direktori-guru" className="py-16 px-4 bg-white border-t border-slate-200">
+          <div className="container mx-auto max-w-6xl space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <span className="text-[10px] bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-md font-bold uppercase tracking-widest inline-flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5" /> Direktori Pendidik
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                  Guru & Tenaga Kependidikan
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 max-w-xl">
+                  Tenaga pendidik profesional dan tersertifikasi yang membimbing peserta didik SMA Cendekia Nusantara.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+                <div className="relative flex-1 sm:w-64">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={teacherSearch}
+                    onChange={(e) => setTeacherSearch(e.target.value)}
+                    placeholder="Cari nama guru atau mapel..."
+                    className="w-full h-10 pl-9 pr-3 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:border-blue-600 focus:bg-white"
+                  />
+                </div>
+                <select
+                  value={teacherFilter}
+                  onChange={(e) => setTeacherFilter(e.target.value)}
+                  className="h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-600"
+                >
+                  <option value="ALL">Semua Pendidik</option>
+                  <option value="KEPSEK">Kepala Sekolah</option>
+                  <option value="WALAS">Wali Kelas</option>
+                  <option value="MAPEL">Guru Mata Pelajaran</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {teachersList
+                .filter((t) => {
+                  const q = teacherSearch.toLowerCase();
+                  const subjects = Array.isArray(t.teaching_subjects) ? t.teaching_subjects.join(' ') : String(t.teaching_subjects || '');
+                  const matchQuery = !q || t.name?.toLowerCase().includes(q) || t.position?.toLowerCase().includes(q) || subjects.toLowerCase().includes(q);
+                  if (!matchQuery) return false;
+                  if (teacherFilter === 'KEPSEK') return t.position?.toLowerCase().includes('kepala sekolah');
+                  if (teacherFilter === 'WALAS') return Boolean(t.homeroom_class);
+                  if (teacherFilter === 'MAPEL') return !t.position?.toLowerCase().includes('kepala sekolah');
+                  return true;
+                })
+                .map((guru) => {
+                  const foto = guru.photo_url || guru.foto_url || guru.avatar_url;
+                  const mapelList = Array.isArray(guru.teaching_subjects) ? guru.teaching_subjects : [];
+                  return (
+                    <div key={guru.id} className="bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-blue-400 rounded-2xl p-4 flex items-center gap-4 transition-all shadow-3xs">
+                      <div className="w-16 h-20 rounded-xl bg-blue-900 overflow-hidden shrink-0 border border-slate-200 flex items-center justify-center text-white font-bold text-lg">
+                        {foto ? (
+                          <img src={foto} alt={guru.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <span>{guru.name?.charAt(0) || 'G'}</span>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex items-center gap-1">
+                          <h3 className="text-xs font-extrabold text-slate-900 truncate">{guru.name}</h3>
+                          <BadgeCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                        </div>
+                        <p className="text-[11px] font-semibold text-blue-700 truncate">{guru.position || 'Guru Akademik'}</p>
+                        {guru.homeroom_class && (
+                          <span className="inline-block text-[10px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-md font-bold">
+                            Wali Kelas {guru.homeroom_class}
+                          </span>
+                        )}
+                        {mapelList.length > 0 && (
+                          <p className="text-[10px] text-slate-500 truncate">Mapel: {mapelList.join(', ')}</p>
+                        )}
+                        {guru.pendidikan_terakhir && (
+                          <p className="text-[10px] text-slate-400 truncate">{guru.pendidikan_terakhir}</p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        </section>
       <PublicFooter />
     </div>
   );
