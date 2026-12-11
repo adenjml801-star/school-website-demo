@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import {
   Layout, Save, UploadCloud, CheckCircle2, Loader2,
-  Phone, Mail, MapPin, Camera, Plus, Trash2, Megaphone, Globe, Calendar
+  Phone, Mail, MapPin, Camera, Plus, Trash2, Megaphone, Globe, Calendar, Newspaper
 } from 'lucide-react';
 
 export default function KelolaWebsiteSekolahPage() {
@@ -29,6 +29,9 @@ export default function KelolaWebsiteSekolahPage() {
   const [newGalleryDesc, setNewGalleryDesc] = useState('');
   const [uploadingGallery, setUploadingGallery] = useState(false);
   const [agendaList, setAgendaList] = useState<any[]>([]);
+  const [publicNewsList, setPublicNewsList] = useState<any[]>([]);
+  const [newsTitle, setNewsTitle] = useState('');
+  const [newsContent, setNewsContent] = useState('');
   const [agDay, setAgDay] = useState('15');
   const [agMonth, setAgMonth] = useState('JAN');
   const [agTitle, setAgTitle] = useState('');
@@ -55,6 +58,8 @@ export default function KelolaWebsiteSekolahPage() {
       if (gal) setGalleryList(gal);
       const { data: agd } = await supabase.from('school_agendas').select('*').order('created_at', { ascending: true });
       if (agd) setAgendaList(agd);
+      const { data: pubNews } = await supabase.from('announcements').select('*').eq('target', 'public').order('id', { ascending: false });
+      if (pubNews) setPublicNewsList(pubNews);
     } catch (err) {
       console.error(err);
     } finally {
@@ -128,6 +133,28 @@ export default function KelolaWebsiteSekolahPage() {
     } finally {
       setUploadingGallery(false);
     }
+  };
+
+  const handleAddPublicNews = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsTitle.trim() || !newsContent.trim()) return alert('Isi Judul dan Ringkasan Berita Beranda terlebih dahulu!');
+    const todayDate = new Date().toISOString().split('T')[0];
+    await supabase.from('announcements').insert([{
+      title: newsTitle.trim(),
+      content: newsContent.trim(),
+      target: 'public',
+      date: todayDate,
+    }]);
+    setNewsTitle('');
+    setNewsContent('');
+    loadData();
+    setMessage({ type: 'success', text: 'Berita & Pengumuman Beranda berhasil diterbitkan ke halaman depan!' });
+  };
+
+  const handleDeletePublicNews = async (id: string | number) => {
+    if (!confirm('Hapus berita ini dari halaman Beranda?')) return;
+    await supabase.from('announcements').delete().eq('id', id);
+    loadData();
   };
 
   const handleAddAgenda = async (e: React.FormEvent) => {
@@ -265,6 +292,61 @@ export default function KelolaWebsiteSekolahPage() {
       </form>
 
       
+      
+      {/* KELOLA BERITA & PENGUMUMAN BERANDA (PUBLIK) */}
+      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-3xs space-y-4">
+        <div className="border-b border-slate-100 pb-2">
+          <h2 className="text-xs font-bold uppercase tracking-wide m-0 flex items-center gap-1.5">
+            <Newspaper size={16} className="text-blue-600" /> Berita & Pengumuman Beranda (Halaman Depan Publik)
+          </h2>
+          <p className="text-[11px] text-slate-400 m-0 mt-0.5">
+            Konten di sini tampil di halaman utama website & halaman /berita (terpisah dari pengumuman internal Guru & Siswa).
+          </p>
+        </div>
+
+        <form onSubmit={handleAddPublicNews} className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 text-xs">
+          <p className="text-xs font-bold text-slate-800 m-0 flex items-center gap-1"><Plus size={14} /> Terbitkan Berita / Pengumuman Beranda Baru</p>
+          <input
+            type="text"
+            placeholder="Judul Berita atau Pengumuman Publik..."
+            value={newsTitle}
+            onChange={(e) => setNewsTitle(e.target.value)}
+            className="w-full h-9 bg-white border border-slate-200 rounded-xl px-3 font-semibold"
+          />
+          <textarea
+            rows={3}
+            placeholder="Isi ringkasan berita atau pengumuman untuk pengunjung website..."
+            value={newsContent}
+            onChange={(e) => setNewsContent(e.target.value)}
+            className="w-full bg-white border border-slate-200 rounded-xl p-3"
+          />
+          <button type="submit" className="h-9 px-4 bg-blue-900 hover:bg-blue-950 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border-none">
+            <Plus size={14} /> Terbitkan ke Beranda
+          </button>
+        </form>
+
+        <div className="space-y-2.5">
+          {publicNewsList.length === 0 ? (
+            <p className="text-xs text-slate-400 italic m-0">Belum ada berita beranda khusus. Tambahkan melalui form di atas.</p>
+          ) : (
+            publicNewsList.map((item) => (
+              <div key={item.id} className="border border-slate-200 rounded-xl p-3.5 bg-white flex items-start justify-between gap-3">
+                <div className="space-y-1 min-w-0">
+                  <span className="text-[10px] font-bold bg-blue-50 text-blue-800 px-2 py-0.5 rounded-md">
+                    BERITA BERANDA • {item.date}
+                  </span>
+                  <h4 className="text-xs font-bold text-slate-900 m-0">{item.title}</h4>
+                  <p className="text-[11px] text-slate-500 m-0 line-clamp-2">{item.content}</p>
+                </div>
+                <button type="button" onClick={() => handleDeletePublicNews(item.id)} className="w-7 h-7 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white rounded-lg flex items-center justify-center shrink-0 border-none cursor-pointer transition-colors">
+                  <Trash2 size={13} />
+                </button>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
       {/* KELOLA AGENDA KEGIATAN MENDATANG */}
       <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-3xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">

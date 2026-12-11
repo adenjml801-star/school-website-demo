@@ -32,6 +32,7 @@ export default function StaffPengumumanPage() {
       const { data, error } = await supabase
         .from('announcements')
         .select('*')
+        .neq('target', 'public')
         .order('id', { ascending: false });
 
       if (error) throw error;
