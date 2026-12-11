@@ -144,7 +144,7 @@ export default function ProfilPage() {
   const galeriProfil = galleryItems.length > 0
     ? galleryItems.map((g: any) => ({
         title: g.title || 'Dokumentasi Sekolah',
-        desc: g.description || g.desc || 'Dokumentasi kegiatan dan fasilitas SMA Cendekia Nusantara.',
+        desc: g.desc_text || g.description || g.desc || 'Dokumentasi kegiatan dan fasilitas SMA Cendekia Nusantara.',
         image: g.image_url || g.image || heroBg,
       }))
     : [

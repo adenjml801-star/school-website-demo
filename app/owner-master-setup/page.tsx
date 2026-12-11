@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { 
   Building2, Save, UploadCloud, CheckCircle2, 
   Image as ImageIcon, ShieldCheck, Loader2,
-  Lock, Unlock, Layout, Phone, Mail, MapPin,
+  Lock, Unlock, Layout, Phone, Mail, MapPin, KeyRound, Eye, EyeOff,
   Camera, Plus, Trash2, Megaphone
 } from 'lucide-react';
 
@@ -84,7 +84,23 @@ export default function MasterIdentitasSekolahPage() {
     }
   };
 
-  useEffect(() => { loadAllData(); }, []);
+  useEffect(() => {
+    if (typeof window !== 'undefined' && sessionStorage.getItem('owner_master_unlocked') === '1') {
+      setOwnerAuthorized(true);
+    }
+    loadAllData();
+  }, []);
+
+  const handleUnlockOwner = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pinInput.trim() === OWNER_MASTER_PIN) {
+      setOwnerAuthorized(true);
+      setPinError('');
+      sessionStorage.setItem('owner_master_unlocked', '1');
+    } else {
+      setPinError('PIN Master Owner tidak valid. Akses ditolak.');
+    }
+  };
 
   // UPLOAD ASSET MEDIA DARI STORAGE
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, fieldName: string) => {
@@ -181,6 +197,48 @@ export default function MasterIdentitasSekolahPage() {
     }
   };
 
+  if (!ownerAuthorized) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4 font-sans select-none">
+        <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl space-y-5">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
+            <KeyRound size={22} />
+          </div>
+          <div className="text-center space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-amber-400">Developer & Owner White-Label Console</span>
+            <h1 className="text-lg font-extrabold tracking-tight">Otentikasi Master Identitas</h1>
+            <p className="text-xs text-slate-400">Masukkan PIN Master Owner untuk mengelola identitas, kop surat, stempel, TTD, dan aset website.</p>
+          </div>
+          <form onSubmit={handleUnlockOwner} className="space-y-3">
+            <div className="relative">
+              <input
+                type={showPin ? 'text' : 'password'}
+                value={pinInput}
+                onChange={(e) => setPinInput(e.target.value)}
+                placeholder="Masukkan PIN Master Owner..."
+                className="w-full h-11 bg-slate-950 border border-slate-700 rounded-xl px-4 pr-10 text-sm text-white tracking-widest focus:outline-none focus:border-amber-500"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPin(!showPin)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white bg-transparent border-none cursor-pointer"
+              >
+                {showPin ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
+            {pinError && <p className="text-xs text-rose-400 font-medium text-center">{pinError}</p>}
+            <button
+              type="submit"
+              className="w-full h-11 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-colors border-none cursor-pointer"
+            >
+              Buka Konsol Master Owner
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   if (loading) {
     return (
       <div className="p-12 text-center text-slate-400 font-sans text-xs">
@@ -201,7 +259,7 @@ export default function MasterIdentitasSekolahPage() {
       <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-3xs flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div>
           <h1 className="text-base font-bold text-slate-900 flex items-center gap-2 m-0">
-            <Building2 className="w-5 h-5 text-amber-500" /> CMS Pengaturan Identitas & Website Depan
+            <Building2 className="w-5 h-5 text-amber-500" /> [OWNER CONSOLE] Master Identitas & White-Label Setup
           </h1>
           <p className="text-xs text-slate-400 m-0 mt-0.5">
             Satu pusat kontrol untuk mengubah Logo, Banner, Kop Surat, Stempel, TTD Kepsek, dan Galeri.

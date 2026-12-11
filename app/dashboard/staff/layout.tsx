@@ -129,7 +129,6 @@ export default function StaffLayout({ children }: { children: React.ReactNode })
       title: 'Pengaturan & Akun',
       icon: Settings,
       items: [
-        { title: 'Pengaturan Identitas Kop', href: '/dashboard/staff/pengaturan/identitas', badge: 'Kop' },
         { title: 'Pengaturan Sistem', href: '/dashboard/staff/pengaturan' },
         { title: 'Papan Pengumuman', href: '/dashboard/staff/pengumuman' },
         { title: 'Profil Saya', href: '/dashboard/staff/profil' },
