@@ -1,6 +1,5 @@
-import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
-
+import { useSchoolSettings } from '@/lib/use-school-settings';
 import React from 'react';
 
 export interface TeacherRecord {

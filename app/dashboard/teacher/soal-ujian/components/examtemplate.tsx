@@ -1,6 +1,5 @@
-import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
-
+import { useSchoolSettings } from '@/lib/use-school-settings';
 import React from 'react';
 
 export interface ExamHeaderData {
@@ -15,7 +14,7 @@ interface ExamTemplateProps {
 }
 
 // Memanggil langsung dari folder public Next.js
-const (schoolCfg.kop_surat_url || "/logo/kop.png") = "/logo/kop.png"; 
+const KOP_SPANDUK_URL = "/logo/kop.png"; 
 
 export default function ExamTemplate({ data }: ExamTemplateProps) {
   const schoolCfg = useSchoolSettings();

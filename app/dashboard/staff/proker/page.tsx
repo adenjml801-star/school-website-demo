@@ -1,6 +1,5 @@
-import { useSchoolSettings } from '@/lib/use-school-settings';
 'use client';
-
+import { useSchoolSettings } from '@/lib/use-school-settings';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { 
