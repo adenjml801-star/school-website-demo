@@ -34,6 +34,7 @@ import {
 
 export default function ProfilPage() {
   const [school, setSchool] = useState<any>(null);
+  const [galleryItems, setGalleryItems] = useState<any[]>([]);
   const [teachersList, setTeachersList] = useState<any[]>([]);
   const [teacherSearch, setTeacherSearch] = useState('');
   const [teacherFilter, setTeacherFilter] = useState('ALL');
@@ -63,7 +64,19 @@ export default function ProfilPage() {
         console.error('Gagal memuat direktori guru:', err);
       }
     }
+    async function loadGallery() {
+      try {
+        const { data } = await supabase
+          .from('school_gallery')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (data && data.length > 0) setGalleryItems(data);
+      } catch (err) {
+        console.error('Gagal memuat galeri profil:', err);
+      }
+    }
     loadSchool();
+    loadGallery();
     loadTeachers();
   }, []);
 
@@ -128,23 +141,29 @@ export default function ProfilPage() {
     },
   ];
 
-  const galeriProfil = [
-    {
-      title: 'Gedung Kampus Utama',
-      desc: 'Tampak depan gedung utama SMA Cendekia Nusantara.',
-      image: '/logo/logo.png',
-    },
-    {
-      title: 'Kegiatan Kepramukaan & Lapangan',
-      desc: 'Pembinaan kedisiplinan dan kepemimpinan siswa di area kampus.',
-      image: '/images/pramuka.jpg',
-    },
-    {
-      title: 'Praktikum Laboratorium Sains & IT',
-      desc: 'Suasana pembelajaran berbasis praktik dan riset di laboratorium.',
-      image: '/images/lab-sekolah.jpg',
-    },
-  ];
+  const galeriProfil = galleryItems.length > 0
+    ? galleryItems.map((g: any) => ({
+        title: g.title || 'Dokumentasi Sekolah',
+        desc: g.description || g.desc || 'Dokumentasi kegiatan dan fasilitas SMA Cendekia Nusantara.',
+        image: g.image_url || g.image || heroBg,
+      }))
+    : [
+        {
+          title: 'Gedung Kampus Utama',
+          desc: 'Tampak depan gedung utama SMA Cendekia Nusantara.',
+          image: heroBg,
+        },
+        {
+          title: 'Kegiatan Kepramukaan & Lapangan',
+          desc: 'Pembinaan kedisiplinan dan kepemimpinan siswa di area kampus.',
+          image: '/images/pramuka.jpg',
+        },
+        {
+          title: 'Praktikum Laboratorium Sains & IT',
+          desc: 'Suasana pembelajaran berbasis praktik dan riset di laboratorium.',
+          image: '/images/lab-sekolah.jpg',
+        },
+      ];
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-blue-900 selection:text-white font-sans">
