@@ -294,7 +294,7 @@ export default function StaffLayout({ children }: { children: React.ReactNode })
                 TU
               </div>
               <div className="truncate">
-                <p className="text-[11px] font-medium text-white m-0 truncate leading-none">M. Aden J, S.Pd</p>
+                <p className="text-[11px] font-medium text-white m-0 truncate leading-none">Hendra Saputra, S.Kom.</p>
                 <p className="text-[9px] text-slate-400 m-0 leading-none mt-1">Staf Administrasi</p>
               </div>
             </div>

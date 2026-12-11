@@ -64,7 +64,7 @@ function CetakKelengkapanContent() {
   const [rooms, setRooms] = useState<ExamRoom[]>([]);
   const [students, setStudents] = useState<StudentItem[]>([]);
   const [selectedRoomId, setSelectedRoomId] = useState<string>('ALL');
-  const [ketuaPelaksana, setKetuaPelaksana] = useState('Muhammad Aden Jamalulael, S.Pd');
+  const [ketuaPelaksana, setKetuaPelaksana] = useState('Hendra Saputra, S.Kom.');
 
   // Menentukan apakah jenis dokumen saat ini berupa Plang (Landscape)
   const isLandscape = ['papan-ruang', 'plang-tas', 'plang-hening'].includes(docType);
@@ -80,7 +80,7 @@ function CetakKelengkapanContent() {
         .limit(1);
 
       if (kepsekData && kepsekData.length > 0) {
-        setKetuaPelaksana(kepsekData[0].name || kepsekData[0].nama || 'Muhammad Aden Jamalulael, S.Pd');
+        setKetuaPelaksana(kepsekData[0].name || kepsekData[0].nama || 'Hendra Saputra, S.Kom.');
       }
 
       // 2. Ambil Data Peserta Ujian
