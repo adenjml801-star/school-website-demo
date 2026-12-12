@@ -1,4 +1,5 @@
 'use client';
+import { useSchoolSettings } from '@/lib/use-school-settings';
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -28,6 +29,7 @@ const DUMMY_TEACHERS: TeacherRecord[] = [
 ];
 
 export default function JurnalKBMFolderPage() {
+  const schoolCfg = useSchoolSettings();
   const [loading, setLoading] = useState(true);
   const [teachers, setTeachers] = useState<TeacherRecord[]>([]);
   const [selectedTeacherId, setSelectedTeacherId] = useState<string>('');
@@ -40,10 +42,10 @@ export default function JurnalKBMFolderPage() {
   const [tahunAjaran, setTahunAjaran] = useState<string>('2026/2027');
 
   // State Kepala Sekolah
-  const [kepsekInfo, setKepsekInfo] = useState<{ name: string; nip: string }>({
-    name: 'Drs. H. Ahmad Fauzan, M.Pd.',
-    nip: '19850714 201001 1 003'
-  });
+  const kepsekInfo = {
+    name: schoolCfg.nama_kepsek || 'Drs. H. Ahmad Fauzan, M.Pd.',
+    nip: schoolCfg.nip_kepsek || '-'
+  };
 
   // Fetch Data Induk Guru
   useEffect(() => {
@@ -83,13 +85,7 @@ export default function JurnalKBMFolderPage() {
         setTeachers(formatted);
         setSelectedTeacherId(formatted[0].id);
 
-        // Set Kepsek
-        const foundKepsek = formatted.find(t => 
-          (t.jabatan && t.jabatan.toLowerCase().includes('kepala')) || t.is_kepsek === true
-        );
-        if (foundKepsek) {
-          setKepsekInfo({ name: foundKepsek.name, nip: foundKepsek.nip || '-' });
-        }
+        // Kepsek disinkronkan langsung dari Master Owner (useSchoolSettings)
       } else {
         setTeachers(DUMMY_TEACHERS);
         setSelectedTeacherId(DUMMY_TEACHERS[0].id);
@@ -138,7 +134,7 @@ export default function JurnalKBMFolderPage() {
                 <BookOpen className="text-amber-600 w-4 h-4 stroke-[1.5]" /> Jurnal Harian Guru (Kurikulum Merdeka)
               </h1>
               <p className="text-xs text-slate-400 font-normal mt-0.5 m-0">
-                Format Cetak Buku Agenda KBM Deep Learning SMA Cendekia Nusantara.
+                Format Cetak Buku Agenda KBM Deep Learning {schoolCfg.nama_sekolah}.
               </p>
             </div>
           </div>
@@ -227,7 +223,7 @@ export default function JurnalKBMFolderPage() {
             JURNAL HARIAN GURU KURIKULUM MERDEKA (Deep Learning)
           </h2>
           <h1 style={{ fontSize: '13px', fontWeight: 'bold', textTransform: 'uppercase', margin: '2px 0 0 0', fontFamily: 'serif' }}>
-            SMA CENDEKIA NUSANTARA
+            {schoolCfg.nama_sekolah}
           </h1>
           <p style={{ fontSize: '10px', fontWeight: 'bold', margin: '2px 0 0 0', fontFamily: 'serif' }}>
             TP {tahunAjaran}
@@ -286,7 +282,7 @@ export default function JurnalKBMFolderPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '20px', fontSize: '10px', fontFamily: 'sans-serif' }}>
           <div style={{ textAlign: 'center', width: '220px' }}>
             <p style={{ margin: 0 }}>Mengetahui,</p>
-            <p style={{ margin: 0 }}>Kepala SMA CENDEKIA NUSANTARA</p>
+            <p style={{ margin: 0 }}>Kepala {schoolCfg.nama_sekolah}</p>
             <div style={{ height: '55px' }}></div>
             <p style={{ margin: 0, fontWeight: 'bold' }}>{kepsekInfo.name}</p>
             <p style={{ margin: '1px 0 0 0', fontSize: '9px' }}>NIP. {kepsekInfo.nip}</p>

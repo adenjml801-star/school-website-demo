@@ -1,8 +1,10 @@
 'use client';
+import Link from 'next/link';
+import { useSchoolSettings } from '@/lib/use-school-settings';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/lib/supabase';
-import { Printer, RefreshCw, UserCheck, BookOpen, Layers, Search, Loader2 } from 'lucide-react';
+import { Printer, RefreshCw, UserCheck, BookOpen, Layers, Search, Loader2, ArrowLeft } from 'lucide-react';
 
 interface StudentGrade {
   id: string;
@@ -15,7 +17,7 @@ interface StudentGrade {
   uas: number | '';
 }
 
-// MAPPING MATA PELAJARAN PER GURU PENGAJAR SMA Cendekia Nusantara
+// MAPPING MATA PELAJARAN PER GURU PENGAJAR {schoolCfg.nama_sekolah}
 const TEACHER_MAPEL_MAP: Record<string, string[]> = {
   'Siti Sobariah, S.Pd': ['Matematika (Wajib)', 'Matematika Peminatan', 'Biologi'],
   'M. Taufiq, S.Pd': ['Kimia', 'Fisika'],
@@ -34,8 +36,12 @@ const TEACHER_MAPEL_MAP: Record<string, string[]> = {
 const CLASS_ORDER: Record<string, number> = { 'X': 1, 'XI': 2, 'XII': 3 };
 
 export default function InputNilaiPage() {
-  const [selectedTeacher, setSelectedTeacher] = useState<string>('Siti Sobariah, S.Pd');
-  const [selectedSubject, setSelectedSubject] = useState<string>('Matematika (Wajib)');
+  const schoolCfg = useSchoolSettings();
+  const [teacherMapelMap, setTeacherMapelMap] = useState<Record<string, string[]>>({
+    'Guru Mata Pelajaran': ['Mata Pelajaran Wajib'],
+  });
+  const [selectedTeacher, setSelectedTeacher] = useState<string>('Guru Mata Pelajaran');
+  const [selectedSubject, setSelectedSubject] = useState<string>('Mata Pelajaran Wajib');
   const [selectedClass, setSelectedClass] = useState<string>('X');
   const [semester] = useState<string>('1 (Ganjil)');
   const [academicYear] = useState<string>('2026/2027');
@@ -44,11 +50,38 @@ export default function InputNilaiPage() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [students, setStudents] = useState<StudentGrade[]>([]);
 
-  // AUTO-UPDATE MAPEL SAAT GURU BERUBAH
   useEffect(() => {
-    const availableSubjects = TEACHER_MAPEL_MAP[selectedTeacher] || ['Mata Pelajaran Wajib'];
+    fetch('/api/staff/teachers')
+      .then((r) => r.json())
+      .then((json) => {
+        const list = Array.isArray(json.teachers) ? json.teachers : [];
+        if (list.length > 0) {
+          const map: Record<string, string[]> = {};
+          list.forEach((t: any) => {
+            const name = t.name || t.nama;
+            if (!name) return;
+            const subs = Array.isArray(t.teaching_subjects) && t.teaching_subjects.length > 0
+              ? t.teaching_subjects
+              : t.mapel
+              ? [t.mapel]
+              : ['Mata Pelajaran Wajib'];
+            map[name] = subs;
+          });
+          const names = Object.keys(map);
+          if (names.length > 0) {
+            setTeacherMapelMap(map);
+            setSelectedTeacher(names[0]);
+            setSelectedSubject(map[names[0]][0]);
+          }
+        }
+      })
+      .catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    const availableSubjects = teacherMapelMap[selectedTeacher] || ['Mata Pelajaran Wajib'];
     setSelectedSubject(availableSubjects[0]);
-  }, [selectedTeacher]);
+  }, [selectedTeacher, teacherMapelMap]);
 
   // TARIK DATA SISWA DARI TABEL 'student' SUPABASE
   const fetchStudents = async () => {
@@ -195,11 +228,20 @@ export default function InputNilaiPage() {
         
         {/* CONTROL BAR UTAMA */}
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-3xs flex flex-col md:flex-row justify-between items-start md:items-center gap-3 print:hidden">
-          <div>
-            <h1 className="text-sm font-bold text-slate-900 flex items-center gap-2 m-0">
-              Daftar Nilai Semester Siswa (Format Per Rombel Pas 1 Lembar)
+          <div className="flex items-center gap-3">
+            <Link
+              href="/dashboard/staff/berkas-semester"
+              className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors no-underline border border-slate-200/70"
+              title="Kembali ke Berkas Semester"
+            >
+              <ArrowLeft size={16} />
+            </Link>
+            <div>
+              <h1 className="text-sm font-bold text-slate-900 flex items-center gap-2 m-0">
+                Daftar Nilai Semester Siswa (Format Per Rombel Pas 1 Lembar)
             </h1>
-            <p className="text-xs text-slate-400 m-0 mt-0.5">SMA CENDEKIA NUSANTARA • Tahun Ajaran {academicYear}</p>
+            <p className="text-xs text-slate-400 m-0 mt-0.5">{schoolCfg.nama_sekolah} &bull; Tahun Ajaran {academicYear}</p>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -230,7 +272,7 @@ export default function InputNilaiPage() {
                 onChange={(e) => setSelectedTeacher(e.target.value)}
                 className="w-full bg-transparent text-xs font-semibold text-slate-800 outline-none cursor-pointer truncate"
               >
-                {Object.keys(TEACHER_MAPEL_MAP).map(t => (
+                {Object.keys(teacherMapelMap).map(t => (
                   <option key={t} value={t}>{t}</option>
                 ))}
               </select>
@@ -246,7 +288,7 @@ export default function InputNilaiPage() {
                 onChange={(e) => setSelectedSubject(e.target.value)}
                 className="w-full bg-transparent text-xs font-semibold text-slate-800 outline-none cursor-pointer truncate"
               >
-                {(TEACHER_MAPEL_MAP[selectedTeacher] || []).map(m => (
+                {(teacherMapelMap[selectedTeacher] || []).map(m => (
                   <option key={m} value={m}>{m}</option>
                 ))}
               </select>
@@ -463,7 +505,7 @@ export default function InputNilaiPage() {
                   {/* FOOTER & TANDA TANGAN */}
                   <div className="flex justify-between items-end text-[11px] pt-3">
                     <div className="text-slate-500 text-[9.5px]">
-                      <p className="m-0">* Berkas resmi penilaian akademik SMA Cendekia Nusantara.</p>
+                      <p className="m-0">* Berkas resmi penilaian akademik {schoolCfg.nama_sekolah}.</p>
                       <p className="m-0">* Bobot Nilai: Tugas 30%, UH 30%, UTS 20%, UAS 20%.</p>
                     </div>
 

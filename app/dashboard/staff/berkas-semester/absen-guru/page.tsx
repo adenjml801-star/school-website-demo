@@ -1,4 +1,5 @@
 'use client';
+import { useSchoolSettings } from '@/lib/use-school-settings';
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -33,15 +34,16 @@ const DUMMY_TEACHERS: TeacherRecord[] = [
 ];
 
 export default function AbsenGuruFolderPage() {
+  const schoolCfg = useSchoolSettings();
   const [loading, setLoading] = useState(true);
   const [teachers, setTeachers] = useState<TeacherRecord[]>([]);
   const [selectedMonth, setSelectedMonth] = useState<string>('Agustus');
   const [selectedYear, setSelectedYear] = useState<number>(2026);
   
-  const [kepsekInfo, setKepsekInfo] = useState<{ name: string; nip: string }>({
-    name: 'Drs. H. Ahmad Fauzan, M.Pd.',
-    nip: '19850714 201001 1 003'
-  });
+  const kepsekInfo = {
+    name: schoolCfg.nama_kepsek || 'Drs. H. Ahmad Fauzan, M.Pd.',
+    nip: schoolCfg.nip_kepsek || '-'
+  };
 
   useEffect(() => {
     fetchTeachers();
@@ -83,17 +85,7 @@ export default function AbsenGuruFolderPage() {
 
         setTeachers(formatted);
 
-        const foundKepsek = formatted.find(t => 
-          (t.jabatan && t.jabatan.toLowerCase().includes('kepala')) || 
-          (t.jabatan && t.jabatan.toLowerCase().includes('kepsek')) ||
-          t.is_kepsek === true
-        );
-
-        if (foundKepsek) {
-          setKepsekInfo({ name: foundKepsek.name, nip: foundKepsek.nip || '-' });
-        } else {
-          setKepsekInfo({ name: formatted[0].name, nip: formatted[0].nip || '-' });
-        }
+        // Kepsek disinkronkan langsung dari Master Owner (useSchoolSettings)
       } else {
         // Fallback jika database Supabase belum ada isinya
         setTeachers(DUMMY_TEACHERS);
