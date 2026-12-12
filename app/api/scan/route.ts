@@ -1,6 +1,24 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { getAdminSupabase } from '@/lib/server/auth';
 
+function getJakartaDateTime() {
+  const now = new Date();
+  const dateStr = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+  const timeStr = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(now);
+  return { todayDate: dateStr, currentTime: timeStr };
+}
+
 export async function POST(req: NextRequest) {
   try {
     const { scannedCode } = await req.json();
@@ -10,11 +28,8 @@ export async function POST(req: NextRequest) {
     }
 
     const sb = getAdminSupabase();
-    const now = new Date();
-    const todayDate = now.toISOString().split('T')[0];
-    const currentTime = now.toTimeString().split(' ')[0];
+    const { todayDate, currentTime } = getJakartaDateTime();
 
-    // Ekstrak kode bersih
     let extractedCode = cleanCode.replace(/^(SISWA-|STUDENT-|NISN:|ID:|GURU[-:])/i, '').trim();
     let extractedUuid = '';
     if (cleanCode.startsWith('{')) {
@@ -93,9 +108,10 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 2. Cek di tabel USERS (semua role) & TEACHERS (semua kolom)
+    // 2. Cek di tabel USERS, TEACHERS, dan TEACHER
     const { data: allUsers } = await sb.from('users').select('*');
     const { data: allTeachers } = await sb.from('teachers').select('*');
+    const { data: allTeacherSingle } = await sb.from('teacher').select('*');
 
     const matchRecord = (row: any) => {
       if (!row) return false;
@@ -111,25 +127,29 @@ export async function POST(req: NextRequest) {
       );
     };
 
-    const foundUser = (allUsers || []).find(matchRecord);
-    const foundTeacher = (allTeachers || []).find(matchRecord);
-    const matched = foundUser || foundTeacher;
+    const matched =
+      (allUsers || []).find(matchRecord) ||
+      (allTeachers || []).find(matchRecord) ||
+      (allTeacherSingle || []).find(matchRecord);
 
     if (matched) {
-      const teacherId = matched.id;
+      const teacherId = String(matched.id);
       const teacherName = matched.name;
       const teacherPos = matched.position || matched.jabatan || 'Tenaga Pendidik';
       const teacherCode = matched.nip || extractedCode || `ID-${teacherId}`;
 
-      const { data: existingStaffAtt } = await sb
+      const { data: todayStaffRows } = await sb
         .from('staff_attendance')
-        .select('id, clock_in')
-        .or(`teacher_id.eq.${teacherId},teacher_name.ilike.${teacherName}`)
-        .eq('date', todayDate)
-        .maybeSingle();
+        .select('*')
+        .eq('date', todayDate);
+
+      const existingStaffAtt = (todayStaffRows || []).find((r: any) =>
+        (r.teacher_id && String(r.teacher_id) === teacherId) ||
+        (r.teacher_name && String(r.teacher_name).toLowerCase().trim() === String(teacherName).toLowerCase().trim())
+      );
 
       if (existingStaffAtt) {
-        await sb
+        const { error: updErr } = await sb
           .from('staff_attendance')
           .update({
             teacher_id: teacherId,
@@ -139,8 +159,9 @@ export async function POST(req: NextRequest) {
             notes: 'SCAN_KARTU_GURU_TU',
           })
           .eq('id', existingStaffAtt.id);
+        if (updErr) throw new Error(`Gagal update staff_attendance: ${updErr.message}`);
       } else {
-        await sb.from('staff_attendance').insert([{
+        const { error: insErr } = await sb.from('staff_attendance').insert([{
           teacher_id: teacherId,
           teacher_name: teacherName,
           date: todayDate,
@@ -148,6 +169,18 @@ export async function POST(req: NextRequest) {
           status: 'Hadir',
           notes: 'SCAN_KARTU_GURU_TU',
         }]);
+
+        if (insErr) {
+          // Fallback jika teacher_id di staff_attendance bertipe integer/berbeda
+          const { error: fallbackErr } = await sb.from('staff_attendance').insert([{
+            teacher_name: teacherName,
+            date: todayDate,
+            clock_in: currentTime,
+            status: 'Hadir',
+            notes: 'SCAN_KARTU_GURU_TU',
+          }]);
+          if (fallbackErr) throw new Error(`Gagal simpan presensi guru: ${fallbackErr.message}`);
+        }
       }
 
       const { data: existingAttLog } = await sb
