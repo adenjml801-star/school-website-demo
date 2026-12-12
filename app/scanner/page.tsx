@@ -41,6 +41,7 @@ export default function ScannerPage() {
       setStatusMsg({ type: 'success', text: json.message });
 
       if (typeof window !== 'undefined' && window.speechSynthesis && json.profile?.name) {
+        window.speechSynthesis.cancel();
         const msg = new SpeechSynthesisUtterance(`${json.profile.name}, Hadir`);
         msg.lang = 'id-ID';
         window.speechSynthesis.speak(msg);

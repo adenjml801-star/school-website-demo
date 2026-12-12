@@ -108,9 +108,11 @@ export default function StaffScannerPage() {
         throw new Error(json.error || `QR Code "${scannedCode}" tidak terdaftar di sistem sekolah.`);
       }
 
-      if (json.profile?.type === 'STUDENT' && typeof window !== 'undefined' && window.speechSynthesis) {
+      if (typeof window !== 'undefined' && window.speechSynthesis && json.profile?.name) {
+        window.speechSynthesis.cancel();
         const msg = new SpeechSynthesisUtterance(`${json.profile.name}, Hadir`);
         msg.lang = 'id-ID';
+        msg.rate = 1.0;
         window.speechSynthesis.speak(msg);
       }
 
