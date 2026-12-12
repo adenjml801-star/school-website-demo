@@ -118,6 +118,8 @@ export default function HomePage() {
         const [{ data: setRes }, { data: galRes }, { data: annRes }, { data: agdRes }] = await Promise.all([
           supabase.from('school_settings').select('*').eq('id', 1).maybeSingle(),
           supabase.from('school_gallery').select('*').order('created_at', { ascending: false }),
+          supabase.from('announcements').select('*').eq('target', 'public').order('id', { ascending: false }),
+          supabase.from('school_agendas').select('*').order('created_at', { ascending: true }),
         ]);
 
         if (setRes) setSchool(setRes);
