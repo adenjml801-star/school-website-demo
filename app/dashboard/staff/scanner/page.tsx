@@ -1,4 +1,6 @@
-﻿'use client';
+'use client';
+import { queryUsersApi } from '@/lib/users-client';
+﻿
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -206,10 +208,7 @@ export default function StaffScannerPage() {
       // LINGKUP 2: PENCARIAN GURU / STAF
       const cleanNip = cleanCode.replace(/^GURU-/i, '');
 
-      const { data: usersData } = await supabase
-        .from('users')
-        .select('id, name, position, role, nip')
-        .eq('role', 'teacher');
+      const { data: usersData } = await queryUsersApi({ action: 'select', filters: { eq: { role: 'teacher' } } });
 
       const { data: teachersTableData } = await supabase
         .from('teachers')

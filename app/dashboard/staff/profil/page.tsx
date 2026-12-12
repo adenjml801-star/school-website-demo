@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -47,10 +48,7 @@ export default function StaffProfilePage() {
   // Ambil data fresh dari database Supabase
   const fetchFreshProfile = async (username: string) => {
     try {
-      const { data, error } = await supabase
-        .from('users')
-        .select('*')
-        .eq('username', username);
+      const { data, error } = await queryUsersApi({ action: 'select', filters: { eq: { username: username } } });
 
       if (error) throw error;
       
@@ -101,28 +99,22 @@ export default function StaffProfilePage() {
     setActionMessage({ type: '', text: '' });
 
     try {
-      const { error } = await supabase
-        .from('users')
-        .update({
+      const { error } = await queryUsersApi({ action: 'update', payload: {
           email: emailInput.trim(),
           nomor_telepon: phoneInput.trim(),
           tempat_lahir: tempatLahirInput.trim(),
           tanggal_lahir: tanggalLahirInput.trim(),
           no_ijazah: noIjazahInput.trim()
-        })
-        .eq('username', profile.username);
+        }, filters: { eq: { username: profile.username } } });
 
       if (error) throw error;
 
       // Jika email/nomor hp diganti, otomatis copot status verifikasi di database
       if (profile.email !== emailInput.trim() || profile.nomor_telepon !== phoneInput.trim()) {
-        await supabase
-          .from('users')
-          .update({
+        await queryUsersApi({ action: 'update', payload: {
             is_email_verified: profile.email === emailInput.trim() ? isEmailVerified : false,
             is_phone_verified: profile.nomor_telepon === phoneInput.trim() ? isPhoneVerified : false
-          })
-          .eq('username', profile.username);
+          }, filters: { eq: { username: profile.username } } });
         
         if (profile.email !== emailInput.trim()) setIsEmailVerified(false);
         if (profile.nomor_telepon !== phoneInput.trim()) setIsPhoneVerified(false);
@@ -170,10 +162,7 @@ export default function StaffProfilePage() {
 
     if (otpModal.inputCode === otpModal.serverOtp) {
       try {
-        const { error } = await supabase
-          .from('users')
-          .update({ is_email_verified: true })
-          .eq('username', profile.username);
+        const { error } = await queryUsersApi({ action: 'update', payload: { is_email_verified: true }, filters: { eq: { username: profile.username } } });
 
         if (error) throw error;
 
@@ -199,10 +188,7 @@ export default function StaffProfilePage() {
     setActionMessage({ type: '', text: '' });
 
     try {
-      const { error } = await supabase
-        .from('users')
-        .update({ is_phone_verified: true })
-        .eq('username', profile.username);
+      const { error } = await queryUsersApi({ action: 'update', payload: { is_phone_verified: true }, filters: { eq: { username: profile.username } } });
 
       if (error) throw error;
 

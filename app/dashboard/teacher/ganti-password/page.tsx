@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -51,10 +52,7 @@ export default function ChangePasswordPage() {
 
     try {
       // 🚀 SOLUSI DIRECT: Langsung update kolom password di tabel 'users' Supabase
-      const { error: updateError } = await supabase
-        .from('users')
-        .update({ password: newPassword })
-        .eq('id', teacher.id);
+      const { error: updateError } = await queryUsersApi({ action: 'update', payload: { password: newPassword }, filters: { eq: { id: teacher.id } } });
 
       if (updateError) throw updateError;
 

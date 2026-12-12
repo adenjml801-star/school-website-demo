@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -26,7 +27,7 @@ export default function TeacherDashboardPage() {
       const parsed = JSON.parse(data);
       setTeacher(parsed);
       if (parsed?.id) {
-        supabase.from('users').select('*').eq('id', parsed.id).single().then(({ data: live }) => {
+        queryUsersApi({ action: 'select', filters: { eq: { id: parsed.id } } }).then(({ data: live }) => {
           if (live) {
             setTeacher(live);
             localStorage.setItem('teacher', JSON.stringify(live));

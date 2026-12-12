@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -39,11 +40,7 @@ export default function LaporanGajiPage() {
     setLoading(true);
     try {
       // 1. Mengambil master data pengajar/staf langsung dari tabel utama 'users'
-      const { data: teachers, error: tErr } = await supabase
-        .from('users')
-        .select('id, name, position, homeroom_class')
-        .eq('role', 'teacher')
-        .order('name', { ascending: true });
+      const { data: teachers, error: tErr } = await queryUsersApi({ action: 'select', filters: { eq: { role: 'teacher' } }, order: { column: 'name', ascending: true } });
       
       if (tErr) throw tErr;
 

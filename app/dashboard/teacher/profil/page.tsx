@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import { useEffect, useState, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -33,10 +34,7 @@ export default function TeacherProfilePage() {
   // Sinkronisasi data mutakhir langsung dari database tabel users
   const fetchFreshProfile = async (teacherId: string) => {
     try {
-      const { data, error } = await supabase
-        .from('users')
-        .select('*')
-        .eq('id', teacherId);
+      const { data, error } = await queryUsersApi({ action: 'select', filters: { eq: { id: teacherId } } });
 
       if (error) throw error;
       if (data && data.length > 0) {
@@ -152,14 +150,11 @@ export default function TeacherProfilePage() {
         });
       }
 
-      const { error: updateErr } = await supabase
-        .from('users')
-        .update({
+      const { error: updateErr } = await queryUsersApi({ action: 'update', payload: {
           photo_url: finalPhotoUrl,
           foto_url: finalPhotoUrl,
           avatar_url: finalPhotoUrl
-        })
-        .eq('id', profile.id);
+        }, filters: { eq: { id: profile.id } } });
 
       if (updateErr) throw updateErr;
 
@@ -194,17 +189,14 @@ export default function TeacherProfilePage() {
     setActionMessage({ type: '', text: '' });
 
     try {
-      const { error } = await supabase
-        .from('users')
-        .update({
+      const { error } = await queryUsersApi({ action: 'update', payload: {
           nip: nipInput.trim(),
           alamat: alamatInput.trim(),
           email: emailInput.trim(),
           nomor_telepon: phoneInput.trim(),
           tempat_lahir: tempatLahirInput.trim(),
           tanggal_lahir: tanggalLahirInput.trim()
-        })
-        .eq('id', profile.id);
+        }, filters: { eq: { id: profile.id } } });
 
       if (error) throw error;
 

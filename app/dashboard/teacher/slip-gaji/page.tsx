@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 import { useSchoolSettings } from '@/lib/use-school-settings';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -56,9 +57,7 @@ export default function PersonalSlipGajiGuruPage() {
       }
 
       // 2. Query master data pengajar/staf dari tabel 'users' secara aman tanpa terkendala koma pada gelar
-      let userQuery = supabase
-        .from('users')
-        .select('id, name, position, homeroom_class, role');
+      let userQuery = queryUsersApi({ action: 'select' });
 
       if (activeUser.id) {
         userQuery = userQuery.eq('id', activeUser.id);

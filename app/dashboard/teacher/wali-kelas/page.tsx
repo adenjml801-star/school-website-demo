@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -41,11 +42,7 @@ export default function WaliKelasRaporInput() {
 
       if (teacherId) {
         // Sinkronisasi mutakhir ke Supabase tabel users
-        const { data, error } = await supabase
-          .from('users')
-          .select('*')
-          .eq('id', teacherId)
-          .maybeSingle();
+        const { data, error } = await queryUsersApi({ action: 'select', filters: { eq: { id: teacherId } }, maybeSingle: true });
 
         if (!error && data) {
           setTeacherProfile(data);

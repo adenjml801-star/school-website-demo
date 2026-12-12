@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -156,7 +157,7 @@ export default function StaffDashboardMainPage() {
       const { data: teacherData } = await supabase.from('v_sk_guru_mengajar').select('*');
       let allTeachers = teacherData || [];
       if (allTeachers.length === 0) {
-        const { data: userData } = await supabase.from('users').select('*');
+        const { data: userData } = await queryUsersApi({ action: 'select' });
         allTeachers = userData || [];
       }
 

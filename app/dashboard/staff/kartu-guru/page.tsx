@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -54,11 +55,7 @@ export default function StaffTeacherCardPrintPage() {
   const fetchTeachers = async () => {
     setLoading(true);
     try {
-      const { data, error } = await supabase
-        .from('users')
-        .select('*')
-        .eq('role', 'teacher')
-        .order('name', { ascending: true });
+      const { data, error } = await queryUsersApi({ action: 'select', filters: { eq: { role: 'teacher' } }, order: { column: 'name', ascending: true } });
 
       if (error) throw error;
       if (data) setTeachers(data);
@@ -79,21 +76,12 @@ export default function StaffTeacherCardPrintPage() {
   );
 
   const updateTeacherPhotoInDB = async (teacherId: string | number, photoUrl: string | null) => {
-    const { error: err1 } = await supabase
-      .from('users')
-      .update({ photo_url: photoUrl })
-      .eq('id', teacherId);
+    const { error: err1 } = await queryUsersApi({ action: 'update', payload: { photo_url: photoUrl }, filters: { eq: { id: teacherId } } });
 
     if (err1) {
-      await supabase
-        .from('users')
-        .update({ foto_url: photoUrl })
-        .eq('id', teacherId);
+      await queryUsersApi({ action: 'update', payload: { foto_url: photoUrl }, filters: { eq: { id: teacherId } } });
 
-      await supabase
-        .from('users')
-        .update({ avatar_url: photoUrl })
-        .eq('id', teacherId);
+      await queryUsersApi({ action: 'update', payload: { avatar_url: photoUrl }, filters: { eq: { id: teacherId } } });
     }
   };
 

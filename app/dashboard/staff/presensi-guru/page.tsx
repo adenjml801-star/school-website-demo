@@ -1,4 +1,5 @@
 'use client';
+import { queryUsersApi } from '@/lib/users-client';
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -48,7 +49,7 @@ export default function RekapPresensiGuruPage() {
       if (teachersTbl && teachersTbl.length > 0) {
         teachersData = teachersTbl;
       } else {
-        const { data: usersTbl } = await supabase.from('users').select('id, name, position').eq('role', 'teacher');
+        const { data: usersTbl } = await queryUsersApi({ action: 'select', filters: { eq: { role: 'teacher' } } });
         if (usersTbl) {
           teachersData = usersTbl.map((u: any) => ({
             id: u.id,
