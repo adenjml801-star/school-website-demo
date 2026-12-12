@@ -53,7 +53,10 @@ export async function POST(req: NextRequest) {
     }
 
     const role = String(userData.role || '').toLowerCase();
-    if (portal === 'staff' && !['staff', 'principal', 'admin'].includes(role)) {
+    const pos = String(userData.position || '').toLowerCase();
+    const uname = String(userData.username || '').toLowerCase();
+    const isKepsek = pos.includes('kepala sekolah') || uname === 'kepsek';
+    if (portal === 'staff' && !['staff', 'principal', 'admin'].includes(role) && !isKepsek) {
       return NextResponse.json({ error: 'Akun ini bukan untuk Portal Staff.' }, { status: 403 });
     }
     if (portal === 'teacher' && role !== 'teacher') {

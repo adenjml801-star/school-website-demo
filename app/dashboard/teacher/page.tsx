@@ -27,10 +27,11 @@ export default function TeacherDashboardPage() {
       const parsed = JSON.parse(data);
       setTeacher(parsed);
       if (parsed?.id) {
-        queryUsersApi({ action: 'select', filters: { eq: { id: parsed.id } } }).then(({ data: live }) => {
-          if (live) {
-            setTeacher(live);
-            localStorage.setItem('teacher', JSON.stringify(live));
+        queryUsersApi({ action: 'select', filters: { eq: { id: parsed.id } }, single: true }).then(({ data: live }) => {
+          const fresh = Array.isArray(live) ? live[0] : live;
+          if (fresh && fresh.id) {
+            setTeacher(fresh);
+            localStorage.setItem('teacher', JSON.stringify(fresh));
             window.dispatchEvent(new Event('teacher-profile-updated'));
           }
         });
