@@ -126,14 +126,16 @@ export default function StaffTeacherManagement() {
 
   const fetchTeachers = async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('users')
-      .select('*')
-      .eq('role', 'teacher')
-      .order('name', { ascending: true });
-
-    if (!error && data) {
-      setTeachers(data);
+    try {
+      const res = await fetch('/api/staff/teachers');
+      const json = await res.json();
+      if (res.ok && json.teachers) {
+        setTeachers(json.teachers);
+      } else if (json.error) {
+        setMessage({ text: json.error, isError: true });
+      }
+    } catch (err: any) {
+      setMessage({ text: 'Gagal memuat data guru dari server.', isError: true });
     }
     setLoading(false);
   };
@@ -225,45 +227,46 @@ export default function StaffTeacherManagement() {
 
     try {
       if (isEditing && editingId) {
-        const { error: usersError } = await supabase
-          .from('users')
-          .update({
-            name: cleanName,
-            username: cleanUsername,
-            email: formData.email.toLowerCase().trim(),
-            nomor_telepon: formData.nomor_telepon.trim(),
-            pendidikan_terakhir: formData.pendidikan_terakhir,
-            no_ijazah: formData.no_ijazah.trim() || null,
-            tempat_lahir: formData.tempat_lahir.trim() || null,
-            tanggal_lahir: formData.tanggal_lahir || null,
-            position: formData.position,
-            homeroom_class: dbHomeroom,
-            teaching_subjects: cleanSubjects,
-          })
-          .eq('id', editingId);
-
-        if (usersError) throw usersError;
-
-        const { error: teachersError } = await supabase
-          .from('teachers')
-          .upsert({
+        const res = await fetch('/api/staff/teachers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'update',
             id: editingId,
-            name: cleanName,
-            jabatan: formData.position,
-            teaching_subjects: cleanSubjects,
-          });
-
-        if (teachersError) throw teachersError;
+            usersPayload: {
+              name: cleanName,
+              username: cleanUsername,
+              email: formData.email.toLowerCase().trim(),
+              nomor_telepon: formData.nomor_telepon.trim(),
+              pendidikan_terakhir: formData.pendidikan_terakhir,
+              no_ijazah: formData.no_ijazah.trim() || null,
+              tempat_lahir: formData.tempat_lahir.trim() || null,
+              tanggal_lahir: formData.tanggal_lahir || null,
+              position: formData.position,
+              homeroom_class: dbHomeroom,
+              teaching_subjects: cleanSubjects,
+            },
+            teachersPayload: {
+              name: cleanName,
+              jabatan: formData.position,
+              teaching_subjects: cleanSubjects,
+            },
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Gagal memperbarui data guru.');
 
         setMessage({
           text: `Sukses: Berhasil memperbarui jabatan & mapel ajar ${cleanName} (${cleanSubjects.length > 0 ? cleanSubjects.join(', ') : 'Tanpa Mapel'})!`,
           isError: false,
         });
       } else {
-        const { data: newTeacher, error: usersError } = await supabase
-          .from('users')
-          .insert([
-            {
+        const res = await fetch('/api/staff/teachers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'create',
+            usersPayload: {
               name: cleanName,
               username: cleanUsername,
               email: formData.email.toLowerCase().trim(),
@@ -283,29 +286,19 @@ export default function StaffTeacherManagement() {
               resigned_at: null,
               replacement_teacher_id: null,
             },
-          ])
-          .select();
-
-        if (usersError) throw usersError;
-
-        if (newTeacher && newTeacher.length > 0) {
-          const { error: teachersError } = await supabase
-            .from('teachers')
-            .insert([
-              {
-                id: newTeacher[0].id,
-                name: cleanName,
-                jabatan: formData.position,
-                teaching_subjects: cleanSubjects,
-                status: 'Aktif',
-                is_login_blocked: false,
-                card_status: 'active',
-                payroll_status: 'active',
-              },
-            ]);
-
-          if (teachersError) throw teachersError;
-        }
+            teachersPayload: {
+              name: cleanName,
+              jabatan: formData.position,
+              teaching_subjects: cleanSubjects,
+              status: 'Aktif',
+              is_login_blocked: false,
+              card_status: 'active',
+              payroll_status: 'active',
+            },
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Gagal mendaftarkan guru baru.');
 
         setMessage({
           text: `Sukses: Berhasil mendaftarkan ${cleanName} sebagai ${formData.position}${cleanSubjects.length > 0 ? ` — Mapel: ${cleanSubjects.join(', ')}` : ''}!`,
@@ -400,35 +393,34 @@ export default function StaffTeacherManagement() {
     if (!confirm(`Aktifkan kembali akun, akses login, kartu guru, dan status gaji ${guru.name}?`)) return;
 
     try {
-      const { error: usersError } = await supabase
-        .from('users')
-        .update({
-          status: 'Aktif',
-          position: 'Guru Mata Pelajaran',
-          is_login_blocked: false,
-          card_status: 'active',
-          payroll_status: 'active',
-          resigned_at: null,
-          replacement_teacher_id: null,
-        })
-        .eq('id', guru.id);
-
-      if (usersError) throw usersError;
-
-      const { error: teachersError } = await supabase
-        .from('teachers')
-        .update({
-          jabatan: 'Guru Mata Pelajaran',
-          status: 'Aktif',
-          is_login_blocked: false,
-          card_status: 'active',
-          payroll_status: 'active',
-          resigned_at: null,
-          replacement_teacher_id: null,
-        })
-        .eq('id', guru.id);
-
-      if (teachersError) throw teachersError;
+      const res = await fetch('/api/staff/teachers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'update',
+          id: guru.id,
+          usersPayload: {
+            status: 'Aktif',
+            position: 'Guru Mata Pelajaran',
+            is_login_blocked: false,
+            card_status: 'active',
+            payroll_status: 'active',
+            resigned_at: null,
+            replacement_teacher_id: null,
+          },
+          teachersPayload: {
+            jabatan: 'Guru Mata Pelajaran',
+            status: 'Aktif',
+            is_login_blocked: false,
+            card_status: 'active',
+            payroll_status: 'active',
+            resigned_at: null,
+            replacement_teacher_id: null,
+          },
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Gagal mengaktifkan kembali status.');
 
       setMessage({
         text: `Sukses: Status keaktifan, akses login & kartu ${guru.name} telah diaktifkan kembali!`,
@@ -456,41 +448,42 @@ export default function StaffTeacherManagement() {
     setMessage({ text: '', isError: false });
 
     try {
-      const { error: usersError } = await supabase
-        .from('users')
-        .update({
-          status: 'Resign',
-          position: 'Tidak Menjabat (Resign)',
-          homeroom_class: null,
-          teaching_subjects: [],
-          resigned_at: resignDate,
-          is_login_blocked: true,
-          card_status: 'blocked',
-          payroll_status: 'stopped',
-          replacement_teacher_id: replacementTeacherId,
-        })
-        .eq('id', resignTarget.id);
-
-      if (usersError) throw usersError;
-
-      const { error: teachersError } = await supabase
-        .from('teachers')
-        .update({
-          jabatan: 'Tidak Menjabat (Resign)',
-          teaching_subjects: [],
-          status: 'Resign',
-          resigned_at: resignDate,
-          is_login_blocked: true,
-          card_status: 'blocked',
-          payroll_status: 'stopped',
-          replacement_teacher_id: replacementTeacherId,
-        })
-        .eq('id', resignTarget.id);
-
-      if (teachersError) throw teachersError;
-
-      const movedSchedules = await reassignTeachingSchedules(resignTarget.id, replacementTeacherId, resignDate);
-      await stopTeacherPayroll(resignTarget.id, resignDate);
+      const res = await fetch('/api/staff/teachers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'resign',
+          id: resignTarget.id,
+          usersPayload: {
+            status: 'Resign',
+            position: 'Tidak Menjabat (Resign)',
+            homeroom_class: null,
+            teaching_subjects: [],
+            resigned_at: resignDate,
+            is_login_blocked: true,
+            card_status: 'blocked',
+            payroll_status: 'stopped',
+            replacement_teacher_id: replacementTeacherId,
+          },
+          teachersPayload: {
+            jabatan: 'Tidak Menjabat (Resign)',
+            teaching_subjects: [],
+            status: 'Resign',
+            resigned_at: resignDate,
+            is_login_blocked: true,
+            card_status: 'blocked',
+            payroll_status: 'stopped',
+            replacement_teacher_id: replacementTeacherId,
+          },
+          resignInfo: {
+            replacementTeacherId,
+            effectiveDate: resignDate,
+          },
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Gagal memproses resign.');
+      const movedSchedules = json.movedCount || 0;
 
       setMessage({
         text: `Resign ${resignTarget.name} diproses (efektif ${resignDate}). Akun, kartu & gaji diblokir, pengganti: ${pengganti?.name || 'Terpilih'}${movedSchedules > 0 ? `, ${movedSchedules} jadwal dialihkan.` : '.'}`,
@@ -511,14 +504,13 @@ export default function StaffTeacherManagement() {
     if (!confirm(`Peringatan Keras! Menghapus akun ${name} secara permanen dapat merusak data transkrip & log riwayat gaji. Tetap hapus?`)) return;
 
     try {
-      await supabase.from('teachers').delete().eq('id', id);
-
-      const { error } = await supabase
-        .from('users')
-        .delete()
-        .eq('id', id);
-
-      if (error) throw error;
+      const res = await fetch('/api/staff/teachers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete', id }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Gagal menghapus data.');
 
       setMessage({ text: `Data pegawai/guru ${name} berhasil dihapus dari sistem.`, isError: false });
       fetchTeachers();

@@ -54,11 +54,9 @@ export default function ProfilPage() {
     }
     async function loadTeachers() {
       try {
-        const { data } = await supabase
-          .from('users')
-          .select('id, name, position, homeroom_class, teaching_subjects, pendidikan_terakhir, photo_url, foto_url, avatar_url')
-          .eq('role', 'teacher')
-          .order('name', { ascending: true });
+        const tRes = await fetch('/api/public/teachers');
+        const tJson = await tRes.json();
+        const data = tJson.teachers || [];
         if (data) setTeachersList(data);
       } catch (err) {
         console.error('Gagal memuat direktori guru:', err);
