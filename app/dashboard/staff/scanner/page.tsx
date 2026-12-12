@@ -98,221 +98,24 @@ export default function StaffScannerPage() {
     setProcessingScan(true);
 
     try {
-      const cleanCode = scannedCode.trim();
-      if (!cleanCode) throw new Error('Kode QR yang dipindai kosong.');
-
-      const now = new Date();
-      const todayDate = now.toISOString().split('T')[0];
-      const currentTime = now.toTimeString().split(' ')[0];
-
-      // Ekstrak kode bersih (mendukung teks polos NISN, prefix SISWA-/STUDENT-, maupun JSON QR dari Kartu Digital)
-      let extractedCode = cleanCode.replace(/^(SISWA-|STUDENT-|NISN:|ID:)/i, '').trim();
-      let extractedUuid = '';
-      if (cleanCode.startsWith('{')) {
-        try {
-          const parsed = JSON.parse(cleanCode);
-          extractedCode = String(parsed.nisn || parsed.nis || parsed.code || extractedCode).trim();
-          if (parsed.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(parsed.id))) {
-            extractedUuid = String(parsed.id);
-          }
-        } catch {}
-      }
-      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(extractedCode)) {
-        extractedUuid = extractedCode;
+      const res = await fetch('/api/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scannedCode }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || `QR Code "${scannedCode}" tidak terdaftar di sistem sekolah.`);
       }
 
-      // LINGKUP 1: PENCARIAN SISWA (Tabel 'student' - Hindari query UUID jika bukan UUID agar tidak error PostgreSQL)
-      const { data: allStudents } = await supabase
-        .from('student')
-        .select('id, name, nisn, nis, class');
-
-      const studentMatch = (allStudents || []).find((s: any) =>
-        String(s.nisn || '').trim() === extractedCode ||
-        String(s.nis || '').trim() === extractedCode ||
-        (extractedUuid && String(s.id) === extractedUuid)
-      );
-
-      if (studentMatch) {
-        // 1. Simpan ke tabel 'attendance' (dibaca oleh /dashboard/staff/presensi dengan peran = 'student')
-        const { data: existingStudentAtt } = await supabase
-          .from('attendance')
-          .select('id')
-          .eq('nisn', studentMatch.nisn)
-          .eq('date', todayDate)
-          .in('peran', ['student', 'siswa'])
-          .maybeSingle();
-
-        if (existingStudentAtt) {
-          await supabase
-            .from('attendance')
-            .update({ status: 'Hadir', peran: 'student', notes: 'SCAN_KARTU_PELAJAR_TU' })
-            .eq('id', existingStudentAtt.id);
-        } else {
-          await supabase
-            .from('attendance')
-            .insert([{
-              student_name: studentMatch.name,
-              nisn: studentMatch.nisn,
-              user_id: String(studentMatch.id),
-              class: studentMatch.class,
-              date: todayDate,
-              status: 'Hadir',
-              peran: 'student',
-              notes: 'SCAN_KARTU_PELAJAR_TU',
-            }]);
-        }
-
-        // 2. Sinkronkan juga ke tabel 'student_attendance' (dibaca oleh Portal Siswa & Portal Guru)
-        const { data: existingSa } = await supabase
-          .from('student_attendance')
-          .select('id')
-          .eq('student_id', studentMatch.id)
-          .eq('date', todayDate)
-          .maybeSingle();
-
-        if (existingSa) {
-          await supabase
-            .from('student_attendance')
-            .update({ status: 'Hadir', marked_by: 'SCAN_KARTU_PELAJAR_TU' })
-            .eq('id', existingSa.id);
-        } else {
-          await supabase
-            .from('student_attendance')
-            .insert([{
-              student_id: studentMatch.id,
-              date: todayDate,
-              status: 'Hadir',
-              qr_payload: cleanCode,
-              marked_by: 'SCAN_KARTU_PELAJAR_TU',
-            }]);
-        }
-
-        if (typeof window !== 'undefined' && window.speechSynthesis) {
-          const msg = new SpeechSynthesisUtterance(`${studentMatch.name}, Hadir`);
-          msg.lang = 'id-ID';
-          window.speechSynthesis.speak(msg);
-        }
-
-        setScannedProfile({
-          id: studentMatch.id,
-          name: studentMatch.name,
-          code: studentMatch.nisn || '-',
-          type: 'STUDENT',
-          subText: `Kelas ${studentMatch.class || '-'}`
-        });
-
-        setSuccessMessage(`Presensi SISWA berhasil dicatat: ${studentMatch.name}`);
-        return;
+      if (json.profile?.type === 'STUDENT' && typeof window !== 'undefined' && window.speechSynthesis) {
+        const msg = new SpeechSynthesisUtterance(`${json.profile.name}, Hadir`);
+        msg.lang = 'id-ID';
+        window.speechSynthesis.speak(msg);
       }
 
-      // LINGKUP 2: PENCARIAN GURU / STAF
-      const cleanNip = cleanCode.replace(/^GURU-/i, '');
-
-      const { data: usersData } = await queryUsersApi({ action: 'select', filters: { eq: { role: 'teacher' } } });
-
-      const { data: teachersTableData } = await supabase
-        .from('teachers')
-        .select('id, name, jabatan');
-
-      let teacherMatch: { id: any; name: string; position: string } | null = null;
-
-      if (usersData) {
-        const found = usersData.find(t => 
-          String(t.id) === cleanNip || 
-          String(t.id) === cleanCode ||
-          (t.nip && (t.nip === cleanNip || t.nip === cleanCode)) ||
-          t.name?.toLowerCase().includes(cleanNip.toLowerCase())
-        );
-        if (found) {
-          teacherMatch = {
-            id: found.id,
-            name: found.name,
-            position: found.position || 'Guru Akademik'
-          };
-        }
-      }
-
-      if (!teacherMatch && teachersTableData) {
-        const found = teachersTableData.find(t => 
-          String(t.id) === cleanNip || 
-          String(t.id) === cleanCode ||
-          t.name?.toLowerCase().includes(cleanNip.toLowerCase())
-        );
-        if (found) {
-          teacherMatch = {
-            id: found.id,
-            name: found.name,
-            position: found.jabatan || 'Guru Akademik'
-          };
-        }
-      }
-
-      if (teacherMatch) {
-        const { data: existingStaffAtt } = await supabase
-          .from('staff_attendance')
-          .select('id, clock_in')
-          .or(`teacher_id.eq.${teacherMatch.id},teacher_name.ilike.${teacherMatch.name}`)
-          .eq('date', todayDate)
-          .maybeSingle();
-
-        if (existingStaffAtt) {
-          await supabase
-            .from('staff_attendance')
-            .update({ 
-              teacher_id: teacherMatch.id,
-              teacher_name: teacherMatch.name,
-              status: 'Hadir',
-              clock_in: existingStaffAtt.clock_in || currentTime,
-              notes: 'SCAN_KARTU_GURU_TU'
-            })
-            .eq('id', existingStaffAtt.id);
-        } else {
-          await supabase
-            .from('staff_attendance')
-            .insert([{
-              teacher_id: teacherMatch.id,
-              teacher_name: teacherMatch.name,
-              date: todayDate,
-              clock_in: currentTime,
-              status: 'Hadir',
-              notes: 'SCAN_KARTU_GURU_TU',
-            }]);
-        }
-
-        const { data: existingAttLog } = await supabase
-          .from('attendance')
-          .select('id')
-          .eq('student_name', teacherMatch.name)
-          .eq('date', todayDate)
-          .eq('peran', 'teacher')
-          .maybeSingle();
-
-        if (!existingAttLog) {
-          await supabase.from('attendance').insert([{
-            student_name: teacherMatch.name,
-            nisn: cleanNip || `GURU-${teacherMatch.id}`,
-            class: teacherMatch.position,
-            date: todayDate,
-            status: 'Hadir',
-            peran: 'teacher',
-            notes: 'SCAN_KARTU_GURU_TU',
-          }]);
-        }
-
-        setScannedProfile({
-          id: teacherMatch.id,
-          name: teacherMatch.name,
-          code: cleanNip || `ID-${teacherMatch.id}`,
-          type: 'TEACHER',
-          subText: teacherMatch.position
-        });
-
-        setSuccessMessage(`Presensi GURU berhasil dicatat: ${teacherMatch.name} (${currentTime.slice(0, 5)} WIB)`);
-        return;
-      }
-
-      throw new Error(`QR Code "${cleanCode}" tidak terdaftar di sistem sekolah.`);
-
+      setScannedProfile(json.profile);
+      setSuccessMessage(json.message);
     } catch (err: any) {
       setErrorMessage(err.message || 'Gagal memproses QR Code.');
     } finally {
