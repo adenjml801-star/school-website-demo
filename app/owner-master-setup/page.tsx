@@ -8,7 +8,6 @@ import {
   Lock, Unlock, KeyRound, Eye, EyeOff
 } from 'lucide-react';
 
-const OWNER_MASTER_PIN = '202688';
 
 const DEFAULT_LICENSE = {
   nama_sekolah: 'SMA CENDEKIA NUSANTARA',
@@ -66,14 +65,24 @@ export default function OwnerMasterSetupPage() {
     loadLicense();
   }, []);
 
-  const handleUnlockOwner = (e: React.FormEvent) => {
+  const handleUnlockOwner = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput.trim() === OWNER_MASTER_PIN) {
+    setPinError('');
+    try {
+      const res = await fetch('/api/auth/owner', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: pinInput.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setPinError(data.error || 'PIN Master Owner tidak valid. Akses ditolak.');
+        return;
+      }
       setOwnerAuthorized(true);
-      setPinError('');
       sessionStorage.setItem('owner_master_unlocked', '1');
-    } else {
-      setPinError('PIN Master Owner tidak valid. Akses ditolak.');
+    } catch {
+      setPinError('Gagal memverifikasi PIN ke server.');
     }
   };
 
@@ -106,11 +115,13 @@ export default function OwnerMasterSetupPage() {
     setSaving(true);
     setMessage(null);
     try {
-      const { error } = await supabase.from('school_settings').upsert({
-        id: 1,
-        ...form,
-        updated_at: new Date().toISOString(),
+      const res = await fetch('/api/owner/license', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
       });
+      const resData = await res.json();
+      const error = !res.ok ? new Error(resData.error || 'Gagal menyimpan lisensi.') : null;
       if (error) throw error;
       setIsLocked(true);
       setMessage({ type: 'success', text: 'Lisensi & Identitas Inti Sekolah berhasil diperbarui secara Live!' });

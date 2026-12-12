@@ -1,11 +1,10 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ShieldCheck, Lock, UserCheck, Loader2 } from 'lucide-react';
-import { admins } from '@/lib/data';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -14,44 +13,42 @@ export default function AdminLoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
-    const admin = admins.find(
-      (a) => a.username === username && a.password === password
-    );
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          portal: 'staff',
+          identifier: username.trim(),
+          password,
+        }),
+      });
 
-    console.log("LOGIN TRY:", username, password);
-    console.log("FOUND USER:", admin);
+      const data = await res.json();
+      if (!res.ok || !data.user) {
+        setError(data.error || 'ID Pengguna atau Kata Sandi salah. Periksa kembali akses Anda.');
+        setLoading(false);
+        return;
+      }
 
-    if (!admin) {
-      setError('ID Pengguna atau Kata Sandi salah. Periksa kembali akses Anda.');
-      setLoading(false);
-      return;
-    }
-
-    // simpan session login
-    localStorage.setItem('admin', JSON.stringify(admin));
-
-    // ROLE BASED REDIRECT (AMAN)
-    if (admin.role === 'staff' || admin.role === 'principal') {
+      localStorage.setItem('admin', JSON.stringify(data.user));
       router.push('/dashboard/staff');
-      return;
+    } catch {
+      setError('Gagal terhubung ke server autentikasi.');
+      setLoading(false);
     }
-
-    // fallback
-    router.push('/dashboard/staff');
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-950 flex flex-col justify-between p-6 md:p-8 antialiased text-white selection:bg-blue-600 selection:text-white">
-      
-      {/* Tombol Kembali */}
       <div className="w-full max-w-md mx-auto">
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white transition-colors group bg-white/5 px-4 py-2 rounded-xl border border-white/5 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
@@ -59,15 +56,12 @@ export default function AdminLoginPage() {
         </Link>
       </div>
 
-      {/* Kotak Form Login Premium */}
       <div className="w-full max-w-md bg-white/5 backdrop-blur-xl border border-white/10 p-6 md:p-8 rounded-[2.5rem] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] mx-auto my-auto space-y-6">
-        
-        {/* Header Identitas Dengan Logo Glow */}
         <div className="text-center space-y-3">
           <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto border border-white/10 shadow-lg relative group">
             <Image
               src="/logo/logo.png"
-              alt="Logo Resmi SMA Cendekia Nusantara"
+              alt="Logo Resmi Sekolah"
               width={38}
               height={38}
               priority
@@ -81,7 +75,6 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        {/* Notifikasi Eror */}
         {error && (
           <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-300 text-xs rounded-xl text-center font-medium animate-pulse">
             {error}
@@ -89,7 +82,6 @@ export default function AdminLoginPage() {
         )}
 
         <form onSubmit={handleLogin} className="space-y-4">
-          {/* Input Username */}
           <div className="space-y-1.5">
             <label className="text-[11px] font-bold text-slate-300 pl-1 uppercase tracking-wider">ID Pengguna / Username</label>
             <div className="relative">
@@ -105,7 +97,6 @@ export default function AdminLoginPage() {
             </div>
           </div>
 
-          {/* Input Password */}
           <div className="space-y-1.5">
             <label className="text-[11px] font-bold text-slate-300 pl-1 uppercase tracking-wider">Kata Sandi / Password</label>
             <div className="relative">
@@ -121,7 +112,6 @@ export default function AdminLoginPage() {
             </div>
           </div>
 
-          {/* Tombol Aksi */}
           <button
             type="submit"
             disabled={loading}
@@ -131,14 +121,11 @@ export default function AdminLoginPage() {
             <span>Autentikasi Masuk</span>
           </button>
         </form>
-
       </div>
 
-      {/* Footer Hak Cipta */}
       <div className="text-center text-[10px] text-slate-500 font-medium w-full max-w-md mx-auto pt-6">
         Sistem Otomasi Akademik Terintegrasi © {new Date().getFullYear()} SMA Cendekia Nusantara. All Rights Reserved.
       </div>
-
     </div>
   );
 }
