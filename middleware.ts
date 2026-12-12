@@ -1,6 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 
-function decodePayload(token?: string | null): { role?: string; exp?: number } | null {
+function decodePayload(token?: string | null): { role?: string; username?: string; exp?: number } | null {
   if (!token || !token.includes('.')) return null;
   const [body] = token.split('.');
   if (!body) return null;
@@ -20,7 +20,8 @@ export function middleware(req: NextRequest) {
   if (pathname.startsWith('/dashboard/staff')) {
     const session = decodePayload(req.cookies.get('sb_session')?.value);
     const role = String(session?.role || '').toLowerCase();
-    if (!session || !['staff', 'principal', 'admin'].includes(role)) {
+    const uname = String(session?.username || '').toLowerCase();
+    if (!session || (!['staff', 'principal', 'admin'].includes(role) && uname !== 'kepsek')) {
       const url = req.nextUrl.clone();
       url.pathname = '/portal/staff';
       return NextResponse.redirect(url);

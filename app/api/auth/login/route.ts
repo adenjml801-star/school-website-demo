@@ -63,8 +63,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Akun ini bukan untuk Portal Guru.' }, { status: 403 });
     }
 
+    const sessionRole = (portal === 'staff' && isKepsek) ? 'principal' : role;
     const token = signSessionToken({
-      role,
+      role: sessionRole,
       uid: String(userData.id),
       username: String(userData.username || userData.email || ''),
     });
